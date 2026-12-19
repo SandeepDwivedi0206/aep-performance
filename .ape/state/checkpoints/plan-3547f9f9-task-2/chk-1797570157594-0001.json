@@ -1,0 +1,13 @@
+{
+  "agentId": "app-surface-inspector",
+  "attempt": 1,
+  "createdAt": "2026-12-18T05:02:37.602Z",
+  "id": "chk-1797570157594-0001",
+  "progressPercent": 35,
+  "schemaVersion": "1.0.0",
+  "state": {
+    "resumedFrom": null
+  },
+  "stepName": "inspect-existing-memory",
+  "taskId": "plan-3547f9f9-task-2"
+}

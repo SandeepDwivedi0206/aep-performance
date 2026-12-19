@@ -1,0 +1,83 @@
+{
+  "agentId": "live-auth-intelligence-agent",
+  "blockers": [],
+  "confidence": 0.65,
+  "evidence": [
+    {
+      "capturedAt": "2026-12-18T10:59:03.485Z",
+      "id": "ev-authprof-demo-shop-7a1da5d6",
+      "source": "auth-traffic-observer",
+      "summary": "Analyzed 0 sanitized auth observation(s): primary=none, tokens=0, protectedEndpoints=0",
+      "type": "analysis_note"
+    },
+    {
+      "capturedAt": "2026-12-18T10:59:03.573Z",
+      "id": "ev-auth-file-plan-7368fea8-task-1",
+      "path": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\demo-shop\\auth\\auth-profile.json",
+      "source": "live-auth-intelligence-agent",
+      "summary": "Persisted sanitized AuthenticationProfile to C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\demo-shop\\auth\\auth-profile.json",
+      "type": "artifact_file"
+    }
+  ],
+  "findings": [
+    {
+      "attribute": "primaryAuthMechanism",
+      "category": "authentication-intelligence",
+      "details": {
+        "credentialProfileAvailable": true,
+        "detectedMechanisms": [
+          "none"
+        ],
+        "missingCredentialKeys": [],
+        "profileId": "authprof-demo-shop-7a1da5d6"
+      },
+      "id": "find-auth-plan-7368fea8-task-1",
+      "severity": "info",
+      "subject": "app:demo-shop",
+      "summary": "Primary auth mechanism \"none\" (0 token(s), 0 protected endpoint(s))",
+      "value": "none"
+    }
+  ],
+  "investigationRequests": [],
+  "missingInformation": [],
+  "output": {
+    "applicationId": "demo-shop",
+    "authEndpoints": {},
+    "credentialAvailability": {
+      "available": true,
+      "missingKeys": [],
+      "profileName": "qa01-login"
+    },
+    "detectedMechanisms": [
+      "none"
+    ],
+    "memoryRecordId": "auth-profile-demo-shop",
+    "primaryMechanism": "none",
+    "profileFilePath": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\demo-shop\\auth\\auth-profile.json",
+    "profileId": "authprof-demo-shop-7a1da5d6",
+    "protectedEndpointCount": 0,
+    "tokenCount": "[REDACTED]"
+  },
+  "recommendedCapabilities": [],
+  "recommendedNextActions": [
+    {
+      "actionId": "act-corr-from-auth-plan-7368fea8-task-1",
+      "input": {
+        "applicationId": "demo-shop",
+        "authProfileId": "authprof-demo-shop-7a1da5d6",
+        "environment": "local"
+      },
+      "priority": 8,
+      "rationale": "AuthenticationProfile (none) is persisted and ready for correlation planning.",
+      "requiredCapability": "correlation-analysis",
+      "title": "Run auth-aware correlation analysis for demo-shop"
+    }
+  ],
+  "status": "completed",
+  "taskId": "plan-7368fea8-task-1",
+  "timestamps": {
+    "completedAt": "2026-12-18T10:59:03.573Z",
+    "durationMs": 180,
+    "startedAt": "2026-12-18T10:59:03.393Z"
+  }
+}

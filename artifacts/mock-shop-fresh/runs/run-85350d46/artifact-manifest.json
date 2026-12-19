@@ -1,0 +1,20 @@
+[
+  {
+    "bytes": 1896,
+    "filePath": "artifacts/mock-shop-fresh/scripts/k6/v1/jrn-browse-and-discover-50152d9b.wl-e2e-load.js",
+    "name": "script",
+    "sha256": "6f908a699e8fb6cdfc2ca8594f2813ef1c74731b388215d12c97e27425751097"
+  },
+  {
+    "bytes": 1101700,
+    "filePath": "artifacts/mock-shop-fresh/runs/run-85350d46/k6-results.ndjson",
+    "name": "raw_results",
+    "sha256": "56e111c4b7c3253b424babe67090c8044aa0f14cc43726357aeeb58a18079ada"
+  },
+  {
+    "bytes": 955,
+    "filePath": "artifacts/mock-shop-fresh/runs/run-85350d46/result-summary.json",
+    "name": "result_summary",
+    "sha256": "ce9410a34d53f0ad4c43a5c4482d42565fc2386af42af0ddd98abefe70b223ea"
+  }
+]

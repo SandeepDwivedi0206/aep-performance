@@ -1,0 +1,18 @@
+{
+  "applicationId": "demo-shop",
+  "blockedTaskIds": [],
+  "completedAt": "2026-12-18T11:00:23.017Z",
+  "completedTaskIds": [
+    "plan-20f86bf3-task-1",
+    "plan-20f86bf3-replan-1-1"
+  ],
+  "failedTaskIds": [],
+  "id": "exec-plan-20f86bf3-c0f370",
+  "objective": "Explore application \"demo-shop\" (https://qa01-web.rethinkbhbeta.com/Healthcare) in read-only mode",
+  "orchestrationId": "orch-c6e2f573",
+  "planId": "plan-20f86bf3",
+  "replanCount": 1,
+  "schemaVersion": "1.0.0",
+  "startedAt": "2026-12-18T11:00:19.422Z",
+  "status": "completed"
+}

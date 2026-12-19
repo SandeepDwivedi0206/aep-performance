@@ -1,0 +1,15 @@
+{
+  "allowedDomains": [
+    "127.0.0.1"
+  ],
+  "baseUrl": "http://127.0.0.1:4100",
+  "createdAt": "2026-12-18T19:33:38.501Z",
+  "description": "",
+  "environment": "local",
+  "id": "mock-shop-jmeter",
+  "name": "MockShop JMeter E2E",
+  "readOnlyExploration": true,
+  "schemaVersion": "1.0.0",
+  "tags": [],
+  "updatedAt": "2026-12-18T19:33:38.501Z"
+}

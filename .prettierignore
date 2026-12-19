@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.ape/state/
+.ape/indexes/
+.ape/memory/
+artifacts/
+pnpm-lock.yaml

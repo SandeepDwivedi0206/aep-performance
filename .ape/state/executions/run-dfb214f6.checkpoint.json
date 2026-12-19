@@ -1,0 +1,10 @@
+{
+  "note": "k6 exited with code 0 and produced 0 request samples: iterations...........: 555781 37051.584008/s | vus..................: 1      min=1          max=5 | vus_max..............: 5      min=5          max=5 | NETWORK | data_received........: 0 B    0 B/s | data_sent............: 0 B    0 B/s | running (15.0s), 0/5 VUs, 555781 complete and 0 interrupted iterations | wl-mock-shop-performance ✓ [ 100% ] 0/5 VUs  15s",
+  "progressPct": 0,
+  "recordedAt": "2026-12-18T18:34:13.344Z",
+  "runId": "run-dfb214f6",
+  "samplesObserved": 0,
+  "schemaVersion": "1.0.0",
+  "sequence": 4,
+  "status": "failed"
+}

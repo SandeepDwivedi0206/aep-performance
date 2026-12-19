@@ -1,0 +1,166 @@
+{
+  "anomalies": [],
+  "applicationId": "mock-shop-fresh",
+  "bottlenecks": [],
+  "capacityEstimate": {
+    "confidence": 0.65,
+    "estimatedMaxSustainableRps": 15.96,
+    "headroomPct": 54.51,
+    "kneeOfCurveRps": 11.97,
+    "limitingFactor": "response_latency_budget",
+    "observedThroughputRps": 7.26,
+    "saturationDetected": false
+  },
+  "evidence": [
+    {
+      "capturedAt": "2026-12-18T18:56:44.123Z",
+      "id": "ev-run-run-694d5c44",
+      "source": "performance-intelligence",
+      "summary": "Execution summary for run-694d5c44: 108 requests, p95=455.03ms, p99=491.35ms, err=0%, rps=7.261",
+      "type": "analysis_note"
+    }
+  ],
+  "forecast": {
+    "basis": "Linear regression across 1 run(s) projecting +3 runs ahead.",
+    "confidence": 0.4,
+    "horizonRuns": 3,
+    "projectedErrorRatePct": 0,
+    "projectedP95Ms": 455.03,
+    "projectedThroughputRps": 7.26
+  },
+  "generatedAt": "2026-12-18T18:56:44.123Z",
+  "rca": {
+    "epistemicGuardNote": "Hypotheses are inferred from observed telemetry and are NOT confirmed root causes until verified via controlled profiling or instrumentation.",
+    "hypotheses": [],
+    "measuredFacts": [
+      {
+        "evidenceRef": "ev-run-run-694d5c44",
+        "id": "fact-p95",
+        "metric": "p95Ms",
+        "statement": "Observed p95 response latency was 455.03ms across 108 requests.",
+        "unit": "ms",
+        "value": 455.03
+      },
+      {
+        "evidenceRef": "ev-run-run-694d5c44",
+        "id": "fact-err",
+        "metric": "errorRatePct",
+        "statement": "Observed HTTP error rate was 0% (0 failed requests).",
+        "unit": "%",
+        "value": 0
+      },
+      {
+        "evidenceRef": "ev-run-run-694d5c44",
+        "id": "fact-rps",
+        "metric": "throughputRps",
+        "statement": "Observed aggregate throughput was 7.261 requests/sec.",
+        "unit": "rps",
+        "value": 7.261
+      }
+    ],
+    "recommendations": [
+      {
+        "action": "Save run \"run-694d5c44\" as a versioned baseline and monitor p95/error-rate trends across subsequent releases.",
+        "evidenceRefs": [
+          "ev-run-run-694d5c44"
+        ],
+        "expectedImpact": "Enable automated regression detection on future builds.",
+        "id": "rec-baseline",
+        "linkedHypothesisIds": [],
+        "priority": "low",
+        "requiresHumanApproval": false,
+        "title": "Promote run as performance baseline and track longitudinal trends"
+      }
+    ],
+    "statisticalInferences": [
+      {
+        "confidence": 0.65,
+        "id": "inf-capacity",
+        "method": "utilization-headroom-extrapolation",
+        "statement": "Estimated maximum sustainable throughput is ~15.96 rps with knee-of-curve near 11.97 rps (54.51% headroom).",
+        "supportingFactIds": [
+          "fact-rps",
+          "fact-p95"
+        ]
+      }
+    ]
+  },
+  "reportId": "perf-68f98cd9",
+  "resultSummary": {
+    "avgMs": 254.79,
+    "durationSeconds": 14.874,
+    "errorRatePct": 0,
+    "failedRequests": 0,
+    "maxMs": 492.2,
+    "minMs": 91.26,
+    "p50Ms": 242.96,
+    "p90Ms": 432.06,
+    "p95Ms": 455.03,
+    "p99Ms": 491.35,
+    "perEndpoint": [
+      {
+        "avgMs": 289.41,
+        "errorRatePct": 0,
+        "failures": 0,
+        "label": "step-1",
+        "maxMs": 492.2,
+        "p50Ms": 290.05,
+        "p90Ms": 455.03,
+        "p95Ms": 470.92,
+        "p99Ms": 492.2,
+        "requests": 54
+      },
+      {
+        "avgMs": 220.16,
+        "errorRatePct": 0,
+        "failures": 0,
+        "label": "step-2",
+        "maxMs": 370.04,
+        "p50Ms": 226.14,
+        "p90Ms": 321.19,
+        "p95Ms": 354.21,
+        "p99Ms": 370.04,
+        "requests": 54
+      }
+    ],
+    "slaEvaluation": {
+      "passed": true,
+      "thresholds": {
+        "maxErrorRatePct": 1,
+        "minThroughputRps": 1,
+        "p95Ms": 800,
+        "p99Ms": 1500
+      },
+      "violations": []
+    },
+    "throughputRps": 7.261,
+    "totalRequests": 108
+  },
+  "runId": "run-694d5c44",
+  "schemaVersion": "1.0.0",
+  "slaBreaches": [],
+  "slaPassed": true,
+  "trends": [
+    {
+      "direction": "stable",
+      "metric": "p95Ms",
+      "rSquared": 0,
+      "sampleCount": 1,
+      "slopePerRun": 0
+    },
+    {
+      "direction": "stable",
+      "metric": "errorRatePct",
+      "rSquared": 0,
+      "sampleCount": 1,
+      "slopePerRun": 0
+    },
+    {
+      "direction": "stable",
+      "metric": "throughputRps",
+      "rSquared": 0,
+      "sampleCount": 1,
+      "slopePerRun": 0
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "applicationId": "qa01",
+  "completedAt": "2026-12-18T11:11:24.385Z",
+  "completionSummary": "Objective satisfied: all 1 planned and dynamically inserted task(s) completed with validated context (v2, evidence=2).",
+  "conflictIds": [],
+  "contextVersion": 2,
+  "environment": "local",
+  "extraAllowedDomains": [
+    "qa01-web.rethinkbhbeta.com"
+  ],
+  "id": "orch-91505a89",
+  "objective": "Analyze authentication flows and token lifecycles for \"qa01\"",
+  "pendingApprovalTaskIds": [],
+  "planId": "plan-72cf8cca",
+  "replanCount": 0,
+  "schemaVersion": "1.0.0",
+  "startedAt": "2026-12-18T11:11:23.443Z",
+  "status": "completed",
+  "targetUrl": "https://qa01-web.rethinkbhbeta.com/Healthcare#/Login",
+  "updatedAt": "2026-12-18T11:11:24.385Z"
+}

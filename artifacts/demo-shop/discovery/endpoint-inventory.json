@@ -1,0 +1,20 @@
+{
+  "applicationId": "demo-shop",
+  "baseUrl": "https://qa01-web.rethinkbhbeta.com/Healthcare",
+  "discoveredFrom": [
+    "live-http-explorer"
+  ],
+  "endpoints": [],
+  "environment": "local",
+  "evidence": [
+    {
+      "capturedAt": "2026-12-18T11:00:21.460Z",
+      "id": "ev-htrace-69746fe305",
+      "source": "live-http-explorer",
+      "summary": "LiveHttpExplorer visited 1 pages, sent 1 safe GET requests, discovered 0 forms and 0 endpoints (10 blocked, 1 redacted)",
+      "type": "http_observation"
+    }
+  ],
+  "generatedAt": "2026-12-18T11:00:21.460Z",
+  "schemaVersion": "1.0.0"
+}

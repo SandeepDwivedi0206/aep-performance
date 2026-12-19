@@ -1,0 +1,81 @@
+{
+  "applicationId": "mock-shop",
+  "baseUrl": "http://127.0.0.1:4100",
+  "clusterKey": "platform-health",
+  "confidence": 0.74,
+  "createdAt": "2026-12-18T18:25:53.386Z",
+  "dependencies": [],
+  "description": "Engine-independent canonical user journey clustered under \"platform-health\"",
+  "dynamicValues": [],
+  "entryPoint": "/health",
+  "environment": "local",
+  "evidence": [
+    {
+      "capturedAt": "2026-12-18T18:21:53.270Z",
+      "id": "ev-openapi-c7da8ff4",
+      "source": "examples/mock-ecommerce/openapi.json",
+      "summary": "OpenAPI/Swagger 3.0.3 specification \"MockShop E-Commerce API\" (7 paths)",
+      "type": "artifact_file"
+    },
+    {
+      "capturedAt": "2026-12-18T18:25:53.386Z",
+      "id": "ev-jrn-platform-health-ce27093e",
+      "source": "journey-intelligence-engine",
+      "summary": "Reconstructed canonical Journey IR \"Platform Health\" (1 steps, 1 transactions, 0 dynamic values)",
+      "type": "analysis_note"
+    }
+  ],
+  "id": "jrn-platform-health-ce27093e",
+  "irVersion": "1.0.0",
+  "name": "Platform Health",
+  "observationCount": 1,
+  "schemaVersion": "1.0.0",
+  "signatureFingerprint": "ce27093e6856b11c",
+  "sources": [
+    "openapi"
+  ],
+  "steps": [
+    {
+      "assertions": [
+        {
+          "expected": [
+            200
+          ],
+          "kind": "status_in"
+        }
+      ],
+      "dependsOnStepIds": [],
+      "evidenceIds": [
+        "ev-openapi-c7da8ff4"
+      ],
+      "expectedStatuses": [
+        200
+      ],
+      "headers": {},
+      "id": "step-1",
+      "isStateChanging": false,
+      "method": "GET",
+      "name": "GET /health",
+      "normalizedPath": "/health",
+      "order": 1,
+      "path": "/health",
+      "queryParams": {},
+      "requiresAuth": false,
+      "thinkTimeMs": 250,
+      "transactionId": "tx-health_check"
+    }
+  ],
+  "transactions": [
+    {
+      "category": "health_check",
+      "critical": false,
+      "id": "tx-health_check",
+      "name": "Health Check",
+      "slaP95Ms": 400,
+      "stepIds": [
+        "step-1"
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-18T18:25:53.386Z"
+}

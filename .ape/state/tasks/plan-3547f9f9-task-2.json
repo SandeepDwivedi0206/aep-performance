@@ -1,0 +1,38 @@
+{
+  "actionType": "read_only_discovery",
+  "applicationId": "commerce-web",
+  "assignedAgentId": "app-surface-inspector",
+  "attempts": 1,
+  "delegationDepth": 0,
+  "dependencies": [
+    {
+      "taskId": "plan-3547f9f9-task-1",
+      "type": "must_complete"
+    }
+  ],
+  "description": "Execute capability \"app-surface-discovery\" toward objective: Discover checkout APIs and model user journey",
+  "failedAgentIds": [],
+  "id": "plan-3547f9f9-task-2",
+  "input": {
+    "objective": "Discover checkout APIs and model user journey",
+    "priorMemoryCount": 0
+  },
+  "lastCheckpointId": "chk-1797570157695-0002",
+  "maxAttempts": 3,
+  "orchestrationId": "orch-3c4bfa21",
+  "planId": "plan-3547f9f9",
+  "priority": 7,
+  "readOnly": true,
+  "requiredCapability": "app-surface-discovery",
+  "requiresApproval": false,
+  "schemaVersion": "1.0.0",
+  "status": "completed",
+  "timeoutMs": 30000,
+  "timestamps": {
+    "completedAt": "2026-12-18T05:02:37.812Z",
+    "createdAt": "2026-12-18T05:02:36.966Z",
+    "startedAt": "2026-12-18T05:02:37.545Z",
+    "updatedAt": "2026-12-18T05:02:37.812Z"
+  },
+  "title": "Application Surface Discovery (2/5)"
+}

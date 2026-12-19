@@ -1,0 +1,17 @@
+{
+  "applicationId": "demo-shop",
+  "blockedTaskIds": [],
+  "completedAt": "2026-12-18T10:59:03.771Z",
+  "completedTaskIds": [
+    "plan-7368fea8-task-1"
+  ],
+  "failedTaskIds": [],
+  "id": "exec-plan-7368fea8-c84f29",
+  "objective": "Analyze authentication flows and token lifecycles for \"demo-shop\"",
+  "orchestrationId": "orch-c8531844",
+  "planId": "plan-7368fea8",
+  "replanCount": 0,
+  "schemaVersion": "1.0.0",
+  "startedAt": "2026-12-18T10:59:03.316Z",
+  "status": "completed"
+}

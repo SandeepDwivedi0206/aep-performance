@@ -1,0 +1,33 @@
+{
+  "applicationId": "qa01",
+  "category": "applications",
+  "checksum": "fba5416f479e91bc691a084a7821d8ded6a1af859555ce2043a8a050034c7cb4",
+  "confidence": 0.94,
+  "content": {
+    "applicationId": "qa01",
+    "readOnlyMode": true,
+    "reportFilePath": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\qa01\\verification\\api-verification-report.json",
+    "reportId": "apiver-334667acc1",
+    "summary": {
+      "blocked": 0,
+      "discovered": 0,
+      "failed": 0,
+      "requiresReview": 0,
+      "totalEndpoints": 0,
+      "verified": 0
+    }
+  },
+  "createdAt": "2026-12-18T11:06:48.429Z",
+  "format": "json",
+  "id": "api-verification-qa01",
+  "schemaVersion": "1.0.0",
+  "sourceAgentId": "live-api-verification-agent",
+  "sourceTaskId": "plan-2baa8506-task-1",
+  "tags": [
+    "api-verification",
+    "p10",
+    "read-only"
+  ],
+  "title": "API Verification Report (qa01)",
+  "updatedAt": "2026-12-18T11:11:54.320Z"
+}

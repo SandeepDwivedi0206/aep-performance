@@ -1,0 +1,38 @@
+{
+  "actionType": "read_only_discovery",
+  "applicationId": "demo-shop",
+  "assignedAgentId": "live-discovery-agent",
+  "attempts": 1,
+  "delegationDepth": 0,
+  "dependencies": [],
+  "description": "Bounded read-only live HTTP discovery against https://qa01-web.rethinkbhbeta.com/Healthcare",
+  "failedAgentIds": [],
+  "id": "plan-20f86bf3-task-1",
+  "input": {
+    "applicationId": "demo-shop",
+    "environment": "local",
+    "includeLiveHttpExploration": true,
+    "maxDepth": 2,
+    "maxPages": 15
+  },
+  "lastCheckpointId": "chk-1797591621679-0003",
+  "maxAttempts": 3,
+  "orchestrationId": "orch-c6e2f573",
+  "planId": "plan-20f86bf3",
+  "preferredSpecialization": "live-runtime",
+  "priority": 5,
+  "readOnly": true,
+  "requiredCapability": "application-discovery",
+  "requiresApproval": false,
+  "schemaVersion": "1.0.0",
+  "status": "completed",
+  "targetUrl": "https://qa01-web.rethinkbhbeta.com/Healthcare",
+  "timeoutMs": 30000,
+  "timestamps": {
+    "completedAt": "2026-12-18T11:00:21.765Z",
+    "createdAt": "2026-12-18T11:00:19.371Z",
+    "startedAt": "2026-12-18T11:00:19.480Z",
+    "updatedAt": "2026-12-18T11:00:21.765Z"
+  },
+  "title": "Explore demo-shop surface & APIs"
+}

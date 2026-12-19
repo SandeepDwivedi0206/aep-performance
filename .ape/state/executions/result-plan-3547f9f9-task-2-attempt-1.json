@@ -1,0 +1,40 @@
+{
+  "agentId": "app-surface-inspector",
+  "blockers": [],
+  "confidence": 0.85,
+  "evidence": [
+    {
+      "capturedAt": "2026-12-18T05:02:37.750Z",
+      "id": "ev-plan-3547f9f9-task-2",
+      "sha256": "7959c670c241d15e51526c34054f741023e68d53d41dd80b0d86c2286f61c58b",
+      "source": "app-surface-inspector",
+      "summary": "Persisted application surface record surface-plan-3547f9f9-task-2",
+      "type": "memory_record"
+    }
+  ],
+  "findings": [
+    {
+      "category": "discovery",
+      "details": {
+        "memoryRecordId": "surface-plan-3547f9f9-task-2"
+      },
+      "id": "finding-surface-recorded",
+      "severity": "info",
+      "summary": "Recorded deterministic surface baseline \"surface-plan-3547f9f9-task-2\""
+    }
+  ],
+  "investigationRequests": [],
+  "missingInformation": [],
+  "output": {
+    "memoryRecordId": "surface-plan-3547f9f9-task-2"
+  },
+  "recommendedCapabilities": [],
+  "recommendedNextActions": [],
+  "status": "completed",
+  "taskId": "plan-3547f9f9-task-2",
+  "timestamps": {
+    "completedAt": "2026-12-18T05:02:37.750Z",
+    "durationMs": 157,
+    "startedAt": "2026-12-18T05:02:37.593Z"
+  }
+}

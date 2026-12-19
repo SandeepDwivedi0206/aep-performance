@@ -1,0 +1,47 @@
+{
+  "applicationId": "mock-shop",
+  "blockedByUnapprovedCorrelations": false,
+  "dependencyGraph": {
+    "edges": [],
+    "journeyId": "jrn-checkout-flow-f79ce40f",
+    "nodes": [
+      "step-1",
+      "step-2",
+      "step-3"
+    ]
+  },
+  "evidence": [
+    {
+      "capturedAt": "2026-12-18T18:22:21.730Z",
+      "id": "ev-corr-jrn-checkout-flow-f79ce40f-d6af6401",
+      "source": "correlation-engine",
+      "summary": "Derived 0 correlation rule(s), 0 parameterization rule(s), 0 unresolved mandatory value(s), and filtered 0 false positive(s)",
+      "type": "analysis_note"
+    }
+  ],
+  "filteredFalsePositives": [],
+  "generatedAt": "2026-12-18T18:22:21.730Z",
+  "id": "corr-jrn-checkout-flow-f79ce40f-d6af6401",
+  "journeyId": "jrn-checkout-flow-f79ce40f",
+  "pendingApprovalRuleIds": [],
+  "rules": [],
+  "schemaVersion": "1.0.0",
+  "testDataStrategy": {
+    "applicationId": "mock-shop",
+    "cleanupRequired": true,
+    "generatedAt": "2026-12-18T18:22:21.730Z",
+    "isolationModel": "synthetic_per_vu",
+    "journeyId": "jrn-checkout-flow-f79ce40f",
+    "minimumDatasetRows": 500,
+    "notes": [
+      "Never embed production credentials or PII in generated datasets or scripts.",
+      "Journey contains state-changing operations; use isolated synthetic data and post-test cleanup."
+    ],
+    "parameterRules": [],
+    "recyclable": false,
+    "schemaVersion": "1.0.0"
+  },
+  "unresolvedMandatoryValues": [],
+  "validated": true,
+  "validationErrors": []
+}

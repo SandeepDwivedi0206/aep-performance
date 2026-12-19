@@ -1,0 +1,37 @@
+{
+  "actionType": "read_only_discovery",
+  "applicationId": "qa01",
+  "attempts": 1,
+  "delegationDepth": 0,
+  "dependencies": [],
+  "description": "Run risk-classified 8-category API verification",
+  "failedAgentIds": [
+    "live-api-verification-agent"
+  ],
+  "id": "plan-f216ee89-task-1",
+  "input": {
+    "allowMutations": false,
+    "applicationId": "qa01",
+    "environment": "local"
+  },
+  "lastError": "Target host \"qa01-web.rethinkbhbeta.com\" is not in the authorized domain allowlist",
+  "maxAttempts": 3,
+  "orchestrationId": "orch-6a0eeb43",
+  "planId": "plan-f216ee89",
+  "preferredSpecialization": "live-runtime",
+  "priority": 5,
+  "readOnly": true,
+  "requiredCapability": "api-verification",
+  "requiresApproval": false,
+  "schemaVersion": "1.0.0",
+  "status": "failed",
+  "targetUrl": "https://qa01-web.rethinkbhbeta.com/Healthcare#/Login",
+  "timeoutMs": 30000,
+  "timestamps": {
+    "completedAt": "2026-12-18T10:58:11.500Z",
+    "createdAt": "2026-12-18T10:58:11.385Z",
+    "startedAt": "2026-12-18T10:58:11.454Z",
+    "updatedAt": "2026-12-18T10:58:11.500Z"
+  },
+  "title": "Verify APIs for qa01"
+}

@@ -1,0 +1,21 @@
+{
+  "applicationId": "commerce-web",
+  "category": "applications",
+  "checksum": "7959c670c241d15e51526c34054f741023e68d53d41dd80b0d86c2286f61c58b",
+  "confidence": 0.85,
+  "content": {
+    "deterministicAdapter": true,
+    "objective": "Execute capability \"app-surface-discovery\" toward objective: Discover checkout APIs and model user journey",
+    "priorApplicationRecordCount": 0,
+    "targetUrl": null
+  },
+  "createdAt": "2026-12-18T05:02:37.643Z",
+  "format": "json",
+  "id": "surface-plan-3547f9f9-task-2",
+  "schemaVersion": "1.0.0",
+  "sourceAgentId": "app-surface-inspector",
+  "sourceTaskId": "plan-3547f9f9-task-2",
+  "tags": ["discovery", "surface"],
+  "title": "Surface observation for commerce-web",
+  "updatedAt": "2026-12-18T05:02:37.643Z"
+}

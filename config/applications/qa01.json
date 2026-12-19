@@ -1,0 +1,15 @@
+{
+  "allowedDomains": [
+    "qa01-web.rethinkbhbeta.com"
+  ],
+  "baseUrl": "https://qa01-web.rethinkbhbeta.com/Healthcare#/Login",
+  "createdAt": "2026-12-18T10:57:53.160Z",
+  "description": "",
+  "environment": "local",
+  "id": "qa01",
+  "name": "qa01",
+  "readOnlyExploration": true,
+  "schemaVersion": "1.0.0",
+  "tags": [],
+  "updatedAt": "2026-12-18T10:57:53.160Z"
+}

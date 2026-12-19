@@ -1,0 +1,32 @@
+{
+  "applicationId": "qa01",
+  "category": "applications",
+  "checksum": "e685673dbcae851e7834b7b18048906af3dbdac4428fe1fccd0f449d16c49aed",
+  "confidence": 0.92,
+  "content": {
+    "applicationId": "qa01",
+    "baseUrl": "https://qa01-web.rethinkbhbeta.com/Healthcare#/Login",
+    "bundleFile": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\qa01\\discovery\\discovery-bundle.json",
+    "endpointsCount": 0,
+    "environment": "local",
+    "formsDiscovered": 0,
+    "pagesVisited": 1,
+    "primaryAuthStrategy": "cookie_session",
+    "sources": [
+      "live-http-explorer"
+    ]
+  },
+  "createdAt": "2026-12-18T11:06:35.504Z",
+  "format": "json",
+  "id": "live-discovery-qa01",
+  "schemaVersion": "1.0.0",
+  "sourceAgentId": "live-discovery-agent",
+  "sourceTaskId": "plan-d34f04ad-task-1",
+  "tags": [
+    "discovery",
+    "live-exploration",
+    "p10"
+  ],
+  "title": "Live Discovery Summary (qa01)",
+  "updatedAt": "2026-12-18T11:11:39.446Z"
+}

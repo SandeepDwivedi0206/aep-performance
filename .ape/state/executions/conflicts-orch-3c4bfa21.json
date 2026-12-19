@@ -1,0 +1,39 @@
+{
+  "conflicts": [],
+  "observations": [
+    {
+      "agentId": "evidence-verifier-test-agent",
+      "confidence": 0.98,
+      "environment": "default",
+      "evidence": [
+        {
+          "capturedAt": "2026-12-18T05:02:37.364Z",
+          "id": "ev-verify-plan-3547f9f9-task-1",
+          "source": "evidence-verifier-test-agent",
+          "summary": "Direct verification probe for unknown -> unknown=true",
+          "type": "http_observation"
+        }
+      ],
+      "finding": {
+        "attribute": "unknown",
+        "category": "diagnostics",
+        "details": {
+          "verified": true
+        },
+        "evidenceIds": [
+          "ev-verify-plan-3547f9f9-task-1"
+        ],
+        "id": "finding-verified-plan-3547f9f9-task-1",
+        "severity": "info",
+        "subject": "unknown",
+        "summary": "Authoritative verification for unknown (unknown)",
+        "value": true
+      },
+      "recordedAt": "2026-12-18T05:02:37.498Z",
+      "taskId": "plan-3547f9f9-task-1"
+    }
+  ],
+  "orchestrationId": "orch-3c4bfa21",
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-18T05:02:38.613Z"
+}

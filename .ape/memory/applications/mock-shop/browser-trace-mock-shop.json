@@ -1,0 +1,30 @@
+{
+  "applicationId": "mock-shop",
+  "category": "applications",
+  "checksum": "9ab4e6bccfb90f357627d22433a1823b0161aa0b0f6430211283761b1e718438",
+  "confidence": 0.88,
+  "content": {
+    "blockedUrlCount": 0,
+    "engine": "ego-lite",
+    "interactionCount": 0,
+    "isDeterministicTestAdapter": false,
+    "networkCallCount": 2,
+    "pageCount": 1,
+    "readOnlyEnforced": true,
+    "redactedCount": 0,
+    "traceArtifact": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\mock-shop\\discovery\\browser-trace.json",
+    "traceId": "btrace-ego-22d5d2ad"
+  },
+  "createdAt": "2026-12-18T18:24:16.172Z",
+  "format": "json",
+  "id": "browser-trace-mock-shop",
+  "schemaVersion": "1.0.0",
+  "sourceAgentId": "p2-browser-exploration-agent",
+  "tags": [
+    "browser-exploration",
+    "ego-lite",
+    "p2"
+  ],
+  "title": "Browser Exploration Trace: mock-shop (ego-lite)",
+  "updatedAt": "2026-12-18T18:27:18.600Z"
+}

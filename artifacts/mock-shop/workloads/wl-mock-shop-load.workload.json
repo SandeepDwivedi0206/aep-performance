@@ -1,0 +1,38 @@
+{
+  "applicationId": "mock-shop",
+  "createdAt": "2026-12-18T18:33:21.713Z",
+  "environment": "local",
+  "id": "wl-mock-shop-load",
+  "journeyDistribution": [
+    {
+      "journeyId": "jrn-checkout-flow-f79ce40f",
+      "weightPct": 33.34
+    },
+    {
+      "journeyId": "jrn-browse-and-discover-50152d9b",
+      "weightPct": 33.33
+    },
+    {
+      "journeyId": "jrn-platform-health-ce27093e",
+      "weightPct": 33.33
+    }
+  ],
+  "modelType": "concurrency",
+  "name": "MockShop Load Test",
+  "pacingMs": 0,
+  "rampDownSeconds": 5,
+  "rampUpSeconds": 5,
+  "schemaVersion": "1.0.0",
+  "slaThresholds": {
+    "maxErrorRatePct": 1,
+    "minThroughputRps": 1,
+    "p95Ms": 800,
+    "p99Ms": 1500
+  },
+  "steadyStateSeconds": 15,
+  "targetRps": 10,
+  "testDataDistribution": "per_iteration_sequential",
+  "thinkTimeMs": 1000,
+  "updatedAt": "2026-12-18T18:33:21.713Z",
+  "virtualUsers": 15
+}

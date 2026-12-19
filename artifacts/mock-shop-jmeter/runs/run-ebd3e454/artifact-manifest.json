@@ -1,0 +1,20 @@
+[
+  {
+    "bytes": 5926,
+    "filePath": "artifacts/mock-shop-jmeter/scripts/jmeter/v1/jrn-browse-and-discover-50152d9b.wl-jmeter-load.jmx",
+    "name": "script",
+    "sha256": "09e3e416167d4d38e5628373a3ff4083fd0ac7180ebf1b3813ca26d38e9988de"
+  },
+  {
+    "bytes": 16103,
+    "filePath": "artifacts/mock-shop-jmeter/runs/run-ebd3e454/jmeter-results.jtl",
+    "name": "raw_results",
+    "sha256": "5fbb022a1315fe92a462dacf5e685e07cc6ba94a049ca70618f1d1a19e228945"
+  },
+  {
+    "bytes": 951,
+    "filePath": "artifacts/mock-shop-jmeter/runs/run-ebd3e454/result-summary.json",
+    "name": "result_summary",
+    "sha256": "34adc439f90f470433bfa7618a7a2a3414b5deb2e2114e43af3a41aee324109c"
+  }
+]

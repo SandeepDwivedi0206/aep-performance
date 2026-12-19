@@ -1,0 +1,175 @@
+{
+  "applicationId": "qa01",
+  "createdAt": "2026-12-18T11:11:52.557Z",
+  "evidence": [
+    {
+      "capturedAt": "2026-12-18T11:11:54.360Z",
+      "id": "ev-apiver-plan-2baa8506-task-1",
+      "path": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\qa01\\verification\\api-verification-report.json",
+      "source": "live-api-verification-agent",
+      "sourceAgentId": "live-api-verification-agent",
+      "sourceTaskId": "plan-2baa8506-task-1",
+      "summary": "API verification report \"apiver-334667acc1\" (0 verified, 0 blocked)",
+      "type": "artifact_file"
+    }
+  ],
+  "facts": {
+    "app:qa01::apiVerificationSummary": {
+      "competingClaims": [],
+      "confidence": 0.94,
+      "evidenceIds": [
+        "ev-apiver-plan-2baa8506-task-1"
+      ],
+      "history": [],
+      "key": "app:qa01::apiVerificationSummary",
+      "provenance": {
+        "attempt": 1,
+        "contextVersion": 2,
+        "recordedAt": "2026-12-18T11:11:54.477Z",
+        "sourceAgentId": "live-api-verification-agent",
+        "sourceTaskId": "plan-2baa8506-task-1",
+        "sourceType": "task_result"
+      },
+      "status": "observed",
+      "value": {
+        "blocked": 0,
+        "discovered": 0,
+        "failed": 0,
+        "requiresReview": 0,
+        "totalEndpoints": 0,
+        "verified": 0
+      }
+    }
+  },
+  "findings": [
+    {
+      "confidence": 0.94,
+      "finding": {
+        "attribute": "apiVerificationSummary",
+        "category": "api-verification",
+        "details": {
+          "readOnlyMode": true,
+          "reportId": "apiver-334667acc1"
+        },
+        "id": "find-apiver-plan-2baa8506-task-1",
+        "severity": "info",
+        "subject": "app:qa01",
+        "summary": "Verified 0/0 endpoint(s) (failed=0, blocked=0, review=0)",
+        "value": {
+          "blocked": 0,
+          "discovered": 0,
+          "failed": 0,
+          "requiresReview": 0,
+          "totalEndpoints": 0,
+          "verified": 0
+        }
+      },
+      "provenance": {
+        "attempt": 1,
+        "contextVersion": 2,
+        "recordedAt": "2026-12-18T11:11:54.477Z",
+        "sourceAgentId": "live-api-verification-agent",
+        "sourceTaskId": "plan-2baa8506-task-1",
+        "sourceType": "task_result"
+      }
+    }
+  ],
+  "orchestrationId": "orch-26b1656c",
+  "parentObjective": "Verify API inventory across 8 categories for \"qa01\"",
+  "quarantinedEvidence": [],
+  "relevantMemory": [
+    {
+      "applicationId": "qa01",
+      "category": "applications",
+      "confidence": 0.94,
+      "id": "api-verification-qa01",
+      "tags": [
+        "api-verification",
+        "p10",
+        "read-only"
+      ],
+      "title": "API Verification Report (qa01)",
+      "updatedAt": "2026-12-18T11:06:48.429Z"
+    },
+    {
+      "applicationId": "qa01",
+      "category": "applications",
+      "confidence": 0.92,
+      "id": "live-discovery-qa01",
+      "tags": [
+        "discovery",
+        "live-exploration",
+        "p10"
+      ],
+      "title": "Live Discovery Summary (qa01)",
+      "updatedAt": "2026-12-18T11:11:39.446Z"
+    },
+    {
+      "applicationId": "qa01",
+      "category": "applications",
+      "confidence": 0.9,
+      "id": "auth-profile-qa01",
+      "tags": [
+        "auth-profile",
+        "httponly_cookie"
+      ],
+      "title": "Authentication Profile (qa01)",
+      "updatedAt": "2026-12-18T11:11:40.197Z"
+    },
+    {
+      "applicationId": "qa01",
+      "category": "applications",
+      "confidence": 0.9,
+      "id": "live-auth-observations-qa01",
+      "tags": [
+        "auth-observations",
+        "p10"
+      ],
+      "title": "Sanitized Auth Observations (qa01)",
+      "updatedAt": "2026-12-18T11:11:39.520Z"
+    }
+  ],
+  "revisionHistory": [
+    {
+      "provenance": {
+        "contextVersion": 1,
+        "recordedAt": "2026-12-18T11:11:52.557Z",
+        "sourceAgentId": "orchestrator",
+        "sourceType": "objective"
+      },
+      "summary": "Initialized context for objective with 4 relevant memory summary item(s)",
+      "version": 1
+    },
+    {
+      "provenance": {
+        "attempt": 1,
+        "contextVersion": 2,
+        "recordedAt": "2026-12-18T11:11:54.477Z",
+        "sourceAgentId": "live-api-verification-agent",
+        "sourceTaskId": "plan-2baa8506-task-1",
+        "sourceType": "task_result"
+      },
+      "summary": "Enriched from task \"plan-2baa8506-task-1\" (1 finding(s), 1 evidence ref(s))",
+      "version": 2
+    }
+  ],
+  "schemaVersion": "1.0.0",
+  "taskOutputs": {
+    "plan-2baa8506-task-1": {
+      "applicationId": "qa01",
+      "readOnlyMode": true,
+      "reportFilePath": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\qa01\\verification\\api-verification-report.json",
+      "reportId": "apiver-334667acc1",
+      "summary": {
+        "blocked": 0,
+        "discovered": 0,
+        "failed": 0,
+        "requiresReview": 0,
+        "totalEndpoints": 0,
+        "verified": 0
+      }
+    }
+  },
+  "updatedAt": "2026-12-18T11:11:54.477Z",
+  "version": 2
+}

@@ -1,0 +1,27 @@
+{
+  "applicationId": "mock-shop",
+  "correlationPlanId": "corr-jrn-checkout-flow-f79ce40f-d6af6401",
+  "correlationVariablesUsed": [],
+  "deterministicSeed": "5f9fe6a36ce9",
+  "engine": "k6",
+  "evidence": [
+    {
+      "capturedAt": "2026-12-18T18:33:32.661Z",
+      "id": "ev-scr-5f9fe6a36ce9",
+      "path": "artifacts/mock-shop/scripts/k6/v1/jrn-checkout-flow-f79ce40f.wl-mock-shop-stress.js",
+      "sha256": "53e0f56b9fb02005fda19703ee7617f7c40dc213148502b0b1110bf833f6ffb2",
+      "source": "p5-k6-compiler",
+      "summary": "Compiled deterministic k6 script \"jrn-checkout-flow-f79ce40f.wl-mock-shop-stress.js\" (53e0f56b9fb0)",
+      "type": "artifact_file"
+    }
+  ],
+  "fileName": "jrn-checkout-flow-f79ce40f.wl-mock-shop-stress.js",
+  "filePath": "artifacts/mock-shop/scripts/k6/v1/jrn-checkout-flow-f79ce40f.wl-mock-shop-stress.js",
+  "generatedAt": "2026-12-18T18:33:32.661Z",
+  "id": "scr-k6-5f9fe6a36ce9",
+  "journeyId": "jrn-checkout-flow-f79ce40f",
+  "schemaVersion": "1.0.0",
+  "sha256": "53e0f56b9fb02005fda19703ee7617f7c40dc213148502b0b1110bf833f6ffb2",
+  "version": "v1",
+  "workloadId": "wl-mock-shop-stress"
+}

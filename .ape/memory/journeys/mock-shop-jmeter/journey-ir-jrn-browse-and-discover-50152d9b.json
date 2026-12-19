@@ -1,0 +1,161 @@
+{
+  "applicationId": "mock-shop-jmeter",
+  "category": "journeys",
+  "checksum": "cb09458f23c1f77cc6c66395be605e1243cf2e378fb65272d51f45858cabf4d3",
+  "confidence": 0.76,
+  "content": {
+    "applicationId": "mock-shop-jmeter",
+    "baseUrl": "http://127.0.0.1:4100",
+    "clusterKey": "browse-and-discover",
+    "confidence": 0.76,
+    "createdAt": "2026-12-18T19:33:41.561Z",
+    "dependencies": [
+      {
+        "fieldOrHeader": "id",
+        "fromStepId": "step-1",
+        "reason": "entity_id_flow",
+        "toStepId": "step-2"
+      }
+    ],
+    "description": "Engine-independent canonical user journey clustered under \"browse-and-discover\"",
+    "dynamicValues": [
+      {
+        "confidence": 0.88,
+        "consumedByStepIds": [
+          "step-2"
+        ],
+        "id": "dyn-path-step-2-id",
+        "kind": "entity_id",
+        "location": "path",
+        "mandatory": true,
+        "name": "id",
+        "producedByStepId": "step-1",
+        "rationale": "Dynamic path segment \"{id}\" in GET /api/products/{id}"
+      }
+    ],
+    "entryPoint": "/api/products",
+    "environment": "local",
+    "evidence": [
+      {
+        "capturedAt": "2026-12-18T19:33:39.238Z",
+        "id": "ev-openapi-c7da8ff4",
+        "source": "examples/mock-ecommerce/openapi.json",
+        "summary": "OpenAPI/Swagger 3.0.3 specification \"MockShop E-Commerce API\" (7 paths)",
+        "type": "artifact_file"
+      },
+      {
+        "capturedAt": "2026-12-18T19:33:41.561Z",
+        "id": "ev-jrn-browse-and-discover-50152d9b",
+        "source": "journey-intelligence-engine",
+        "summary": "Reconstructed canonical Journey IR \"Browse And Discover\" (2 steps, 2 transactions, 1 dynamic values)",
+        "type": "analysis_note"
+      }
+    ],
+    "id": "jrn-browse-and-discover-50152d9b",
+    "irVersion": "1.0.0",
+    "name": "Browse And Discover",
+    "observationCount": 1,
+    "schemaVersion": "1.0.0",
+    "signatureFingerprint": "50152d9b75a1f669",
+    "sources": [
+      "openapi"
+    ],
+    "steps": [
+      {
+        "assertions": [
+          {
+            "expected": [
+              200
+            ],
+            "kind": "status_in"
+          }
+        ],
+        "dependsOnStepIds": [],
+        "evidenceIds": [
+          "ev-openapi-c7da8ff4"
+        ],
+        "expectedStatuses": [
+          200
+        ],
+        "headers": {},
+        "id": "step-1",
+        "isStateChanging": false,
+        "method": "GET",
+        "name": "GET /api/products",
+        "normalizedPath": "/api/products",
+        "order": 1,
+        "path": "/api/products",
+        "queryParams": {},
+        "requiresAuth": false,
+        "thinkTimeMs": 1000,
+        "transactionId": "tx-browse_catalog"
+      },
+      {
+        "assertions": [
+          {
+            "expected": [
+              200
+            ],
+            "kind": "status_in"
+          }
+        ],
+        "dependsOnStepIds": [
+          "step-1"
+        ],
+        "evidenceIds": [
+          "ev-openapi-c7da8ff4"
+        ],
+        "expectedStatuses": [
+          200
+        ],
+        "headers": {},
+        "id": "step-2",
+        "isStateChanging": false,
+        "method": "GET",
+        "name": "GET /api/products/{id}",
+        "normalizedPath": "/api/products/{id}",
+        "order": 2,
+        "path": "/api/products/{id}",
+        "queryParams": {},
+        "requiresAuth": false,
+        "thinkTimeMs": 1000,
+        "transactionId": "tx-detail_view"
+      }
+    ],
+    "transactions": [
+      {
+        "category": "browse_catalog",
+        "critical": false,
+        "id": "tx-browse_catalog",
+        "name": "Browse Catalog",
+        "slaP95Ms": 400,
+        "stepIds": [
+          "step-1"
+        ]
+      },
+      {
+        "category": "detail_view",
+        "critical": false,
+        "id": "tx-detail_view",
+        "name": "Detail View",
+        "slaP95Ms": 400,
+        "stepIds": [
+          "step-2"
+        ]
+      }
+    ],
+    "updatedAt": "2026-12-18T19:33:41.561Z"
+  },
+  "createdAt": "2026-12-18T19:33:41.671Z",
+  "format": "json",
+  "id": "journey-ir-jrn-browse-and-discover-50152d9b",
+  "schemaVersion": "1.0.0",
+  "sourceAgentId": "p3-journey-intelligence-agent",
+  "tags": [
+    "browse-and-discover",
+    "journey-ir",
+    "p3"
+  ],
+  "title": "Canonical Journey IR: Browse And Discover",
+  "updatedAt": "2026-12-18T19:33:41.671Z"
+}

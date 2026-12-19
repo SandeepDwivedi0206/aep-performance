@@ -1,0 +1,26 @@
+---
+description: Unified @ape/runtime contracts, slash command registry, event streaming, approval fail-closed rules, and secret safety
+globs: "packages/runtime/**/*.ts"
+alwaysApply: false
+---
+
+# APE Runtime Rules (`@ape/runtime`)
+
+1. **Single Unified Runtime Surface**
+   - Interactive CLI (`ape interactive`), non-interactive CLI (`ape exec` / subcommands), and Cursor `.cursor/commands/ape*.md` MUST all route through the same `@ape/runtime` contracts: `AgentCommandRegistry`, `NaturalLanguageIntentParser`, `CommandRouter`, `RuntimeEventStream`, `ExecutionPlanPresenter`, `ApprovalInteractionHandler`, and `OutputRenderer`.
+   - Cursor is strictly an optional operator/developer interface; APE must run completely independently via `@ape/cli` without Cursor.
+
+2. **Versioned Command Registry & Strict Argument Validation**
+   - Every slash command must validate against `SlashCommandDefinitionSchema` from `@ape/shared` and define an explicit Zod-backed argument validator.
+   - `CommandRouter` must never silently swallow unknown commands or fake success; return explicit `validation_error`, `blocked`, `needs_approval`, or `not_implemented` diagnostics.
+
+3. **Fail-Closed Approvals**
+   - `ApprovalInteractionHandler` must fail closed in non-interactive mode unless explicit operator authorization (`approved: true` with non-empty `approvedBy`) is provided.
+   - High-risk and critical actions must never be auto-approved without an explicit operator identity.
+
+4. **Mandatory Secret Redaction**
+   - Every emitted `RuntimeEvent` (`RuntimeEventStream`) and every rendered text/JSON output (`OutputRenderer`, `ExecutionPlanPresenter`) must be scrubbed through `redactSensitiveText` / `redactUnknownValue` from `@ape/policy`.
+   - Never persist raw secret values in session state or credential profile metadata; delegate secret values solely to `LocalSecretProvider`.
+
+5. **Vendor-Independent Intent Parsing**
+   - `NaturalLanguageIntentParser` must remain deterministic and independent of any LLM vendor SDK, validating every parsed intent with `ParsedIntentSchema`.

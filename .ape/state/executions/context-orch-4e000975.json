@@ -1,0 +1,201 @@
+{
+  "applicationId": "qa01",
+  "createdAt": "2026-12-18T11:06:33.495Z",
+  "evidence": [
+    {
+      "capturedAt": "2026-12-18T11:06:35.389Z",
+      "id": "ev-htrace-adee728949",
+      "source": "live-http-explorer",
+      "sourceAgentId": "live-discovery-agent",
+      "sourceTaskId": "plan-3d345c8e-task-1",
+      "summary": "LiveHttpExplorer visited 1 pages, sent 1 safe GET requests, discovered 0 forms and 0 endpoints (10 blocked, 1 redacted)",
+      "type": "http_observation"
+    },
+    {
+      "capturedAt": "2026-12-18T11:06:36.067Z",
+      "id": "ev-authprof-qa01-aa02a3ef",
+      "source": "auth-traffic-observer",
+      "sourceAgentId": "live-auth-intelligence-agent",
+      "sourceTaskId": "plan-3d345c8e-replan-1-1",
+      "summary": "Analyzed 2 sanitized auth observation(s): primary=httponly_cookie, tokens=5, protectedEndpoints=0",
+      "type": "analysis_note"
+    },
+    {
+      "capturedAt": "2026-12-18T11:06:36.175Z",
+      "id": "ev-auth-file-plan-3d345c8e-replan-1-1",
+      "path": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\qa01\\auth\\auth-profile.json",
+      "source": "live-auth-intelligence-agent",
+      "sourceAgentId": "live-auth-intelligence-agent",
+      "sourceTaskId": "plan-3d345c8e-replan-1-1",
+      "summary": "Persisted sanitized AuthenticationProfile to C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\qa01\\auth\\auth-profile.json",
+      "type": "artifact_file"
+    }
+  ],
+  "facts": {
+    "app:qa01::endpointCount": {
+      "competingClaims": [],
+      "confidence": 0.92,
+      "evidenceIds": [
+        "ev-htrace-adee728949"
+      ],
+      "history": [],
+      "key": "app:qa01::endpointCount",
+      "provenance": {
+        "attempt": 1,
+        "contextVersion": 2,
+        "recordedAt": "2026-12-18T11:06:35.739Z",
+        "sourceAgentId": "live-discovery-agent",
+        "sourceTaskId": "plan-3d345c8e-task-1",
+        "sourceType": "task_result"
+      },
+      "status": "observed",
+      "value": 0
+    },
+    "app:qa01::primaryAuthMechanism": {
+      "competingClaims": [],
+      "confidence": 0.9,
+      "evidenceIds": [
+        "ev-authprof-qa01-aa02a3ef",
+        "ev-auth-file-plan-3d345c8e-replan-1-1"
+      ],
+      "history": [],
+      "key": "app:qa01::primaryAuthMechanism",
+      "provenance": {
+        "attempt": 1,
+        "contextVersion": 3,
+        "recordedAt": "2026-12-18T11:06:36.306Z",
+        "sourceAgentId": "live-auth-intelligence-agent",
+        "sourceTaskId": "plan-3d345c8e-replan-1-1",
+        "sourceType": "task_result"
+      },
+      "status": "observed",
+      "value": "httponly_cookie"
+    }
+  },
+  "findings": [
+    {
+      "confidence": 0.92,
+      "finding": {
+        "attribute": "endpointCount",
+        "category": "application-discovery",
+        "details": {
+          "authSignalsDetected": true,
+          "formsDiscovered": 0,
+          "pagesVisited": 1
+        },
+        "id": "find-disc-plan-3d345c8e-task-1",
+        "severity": "info",
+        "subject": "app:qa01",
+        "summary": "Discovered 0 endpoint(s) and 1 page(s) for \"qa01\"",
+        "value": 0
+      },
+      "provenance": {
+        "attempt": 1,
+        "contextVersion": 2,
+        "recordedAt": "2026-12-18T11:06:35.739Z",
+        "sourceAgentId": "live-discovery-agent",
+        "sourceTaskId": "plan-3d345c8e-task-1",
+        "sourceType": "task_result"
+      }
+    },
+    {
+      "confidence": 0.9,
+      "finding": {
+        "attribute": "primaryAuthMechanism",
+        "category": "authentication-intelligence",
+        "details": {
+          "credentialProfileAvailable": null,
+          "detectedMechanisms": [
+            "cookie_session",
+            "httponly_cookie"
+          ],
+          "missingCredentialKeys": [],
+          "profileId": "authprof-qa01-aa02a3ef"
+        },
+        "id": "find-auth-plan-3d345c8e-replan-1-1",
+        "severity": "info",
+        "subject": "app:qa01",
+        "summary": "Primary auth mechanism \"httponly_cookie\" (5 token(s), 0 protected endpoint(s))",
+        "value": "httponly_cookie"
+      },
+      "provenance": {
+        "attempt": 1,
+        "contextVersion": 3,
+        "recordedAt": "2026-12-18T11:06:36.306Z",
+        "sourceAgentId": "live-auth-intelligence-agent",
+        "sourceTaskId": "plan-3d345c8e-replan-1-1",
+        "sourceType": "task_result"
+      }
+    }
+  ],
+  "orchestrationId": "orch-4e000975",
+  "parentObjective": "Explore application \"qa01\" (https://qa01-web.rethinkbhbeta.com/Healthcare#/Login) in read-only mode",
+  "quarantinedEvidence": [],
+  "relevantMemory": [],
+  "revisionHistory": [
+    {
+      "provenance": {
+        "contextVersion": 1,
+        "recordedAt": "2026-12-18T11:06:33.495Z",
+        "sourceAgentId": "orchestrator",
+        "sourceType": "objective"
+      },
+      "summary": "Initialized context for objective with 0 relevant memory summary item(s)",
+      "version": 1
+    },
+    {
+      "provenance": {
+        "attempt": 1,
+        "contextVersion": 2,
+        "recordedAt": "2026-12-18T11:06:35.739Z",
+        "sourceAgentId": "live-discovery-agent",
+        "sourceTaskId": "plan-3d345c8e-task-1",
+        "sourceType": "task_result"
+      },
+      "summary": "Enriched from task \"plan-3d345c8e-task-1\" (1 finding(s), 1 evidence ref(s))",
+      "version": 2
+    },
+    {
+      "provenance": {
+        "attempt": 1,
+        "contextVersion": 3,
+        "recordedAt": "2026-12-18T11:06:36.306Z",
+        "sourceAgentId": "live-auth-intelligence-agent",
+        "sourceTaskId": "plan-3d345c8e-replan-1-1",
+        "sourceType": "task_result"
+      },
+      "summary": "Enriched from task \"plan-3d345c8e-replan-1-1\" (1 finding(s), 2 evidence ref(s))",
+      "version": 3
+    }
+  ],
+  "schemaVersion": "1.0.0",
+  "taskOutputs": {
+    "plan-3d345c8e-replan-1-1": {
+      "applicationId": "qa01",
+      "authEndpoints": {},
+      "credentialAvailability": null,
+      "detectedMechanisms": [
+        "cookie_session",
+        "httponly_cookie"
+      ],
+      "memoryRecordId": "auth-profile-qa01",
+      "primaryMechanism": "httponly_cookie",
+      "profileFilePath": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\qa01\\auth\\auth-profile.json",
+      "profileId": "authprof-qa01-aa02a3ef",
+      "protectedEndpointCount": 0,
+      "tokenCount": "[REDACTED]"
+    },
+    "plan-3d345c8e-task-1": {
+      "applicationId": "qa01",
+      "authObservationsCount": 1,
+      "authSignalsDetected": true,
+      "bundleFile": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\qa01\\discovery\\discovery-bundle.json",
+      "endpointsCount": 0,
+      "endpointsFile": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\qa01\\discovery\\endpoint-inventory.json",
+      "formsDiscovered": 0,
+      "pagesVisited": 1
+    }
+  },
+  "updatedAt": "2026-12-18T11:06:36.306Z",
+  "version": 3
+}

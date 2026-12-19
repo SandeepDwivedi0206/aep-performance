@@ -1,0 +1,21 @@
+{
+  "agentId": "live-api-verification-agent",
+  "attempt": 1,
+  "createdAt": "2026-12-18T11:06:48.383Z",
+  "id": "chk-1797592008373-0002",
+  "progressPercent": 100,
+  "schemaVersion": "1.0.0",
+  "state": {
+    "reportId": "apiver-b09c864ca0",
+    "summary": {
+      "blocked": 0,
+      "discovered": 0,
+      "failed": 0,
+      "requiresReview": 0,
+      "totalEndpoints": 0,
+      "verified": 0
+    }
+  },
+  "stepName": "api-verify-complete",
+  "taskId": "plan-2004cce1-task-1"
+}

@@ -1,0 +1,14 @@
+{
+  "agentId": "live-discovery-agent",
+  "attempt": 1,
+  "createdAt": "2026-12-18T11:06:33.770Z",
+  "id": "chk-1797591993760-0001",
+  "progressPercent": 15,
+  "schemaVersion": "1.0.0",
+  "state": {
+    "applicationId": "qa01",
+    "baseUrl": "https://qa01-web.rethinkbhbeta.com/Healthcare#/Login"
+  },
+  "stepName": "discovery-init",
+  "taskId": "plan-3d345c8e-task-1"
+}

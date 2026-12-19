@@ -1,0 +1,177 @@
+{
+  "applicationId": "demo-shop",
+  "category": "applications",
+  "checksum": "d775136409c147d14dbb05930c0f2bbefef2b21a061cf75b10e3d390e689e7ca",
+  "confidence": 0.9,
+  "content": {
+    "allowedOrigins": [
+      "https://qa01-web.rethinkbhbeta.com"
+    ],
+    "applicationId": "demo-shop",
+    "approvalRequiredForLiveAuth": true,
+    "authEndpoints": {},
+    "confidence": 0.9,
+    "detectedMechanisms": [
+      "cookie_session",
+      "httponly_cookie"
+    ],
+    "endpointDependencies": [
+      {
+        "authHeaderOrCookieNames": [],
+        "canTriggerReauth": false,
+        "confidence": 0.8,
+        "cookieSessionDependency": false,
+        "endpointId": "ep-get-healthcare-f215647c5d",
+        "method": "GET",
+        "normalizedPath": "/Healthcare",
+        "observedChallengeStatuses": [],
+        "refreshBehavior": "none",
+        "requiredScopes": [],
+        "requiredTokenKinds": [],
+        "requiresAuth": false,
+        "requiresCsrf": false,
+        "verificationStatus": "discovered",
+        "wwwAuthenticateSchemes": []
+      }
+    ],
+    "environment": "local",
+    "evidence": [
+      {
+        "capturedAt": "2026-12-18T11:00:22.628Z",
+        "id": "ev-authprof-demo-shop-7dc73feb",
+        "source": "auth-traffic-observer",
+        "summary": "Analyzed 2 sanitized auth observation(s): primary=httponly_cookie, tokens=5, protectedEndpoints=0",
+        "type": "analysis_note"
+      }
+    ],
+    "failurePolicy": {
+      "abortVuOnAuthFailure": true,
+      "failClosed": true,
+      "maxReauthRetriesPerIteration": 1,
+      "reauthOnStatuses": [
+        401
+      ]
+    },
+    "generatedAt": "2026-12-18T11:00:22.628Z",
+    "id": "authprof-demo-shop-7dc73feb",
+    "idpOrigins": [],
+    "primaryMechanism": "httponly_cookie",
+    "requiredSecretRefs": [
+      {
+        "description": "Test account username",
+        "key": "APE_AUTH_USERNAME",
+        "name": "auth-username",
+        "required": true,
+        "source": "env"
+      },
+      {
+        "description": "Test account password",
+        "key": "APE_AUTH_PASSWORD",
+        "name": "auth-password",
+        "required": true,
+        "source": "env"
+      }
+    ],
+    "schemaVersion": "1.0.0",
+    "sessionIsolation": "per_vu_isolated",
+    "tokens": [
+      {
+        "cookieAttributes": {
+          "domain": "qa01-web.rethinkbhbeta.com",
+          "httpOnly": true,
+          "path": "/",
+          "sameSite": "None",
+          "secure": true
+        },
+        "extractionExpression": "TiPMix",
+        "extractionLocation": "cookie",
+        "injectionLocation": "cookie",
+        "injectionTargetName": "TiPMix",
+        "injectionTemplate": "TiPMix={{TiPMix}}",
+        "jwtClaimKeys": [],
+        "refreshBeforeExpirySeconds": 30,
+        "rotatesOnRefresh": false,
+        "tokenKind": "session_cookie"
+      },
+      {
+        "cookieAttributes": {
+          "domain": "qa01-web.rethinkbhbeta.com",
+          "httpOnly": true,
+          "path": "/",
+          "sameSite": "None",
+          "secure": true
+        },
+        "extractionExpression": "x-ms-routing-name",
+        "extractionLocation": "cookie",
+        "injectionLocation": "cookie",
+        "injectionTargetName": "x-ms-routing-name",
+        "injectionTemplate": "x-ms-routing-name={{x-ms-routing-name}}",
+        "jwtClaimKeys": [],
+        "refreshBeforeExpirySeconds": 30,
+        "rotatesOnRefresh": false,
+        "tokenKind": "session_cookie"
+      },
+      {
+        "cookieAttributes": {
+          "httpOnly": true,
+          "path": "/",
+          "sameSite": "Lax",
+          "secure": true
+        },
+        "extractionExpression": "ASP.NET_SessionId",
+        "extractionLocation": "cookie",
+        "injectionLocation": "cookie",
+        "injectionTargetName": "ASP.NET_SessionId",
+        "injectionTemplate": "ASP.NET_SessionId={{ASP.NET_SessionId}}",
+        "jwtClaimKeys": [],
+        "refreshBeforeExpirySeconds": 30,
+        "rotatesOnRefresh": false,
+        "tokenKind": "session_cookie"
+      },
+      {
+        "cookieAttributes": {
+          "httpOnly": true,
+          "path": "/",
+          "secure": true
+        },
+        "extractionExpression": "__RequestVerificationToken",
+        "extractionLocation": "cookie",
+        "injectionLocation": "cookie",
+        "injectionTargetName": "__RequestVerificationToken",
+        "injectionTemplate": "__RequestVerificationToken={{__RequestVerificationToken}}",
+        "jwtClaimKeys": [],
+        "refreshBeforeExpirySeconds": 30,
+        "rotatesOnRefresh": false,
+        "tokenKind": "session_cookie"
+      },
+      {
+        "cookieAttributes": {
+          "httpOnly": false,
+          "secure": false
+        },
+        "extractionExpression": "[REDACTED]",
+        "extractionLocation": "cookie",
+        "injectionLocation": "cookie",
+        "injectionTargetName": "[REDACTED]",
+        "injectionTemplate": "[REDACTED]={{[REDACTED]}}",
+        "jwtClaimKeys": [],
+        "refreshBeforeExpirySeconds": 30,
+        "rotatesOnRefresh": false,
+        "tokenKind": "session_cookie"
+      }
+    ],
+    "updatedAt": "2026-12-18T11:00:22.628Z"
+  },
+  "createdAt": "2026-12-18T10:58:52.482Z",
+  "format": "json",
+  "id": "auth-profile-demo-shop",
+  "schemaVersion": "1.0.0",
+  "sourceAgentId": "live-auth-intelligence-agent",
+  "sourceTaskId": "plan-20f86bf3-replan-1-1",
+  "tags": [
+    "auth-profile",
+    "httponly_cookie"
+  ],
+  "title": "Authentication Profile (demo-shop)",
+  "updatedAt": "2026-12-18T11:00:22.653Z"
+}

@@ -1,0 +1,87 @@
+{
+  "events": [
+    {
+      "details": {
+        "applicationId": "qa01",
+        "objective": "Verify API inventory across 8 categories for \"qa01\"",
+        "targetUrl": "https://qa01-web.rethinkbhbeta.com/Healthcare#/Login"
+      },
+      "eventId": "evt-0001-cb4aae",
+      "orchestrationId": "orch-6a0eeb43",
+      "schemaVersion": "1.0.0",
+      "timestamp": "2026-12-18T10:58:11.296Z",
+      "type": "objective_received"
+    },
+    {
+      "details": {
+        "planId": "plan-f216ee89",
+        "plannerId": "deterministic-dev-planner",
+        "taskCount": 1
+      },
+      "eventId": "evt-0002-ad96dc",
+      "orchestrationId": "orch-6a0eeb43",
+      "schemaVersion": "1.0.0",
+      "timestamp": "2026-12-18T10:58:11.355Z",
+      "type": "plan_created"
+    },
+    {
+      "details": {
+        "delegationDepth": 0,
+        "dependencies": [],
+        "priority": 5,
+        "requiredCapability": "api-verification"
+      },
+      "eventId": "evt-0003-d20be8",
+      "orchestrationId": "orch-6a0eeb43",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-f216ee89-task-1",
+      "timestamp": "2026-12-18T10:58:11.401Z",
+      "type": "task_created"
+    },
+    {
+      "details": {
+        "agentId": "live-api-verification-agent",
+        "reassignedFrom": [],
+        "reservationId": "res-1",
+        "score": 178
+      },
+      "eventId": "evt-0004-14ff47",
+      "orchestrationId": "orch-6a0eeb43",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-f216ee89-task-1",
+      "timestamp": "2026-12-18T10:58:11.433Z",
+      "type": "agent_selected"
+    },
+    {
+      "details": {
+        "agentId": "live-api-verification-agent",
+        "attempt": 1,
+        "delegationDepth": 0
+      },
+      "eventId": "evt-0005-dd4541",
+      "orchestrationId": "orch-6a0eeb43",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-f216ee89-task-1",
+      "timestamp": "2026-12-18T10:58:11.476Z",
+      "type": "task_delegated"
+    },
+    {
+      "details": {
+        "blockedTaskIds": [],
+        "failedTaskIds": [
+          "plan-f216ee89-task-1"
+        ],
+        "status": "failed",
+        "summary": "Orchestration failed: 1 task(s) failed (plan-f216ee89-task-1)."
+      },
+      "eventId": "evt-0006-a5a448",
+      "orchestrationId": "orch-6a0eeb43",
+      "schemaVersion": "1.0.0",
+      "timestamp": "2026-12-18T10:58:11.579Z",
+      "type": "objective_failed"
+    }
+  ],
+  "orchestrationId": "orch-6a0eeb43",
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-18T10:58:11.579Z"
+}

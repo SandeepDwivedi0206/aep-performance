@@ -1,0 +1,62 @@
+{
+  "agentId": "live-api-verification-agent",
+  "blockers": [],
+  "confidence": 0.94,
+  "evidence": [
+    {
+      "capturedAt": "2026-12-18T11:06:48.461Z",
+      "id": "ev-apiver-plan-2004cce1-task-1",
+      "path": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\qa01\\verification\\api-verification-report.json",
+      "source": "live-api-verification-agent",
+      "summary": "API verification report \"apiver-b09c864ca0\" (0 verified, 0 blocked)",
+      "type": "artifact_file"
+    }
+  ],
+  "findings": [
+    {
+      "attribute": "apiVerificationSummary",
+      "category": "api-verification",
+      "details": {
+        "readOnlyMode": true,
+        "reportId": "apiver-b09c864ca0"
+      },
+      "id": "find-apiver-plan-2004cce1-task-1",
+      "severity": "info",
+      "subject": "app:qa01",
+      "summary": "Verified 0/0 endpoint(s) (failed=0, blocked=0, review=0)",
+      "value": {
+        "blocked": 0,
+        "discovered": 0,
+        "failed": 0,
+        "requiresReview": 0,
+        "totalEndpoints": 0,
+        "verified": 0
+      }
+    }
+  ],
+  "investigationRequests": [],
+  "missingInformation": [],
+  "output": {
+    "applicationId": "qa01",
+    "readOnlyMode": true,
+    "reportFilePath": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\qa01\\verification\\api-verification-report.json",
+    "reportId": "apiver-b09c864ca0",
+    "summary": {
+      "blocked": 0,
+      "discovered": 0,
+      "failed": 0,
+      "requiresReview": 0,
+      "totalEndpoints": 0,
+      "verified": 0
+    }
+  },
+  "recommendedCapabilities": [],
+  "recommendedNextActions": [],
+  "status": "completed",
+  "taskId": "plan-2004cce1-task-1",
+  "timestamps": {
+    "completedAt": "2026-12-18T11:06:48.461Z",
+    "durationMs": 1694,
+    "startedAt": "2026-12-18T11:06:46.767Z"
+  }
+}

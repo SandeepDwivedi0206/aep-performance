@@ -1,0 +1,22 @@
+---
+description: Mandatory security policy enforcement, domain allowlists, and safe exploration controls
+globs: "packages/{policy,agents,orchestrator,integrations}/**/*.ts"
+alwaysApply: false
+---
+
+# APE Security Policy Rules
+
+1. **Centralized Policy Enforcement (`@ape/policy`)**
+   - Every task dispatch and outbound target request must pass through `PolicyEngine`.
+   - No specialist agent, planner, or integration adapter may bypass `PolicyEngine` checks.
+
+2. **Six Mandatory Controls**
+   - **Allowed Target Domains**: Reject any `targetUrl` or outbound request whose hostname is not explicitly permitted by `allowedDomains`.
+   - **Read-Only Exploration by Default**: Reject mutating tasks and non-read-only HTTP methods (`POST`, `PUT`, `PATCH`, `DELETE`) unless explicitly approved.
+   - **Approval-Required Actions**: Gate actions listed in `approvalRequiredActions` or `requiresApproval: true` into `needs_approval` until `approvedBy` is recorded.
+   - **Maximum Task Attempts**: Enforce `maxTaskAttempts` across retries and crash recoveries.
+   - **Execution Timeouts**: Enforce `defaultTaskTimeoutMs` / `maxTaskTimeoutMs` using `AbortController` timeouts.
+   - **Delegation Limits**: Enforce `maxDelegationDepth`, `maxTasksPerPlan`, and `maxConcurrentTasks` to prevent unbounded agent fan-out.
+
+3. **Filesystem Containment**
+   - Validate all external IDs (`SafeIdentifierSchema`) and resolve paths exclusively via `ensureSafeSubpath` to prevent path traversal (`..`).

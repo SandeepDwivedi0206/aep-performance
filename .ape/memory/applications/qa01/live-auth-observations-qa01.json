@@ -1,0 +1,91 @@
+{
+  "applicationId": "qa01",
+  "category": "applications",
+  "checksum": "b708c7876e1187a68a8762ec2bc800ac35e74b102742de43d4f4a9f5a00f384c",
+  "confidence": 0.9,
+  "content": {
+    "applicationId": "qa01",
+    "observations": [
+      {
+        "method": "GET",
+        "normalizedPath": "/Healthcare",
+        "origin": "https://qa01-web.rethinkbhbeta.com",
+        "redactedUrl": "https://qa01-web.rethinkbhbeta.com/Healthcare#/Login",
+        "requestHeaderNames": [
+          "accept",
+          "user-agent"
+        ],
+        "responseHeaderNames": [
+          "accept-ranges",
+          "cache-control",
+          "connection",
+          "content-encoding",
+          "content-length",
+          "content-security-policy",
+          "content-type",
+          "date",
+          "set-cookie",
+          "strict-transport-security",
+          "vary",
+          "x-azure-ref",
+          "x-cache",
+          "x-frame-options"
+        ],
+        "setCookieMetadata": [
+          {
+            "domain": "qa01-web.rethinkbhbeta.com",
+            "httpOnly": true,
+            "name": "TiPMix",
+            "path": "/",
+            "sameSite": "None",
+            "secure": true
+          },
+          {
+            "domain": "qa01-web.rethinkbhbeta.com",
+            "httpOnly": true,
+            "name": "x-ms-routing-name",
+            "path": "/",
+            "sameSite": "None",
+            "secure": true
+          },
+          {
+            "httpOnly": true,
+            "name": "ASP.NET_SessionId",
+            "path": "/",
+            "sameSite": "Lax",
+            "secure": true
+          },
+          {
+            "httpOnly": true,
+            "name": "ASP.NET_SessionId",
+            "path": "/",
+            "sameSite": "Lax",
+            "secure": true
+          },
+          {
+            "httpOnly": true,
+            "name": "__RequestVerificationToken",
+            "path": "/",
+            "secure": true
+          }
+        ],
+        "source": "http_probe",
+        "status": 200,
+        "timestamp": "2026-12-18T11:11:39.307Z",
+        "tokenFieldPaths": []
+      }
+    ]
+  },
+  "createdAt": "2026-12-18T11:06:35.543Z",
+  "format": "json",
+  "id": "live-auth-observations-qa01",
+  "schemaVersion": "1.0.0",
+  "sourceAgentId": "live-discovery-agent",
+  "sourceTaskId": "plan-d34f04ad-task-1",
+  "tags": [
+    "auth-observations",
+    "p10"
+  ],
+  "title": "Sanitized Auth Observations (qa01)",
+  "updatedAt": "2026-12-18T11:11:39.520Z"
+}

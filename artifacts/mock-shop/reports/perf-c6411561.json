@@ -1,0 +1,156 @@
+{
+  "anomalies": [],
+  "applicationId": "mock-shop",
+  "bottlenecks": [],
+  "capacityEstimate": {
+    "confidence": 0.65,
+    "estimatedMaxSustainableRps": 16.41,
+    "headroomPct": 75,
+    "kneeOfCurveRps": 12.31,
+    "limitingFactor": "response_latency_budget",
+    "observedThroughputRps": 4.1,
+    "saturationDetected": false
+  },
+  "evidence": [
+    {
+      "capturedAt": "2026-12-18T18:26:12.021Z",
+      "id": "ev-run-run-8a09f75d",
+      "source": "performance-intelligence",
+      "summary": "Execution summary for run-8a09f75d: 40 requests, p95=181ms, p99=238ms, err=0%, rps=4.103",
+      "type": "analysis_note"
+    }
+  ],
+  "forecast": {
+    "basis": "Linear regression across 1 run(s) projecting +3 runs ahead.",
+    "confidence": 0.4,
+    "horizonRuns": 3,
+    "projectedErrorRatePct": 0,
+    "projectedP95Ms": 181,
+    "projectedThroughputRps": 4.1
+  },
+  "generatedAt": "2026-12-18T18:26:12.021Z",
+  "rca": {
+    "epistemicGuardNote": "Hypotheses are inferred from observed telemetry and are NOT confirmed root causes until verified via controlled profiling or instrumentation.",
+    "hypotheses": [],
+    "measuredFacts": [
+      {
+        "evidenceRef": "ev-run-run-8a09f75d",
+        "id": "fact-p95",
+        "metric": "p95Ms",
+        "statement": "Observed p95 response latency was 181ms across 40 requests.",
+        "unit": "ms",
+        "value": 181
+      },
+      {
+        "evidenceRef": "ev-run-run-8a09f75d",
+        "id": "fact-err",
+        "metric": "errorRatePct",
+        "statement": "Observed HTTP error rate was 0% (0 failed requests).",
+        "unit": "%",
+        "value": 0
+      },
+      {
+        "evidenceRef": "ev-run-run-8a09f75d",
+        "id": "fact-rps",
+        "metric": "throughputRps",
+        "statement": "Observed aggregate throughput was 4.103 requests/sec.",
+        "unit": "rps",
+        "value": 4.103
+      }
+    ],
+    "recommendations": [
+      {
+        "action": "Save run \"run-8a09f75d\" as a versioned baseline and monitor p95/error-rate trends across subsequent releases.",
+        "evidenceRefs": [
+          "ev-run-run-8a09f75d"
+        ],
+        "expectedImpact": "Enable automated regression detection on future builds.",
+        "id": "rec-baseline",
+        "linkedHypothesisIds": [],
+        "priority": "low",
+        "requiresHumanApproval": false,
+        "title": "Promote run as performance baseline and track longitudinal trends"
+      }
+    ],
+    "statisticalInferences": [
+      {
+        "confidence": 0.65,
+        "id": "inf-capacity",
+        "method": "utilization-headroom-extrapolation",
+        "statement": "Estimated maximum sustainable throughput is ~16.41 rps with knee-of-curve near 12.31 rps (75% headroom).",
+        "supportingFactIds": [
+          "fact-rps",
+          "fact-p95"
+        ]
+      }
+    ]
+  },
+  "reportId": "perf-c6411561",
+  "resultSummary": {
+    "avgMs": 119.5,
+    "durationSeconds": 9.75,
+    "errorRatePct": 0,
+    "failedRequests": 0,
+    "maxMs": 238,
+    "minMs": 45,
+    "p50Ms": 114,
+    "p90Ms": 177,
+    "p95Ms": 181,
+    "p99Ms": 238,
+    "perEndpoint": [
+      {
+        "avgMs": 116,
+        "errorRatePct": 0,
+        "failures": 0,
+        "label": "step-1",
+        "maxMs": 181,
+        "p50Ms": 109,
+        "p90Ms": 173,
+        "p95Ms": 177,
+        "p99Ms": 181,
+        "requests": 20
+      },
+      {
+        "avgMs": 123,
+        "errorRatePct": 0,
+        "failures": 0,
+        "label": "step-2",
+        "maxMs": 238,
+        "p50Ms": 122,
+        "p90Ms": 178,
+        "p95Ms": 208,
+        "p99Ms": 238,
+        "requests": 20
+      }
+    ],
+    "throughputRps": 4.103,
+    "totalRequests": 40
+  },
+  "runId": "run-8a09f75d",
+  "schemaVersion": "1.0.0",
+  "slaBreaches": [],
+  "slaPassed": true,
+  "trends": [
+    {
+      "direction": "stable",
+      "metric": "p95Ms",
+      "rSquared": 0,
+      "sampleCount": 1,
+      "slopePerRun": 0
+    },
+    {
+      "direction": "stable",
+      "metric": "errorRatePct",
+      "rSquared": 0,
+      "sampleCount": 1,
+      "slopePerRun": 0
+    },
+    {
+      "direction": "stable",
+      "metric": "throughputRps",
+      "rSquared": 0,
+      "sampleCount": 1,
+      "slopePerRun": 0
+    }
+  ]
+}

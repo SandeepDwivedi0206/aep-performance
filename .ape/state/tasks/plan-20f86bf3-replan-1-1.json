@@ -1,0 +1,40 @@
+{
+  "actionType": "read_only_discovery",
+  "applicationId": "demo-shop",
+  "assignedAgentId": "live-auth-intelligence-agent",
+  "attempts": 1,
+  "delegationDepth": 1,
+  "dependencies": [
+    {
+      "taskId": "plan-20f86bf3-task-1",
+      "type": "must_complete"
+    }
+  ],
+  "description": "Discovery observed authentication signals (1 sanitized auth observation(s), strategy=cookie_session).",
+  "failedAgentIds": [],
+  "id": "plan-20f86bf3-replan-1-1",
+  "input": {
+    "applicationId": "demo-shop",
+    "environment": "local"
+  },
+  "lastCheckpointId": "chk-1797591622683-0006",
+  "maxAttempts": 3,
+  "orchestrationId": "orch-c6e2f573",
+  "parentTaskId": "plan-20f86bf3-task-1",
+  "planId": "plan-20f86bf3",
+  "priority": 8,
+  "readOnly": true,
+  "requiredCapability": "authentication-intelligence",
+  "requiresApproval": false,
+  "schemaVersion": "1.0.0",
+  "status": "completed",
+  "targetUrl": "https://qa01-web.rethinkbhbeta.com/Healthcare",
+  "timeoutMs": 30000,
+  "timestamps": {
+    "completedAt": "2026-12-18T11:00:22.788Z",
+    "createdAt": "2026-12-18T11:00:22.048Z",
+    "startedAt": "2026-12-18T11:00:22.504Z",
+    "updatedAt": "2026-12-18T11:00:22.788Z"
+  },
+  "title": "Analyze authentication flows for demo-shop"
+}

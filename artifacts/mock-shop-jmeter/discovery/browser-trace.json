@@ -1,0 +1,88 @@
+{
+  "applicationId": "mock-shop-jmeter",
+  "blockedUrls": [],
+  "completedAt": "2026-12-18T19:33:40.831Z",
+  "engine": "ego-lite",
+  "environment": "local",
+  "evidence": [
+    {
+      "capturedAt": "2026-12-18T19:33:40.831Z",
+      "id": "ev-btrace-ego-42b529bd",
+      "source": "browser:ego-lite",
+      "summary": "ego(lite) explored 1 pages and 1 network calls",
+      "type": "http_observation"
+    }
+  ],
+  "interactions": [],
+  "isDeterministicTestAdapter": false,
+  "networkCalls": [
+    {
+      "contentType": "text/html; charset=utf-8",
+      "durationMs": 73,
+      "id": "ego-net-1",
+      "initiatorPageUrl": "http://127.0.0.1:4100/",
+      "method": "GET",
+      "normalizedPath": "/",
+      "redactedFields": [],
+      "requestHeaders": {
+        "sec-ch-ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"",
+        "sec-ch-ua-mobile": "?0",
+        "sec-ch-ua-platform": "\"Windows\"",
+        "upgrade-insecure-requests": "1",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+      },
+      "responseHeaders": {
+        "connection": "keep-alive",
+        "content-length": "4293",
+        "content-type": "text/html; charset=utf-8",
+        "date": "Fri, 18 Dec 2026 19:33:40 GMT",
+        "keep-alive": "timeout=5"
+      },
+      "status": 200,
+      "timestamp": "2026-12-18T19:33:40.756Z",
+      "url": "http://127.0.0.1:4100/"
+    }
+  ],
+  "pages": [
+    {
+      "components": [
+        {
+          "id": "cmp-1",
+          "kind": "button",
+          "label": "Sign In (Demo)",
+          "selector": "button",
+          "triggersMutation": false
+        },
+        {
+          "id": "cmp-2",
+          "kind": "button",
+          "label": "Checkout (0)",
+          "selector": "button",
+          "triggersMutation": false
+        },
+        {
+          "id": "cmp-3",
+          "kind": "button",
+          "label": "Search",
+          "selector": "button",
+          "triggersMutation": false
+        }
+      ],
+      "id": "ego-page-1",
+      "networkCallIds": [
+        "ego-net-1"
+      ],
+      "outboundLinks": [],
+      "path": "/",
+      "title": "MockShop — E-Commerce Storefront",
+      "url": "http://127.0.0.1:4100/",
+      "visitedAt": "2026-12-18T19:33:40.762Z"
+    }
+  ],
+  "readOnlyEnforced": true,
+  "redactedCount": 0,
+  "schemaVersion": "1.0.0",
+  "startUrl": "http://127.0.0.1:4100/",
+  "startedAt": "2026-12-18T19:33:40.047Z",
+  "traceId": "btrace-ego-42b529bd"
+}

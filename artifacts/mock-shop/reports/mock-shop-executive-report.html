@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MockShop Performance Engineering Report — APE Executive Summary</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --pass-bg: #dcfce7;
+      --pass-text: #166534;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --bar-p50: #3b82f6;
+      --bar-p95: #f59e0b;
+      --bar-p99: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      padding: 36px 32px;
+      border-radius: 16px;
+      margin-bottom: 28px;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 1.9rem;
+      letter-spacing: -0.02em;
+    }
+    header p {
+      margin: 0;
+      color: #cbd5e1;
+      max-width: 780px;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+      font-size: 0.85rem;
+    }
+    .pill {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 4px 12px;
+      border-radius: 999px;
+      color: #e2e8f0;
+    }
+    .badge-pass {
+      display: inline-block;
+      background: var(--pass-bg);
+      color: var(--pass-text);
+      font-weight: 600;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .badge-warn {
+      display: inline-block;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      font-weight: 600;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .kpi-label {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .kpi-value {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin: 6px 0 4px;
+    }
+    .kpi-note {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px 28px;
+      margin-bottom: 24px;
+    }
+    section h2 {
+      margin: 0 0 8px;
+      font-size: 1.3rem;
+    }
+    .section-lead {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tr:last-child td { border-bottom: none; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .suite-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .suite-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      background: #fcfdff;
+    }
+    .suite-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .suite-card p {
+      margin: 8px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .bar-group {
+      margin-top: 14px;
+    }
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+    }
+    .bar-label {
+      width: 120px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .bar-track {
+      flex: 1;
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 7px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 7px;
+    }
+    .bar-val {
+      width: 78px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+    .callout {
+      border-left: 4px solid var(--accent);
+      background: #eff6ff;
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin: 14px 0;
+      font-size: 0.93rem;
+    }
+    .callout.warn {
+      border-left-color: #d97706;
+      background: #fffbeb;
+    }
+    ul.clean {
+      margin: 10px 0 0;
+      padding-left: 20px;
+    }
+    ul.clean li {
+      margin-bottom: 8px;
+    }
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.84rem;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-top: 32px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>MockShop E-Commerce — Performance Engineering Report</h1>
+      <p>
+        A plain-English walkthrough of how the MockShop website behaved under normal, heavy, extreme,
+        and sudden-spike traffic using real <strong>k6 v2.4.0</strong> load generation orchestrated by APE.
+      </p>
+      <div class="meta-row">
+        <span class="pill">Target: http://127.0.0.1:4100</span>
+        <span class="pill">Engine: k6 v2.4.0 (local_k6)</span>
+        <span class="pill">Simulated Slowdown: 20&times; latency</span>
+        <span class="pill">Journey: Browse &amp; Discover</span>
+        <span class="pill">Overall SLA: PASS (4 / 4 Suites)</span>
+      </div>
+    </header>
+
+    <div class="grid-4">
+      <div class="kpi">
+        <div class="kpi-label">Total Requests Served</div>
+        <div class="kpi-value">1,658</div>
+        <div class="kpi-note">Across Performance, Load, Stress, and Spike runs</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Reliability (Error Rate)</div>
+        <div class="kpi-value" style="color:#166534;">100% OK</div>
+        <div class="kpi-note">0 failed requests out of 1,658 total calls</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Peak Throughput</div>
+        <div class="kpi-value">42.71 req/s</div>
+        <div class="kpi-note">Achieved during the 60-VU Spike test</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Tail Latency (p95)</div>
+        <div class="kpi-value">462 – 488 ms</div>
+        <div class="kpi-note">Consistent even as traffic scaled 12&times;</div>
+      </div>
+    </div>
+
+    <section>
+      <h2>1. The Short Story (Executive Summary)</h2>
+      <p class="section-lead">If you only read one section, read this one.</p>
+      <div class="callout">
+        <strong>Bottom Line:</strong> Even with an intentional <strong>20&times; backend slowdown</strong> enabled,
+        MockShop stayed <strong>100% reliable (0% errors)</strong> and met every SLA target across all four test suites.
+        Throughput scaled smoothly from <strong>3.57 req/s</strong> at 5 virtual users up to <strong>42.71 req/s</strong>
+        during a sudden 60-user spike, while 95% of requests consistently finished in under <strong>490 ms</strong>.
+      </div>
+      <p>
+        One early warning signal was flagged during the <strong>Stress test</strong> (40 virtual users for 28 seconds):
+        APE detected a mild <strong>tail-latency bottleneck on <code>step-1</code></strong> (<code>GET /api/products</code>),
+        where p95 crept up to <code>487.98 ms</code>. It did not breach the SLA or cause errors, but it is the first place
+        to optimize before pushing traffic higher.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. What Each Test Means &amp; How MockShop Performed</h2>
+      <p class="section-lead">
+        Performance engineering uses four complementary lenses so you know how a system behaves on a quiet Tuesday,
+        a busy sale, a prolonged surge, and a sudden viral spike.
+      </p>
+      <div class="suite-grid">
+        <div class="suite-card">
+          <h3>Performance Baseline <span class="badge-pass">PASS</span></h3>
+          <div><strong>5 VUs &bull; 15s &bull; Run <code>run-64e33940</code></strong></div>
+          <p>
+            <strong>What it answers:</strong> "How fast is the site for a handful of normal shoppers?"<br />
+            <strong>Result:</strong> 52 requests at <strong>3.57 req/s</strong>, median <strong>302 ms</strong>,
+            p95 <strong>462 ms</strong>, 0 errors. Establishes our clean baseline under the 20&times; slowdown.
+          </p>
+        </div>
+        <div class="suite-card">
+          <h3>Load Test <span class="badge-pass">PASS</span></h3>
+          <div><strong>15 VUs &bull; 25s &bull; Run <code>run-9930bd1c</code></strong></div>
+          <p>
+            <strong>What it answers:</strong> "Can the site handle expected busy-hour traffic smoothly?"<br />
+            <strong>Result:</strong> 250 requests at <strong>9.94 req/s</strong>, median <strong>283 ms</strong>,
+            p95 <strong>474 ms</strong>, 0 errors. Latency barely moved compared to baseline.
+          </p>
+        </div>
+        <div class="suite-card">
+          <h3>Stress Test <span class="badge-warn">PASS &bull; 1 Bottleneck</span></h3>
+          <div><strong>40 VUs &bull; 28s &bull; Run <code>run-cd42d1eb</code></strong></div>
+          <p>
+            <strong>What it answers:</strong> "Where does the system start to strain under sustained heavy load?"<br />
+            <strong>Result:</strong> 716 requests at <strong>25.91 req/s</strong>, p95 <strong>488 ms</strong>,
+            max <strong>518 ms</strong>, 0 errors. Flagged 1 unverified tail-latency hypothesis on <code>step-1</code>.
+          </p>
+        </div>
+        <div class="suite-card">
+          <h3>Spike Test <span class="badge-pass">PASS</span></h3>
+          <div><strong>60 VUs &bull; 14s (2s ramp) &bull; Run <code>run-f3177aee</code></strong></div>
+          <p>
+            <strong>What it answers:</strong> "Does the site survive a sudden flash-sale surge?"<br />
+            <strong>Result:</strong> 640 requests at <strong>42.71 req/s</strong>, p95 <strong>466 ms</strong>,
+            0 errors. The Node.js event loop absorbed the 2-second burst without dropping a single connection.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Side-by-Side Metrics Comparison</h2>
+      <p class="section-lead">All numbers below are directly measured by local <code>k6.exe v2.4.0</code> against <code>http://127.0.0.1:4100</code>.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Suite</th>
+            <th>Run ID</th>
+            <th class="num">VUs</th>
+            <th class="num">Requests</th>
+            <th class="num">Errors</th>
+            <th class="num">Throughput (RPS)</th>
+            <th class="num">p50 (Median)</th>
+            <th class="num">p95</th>
+            <th class="num">p99</th>
+            <th class="num">Max</th>
+            <th>Verdict</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Performance</strong></td>
+            <td><code>run-64e33940</code></td>
+            <td class="num">5</td>
+            <td class="num">52</td>
+            <td class="num">0 (0%)</td>
+            <td class="num">3.57</td>
+            <td class="num">301.87 ms</td>
+            <td class="num">462.07 ms</td>
+            <td class="num">503.52 ms</td>
+            <td class="num">503.52 ms</td>
+            <td><span class="badge-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td><strong>Load</strong></td>
+            <td><code>run-9930bd1c</code></td>
+            <td class="num">15</td>
+            <td class="num">250</td>
+            <td class="num">0 (0%)</td>
+            <td class="num">9.94</td>
+            <td class="num">282.56 ms</td>
+            <td class="num">473.84 ms</td>
+            <td class="num">507.86 ms</td>
+            <td class="num">513.33 ms</td>
+            <td><span class="badge-pass">PASS</span></td>
+          </tr>
+          <tr>
+            <td><strong>Stress</strong></td>
+            <td><code>run-cd42d1eb</code></td>
+            <td class="num">40</td>
+            <td class="num">716</td>
+            <td class="num">0 (0%)</td>
+            <td class="num">25.91</td>
+            <td class="num">261.01 ms</td>
+            <td class="num">487.98 ms</td>
+            <td class="num">510.44 ms</td>
+            <td class="num">517.60 ms</td>
+            <td><span class="badge-warn">PASS (1 BN)</span></td>
+          </tr>
+          <tr>
+            <td><strong>Spike</strong></td>
+            <td><code>run-f3177aee</code></td>
+            <td class="num">60</td>
+            <td class="num">640</td>
+            <td class="num">0 (0%)</td>
+            <td class="num">42.71</td>
+            <td class="num">264.55 ms</td>
+            <td class="num">465.96 ms</td>
+            <td class="num">508.75 ms</td>
+            <td class="num">512.68 ms</td>
+            <td><span class="badge-pass">PASS</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>4. Visual Scaling &amp; Latency Behavior</h2>
+      <p class="section-lead">
+        Throughput scaled linearly with virtual users while p95 latency stayed tightly bounded around ~475 ms —
+        a classic signature of I/O-bound (async sleep) latency rather than CPU saturation.
+      </p>
+
+      <h3 style="margin: 12px 0 8px; font-size: 0.98rem;">Throughput Scaling (Requests / Second)</h3>
+      <div class="bar-group">
+        <div class="bar-row">
+          <div class="bar-label">Performance (5)</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 8.4%; background: var(--bar-p50);"></div></div>
+          <div class="bar-val">3.57 rps</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Load (15)</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 23.3%; background: var(--bar-p50);"></div></div>
+          <div class="bar-val">9.94 rps</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Stress (40)</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 60.7%; background: var(--bar-p50);"></div></div>
+          <div class="bar-val">25.91 rps</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Spike (60)</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 100%; background: var(--bar-p50);"></div></div>
+          <div class="bar-val">42.71 rps</div>
+        </div>
+      </div>
+
+      <h3 style="margin: 22px 0 8px; font-size: 0.98rem;">95th Percentile Latency (p95 — lower is better, scale: 0–600 ms)</h3>
+      <div class="bar-group">
+        <div class="bar-row">
+          <div class="bar-label">Performance</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 77.0%; background: var(--bar-p95);"></div></div>
+          <div class="bar-val">462.1 ms</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Load</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 79.0%; background: var(--bar-p95);"></div></div>
+          <div class="bar-val">473.8 ms</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Stress</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 81.3%; background: var(--bar-p99);"></div></div>
+          <div class="bar-val">488.0 ms</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Spike</div>
+          <div class="bar-track"><div class="bar-fill" style="width: 77.7%; background: var(--bar-p95);"></div></div>
+          <div class="bar-val">466.0 ms</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>5. Bottleneck Analysis &amp; Actionable Recommendations</h2>
+      <div class="callout warn">
+        <strong>Stress Test Finding (<code>perf-6f881b49</code>):</strong>
+        APE flagged an unverified hypothesis (<code>hyp-bn-ep-1</code>, confidence 0.62) for
+        <code>endpoint_latency_tail</code> on <code>step-1</code> (<code>GET /api/products</code>) during
+        <code>run-cd42d1eb</code>, where p95 reached <code>487.98 ms</code>.
+      </div>
+      <ul class="clean">
+        <li>
+          <strong>Why latency hovered around 260–510 ms:</strong> We intentionally configured MockShop with
+          <code>MOCK_LATENCY_FACTOR=20</code>, turning its 5–25 ms simulated delay into 100–500 ms.
+          Because Node.js handles <code>setTimeout</code> asynchronously, concurrency scaled cleanly without blocking the event loop.
+        </li>
+        <li>
+          <strong>Recommended Next Step #1 (Verify &amp; Optimize <code>step-1</code>):</strong>
+          Inspect server-side timing and upstream calls for <code>GET /api/products</code>. In a real production service,
+          adding response caching or indexing the catalog query would drop p95 well below 100 ms.
+        </li>
+        <li>
+          <strong>Recommended Next Step #2 (Establish a Fast Baseline):</strong>
+          Restart MockShop with <code>MOCK_LATENCY_FACTOR=1</code>, re-run the Load suite, and save it as an immutable baseline
+          via <code>ape baseline set</code> so future regressions are caught automatically via <code>ape compare</code>.
+        </li>
+        <li>
+          <strong>Recommended Next Step #3 (Test Authenticated Checkout):</strong>
+          Configure a credential profile with <code>ape credentials</code> and run the full login &rarr; cart &rarr; checkout
+          journey under Load and Stress to validate write-path contention.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>6. Evidence &amp; Artifact Provenance</h2>
+      <p class="section-lead">Every claim in this report is backed by immutable APE artifacts stored locally in the workspace.</p>
+      <ul class="clean">
+        <li><strong>Performance Report:</strong> <code>artifacts/mock-shop/reports/perf-ade95e7f.md</code> &amp; <code>.json</code></li>
+        <li><strong>Load Report:</strong> <code>artifacts/mock-shop/reports/perf-40ee31cb.md</code> &amp; <code>.json</code></li>
+        <li><strong>Stress Report:</strong> <code>artifacts/mock-shop/reports/perf-b834cef9.md</code> &amp; <code>.json</code> (Analysis: <code>perf-6f881b49.md</code>)</li>
+        <li><strong>Spike Report:</strong> <code>artifacts/mock-shop/reports/perf-697b0314.md</code> &amp; <code>.json</code></li>
+        <li><strong>Validated k6 Scripts:</strong> <code>artifacts/mock-shop/scripts/k6/v2/jrn-browse-and-discover-50152d9b.wl-mock-shop-*.js</code></li>
+      </ul>
+    </section>
+
+    <footer>
+      Generated by APE (Agentic Performance Engineering Framework) &bull; Local-First, Evidence-Backed Performance Report
+    </footer>
+  </div>
+</body>
+</html>

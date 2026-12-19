@@ -1,0 +1,27 @@
+{
+  "applicationId": "mock-shop",
+  "correlationPlanId": "corr-jrn-checkout-flow-f79ce40f-d6af6401",
+  "correlationVariablesUsed": [],
+  "deterministicSeed": "ef67ff9c9edd",
+  "engine": "k6",
+  "evidence": [
+    {
+      "capturedAt": "2026-12-18T18:33:33.505Z",
+      "id": "ev-scr-ef67ff9c9edd",
+      "path": "artifacts/mock-shop/scripts/k6/v1/jrn-checkout-flow-f79ce40f.wl-mock-shop-spike.js",
+      "sha256": "17adfbf8e9929984a59bab8896a99d6c1efcbc8e9ecd3e4e5ca2125b7d69d436",
+      "source": "p5-k6-compiler",
+      "summary": "Compiled deterministic k6 script \"jrn-checkout-flow-f79ce40f.wl-mock-shop-spike.js\" (17adfbf8e992)",
+      "type": "artifact_file"
+    }
+  ],
+  "fileName": "jrn-checkout-flow-f79ce40f.wl-mock-shop-spike.js",
+  "filePath": "artifacts/mock-shop/scripts/k6/v1/jrn-checkout-flow-f79ce40f.wl-mock-shop-spike.js",
+  "generatedAt": "2026-12-18T18:33:33.505Z",
+  "id": "scr-k6-ef67ff9c9edd",
+  "journeyId": "jrn-checkout-flow-f79ce40f",
+  "schemaVersion": "1.0.0",
+  "sha256": "17adfbf8e9929984a59bab8896a99d6c1efcbc8e9ecd3e4e5ca2125b7d69d436",
+  "version": "v1",
+  "workloadId": "wl-mock-shop-spike"
+}

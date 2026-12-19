@@ -1,0 +1,86 @@
+{
+  "conflicts": [],
+  "observations": [
+    {
+      "agentId": "live-discovery-agent",
+      "confidence": 0.92,
+      "environment": "local",
+      "evidence": [
+        {
+          "capturedAt": "2026-12-18T11:00:21.460Z",
+          "id": "ev-htrace-69746fe305",
+          "source": "live-http-explorer",
+          "sourceAgentId": "live-discovery-agent",
+          "sourceTaskId": "plan-20f86bf3-task-1",
+          "summary": "LiveHttpExplorer visited 1 pages, sent 1 safe GET requests, discovered 0 forms and 0 endpoints (10 blocked, 1 redacted)",
+          "type": "http_observation"
+        }
+      ],
+      "finding": {
+        "attribute": "endpointCount",
+        "category": "application-discovery",
+        "details": {
+          "authSignalsDetected": true,
+          "formsDiscovered": 0,
+          "pagesVisited": 1
+        },
+        "id": "find-disc-plan-20f86bf3-task-1",
+        "severity": "info",
+        "subject": "app:demo-shop",
+        "summary": "Discovered 0 endpoint(s) and 1 page(s) for \"demo-shop\"",
+        "value": 0
+      },
+      "recordedAt": "2026-12-18T11:00:21.816Z",
+      "taskId": "plan-20f86bf3-task-1"
+    },
+    {
+      "agentId": "live-auth-intelligence-agent",
+      "confidence": 0.9,
+      "environment": "local",
+      "evidence": [
+        {
+          "capturedAt": "2026-12-18T11:00:22.628Z",
+          "id": "ev-authprof-demo-shop-7dc73feb",
+          "source": "auth-traffic-observer",
+          "sourceAgentId": "live-auth-intelligence-agent",
+          "sourceTaskId": "plan-20f86bf3-replan-1-1",
+          "summary": "Analyzed 2 sanitized auth observation(s): primary=httponly_cookie, tokens=5, protectedEndpoints=0",
+          "type": "analysis_note"
+        },
+        {
+          "capturedAt": "2026-12-18T11:00:22.724Z",
+          "id": "ev-auth-file-plan-20f86bf3-replan-1-1",
+          "path": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\demo-shop\\auth\\auth-profile.json",
+          "source": "live-auth-intelligence-agent",
+          "sourceAgentId": "live-auth-intelligence-agent",
+          "sourceTaskId": "plan-20f86bf3-replan-1-1",
+          "summary": "Persisted sanitized AuthenticationProfile to C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\demo-shop\\auth\\auth-profile.json",
+          "type": "artifact_file"
+        }
+      ],
+      "finding": {
+        "attribute": "primaryAuthMechanism",
+        "category": "authentication-intelligence",
+        "details": {
+          "credentialProfileAvailable": null,
+          "detectedMechanisms": [
+            "cookie_session",
+            "httponly_cookie"
+          ],
+          "missingCredentialKeys": [],
+          "profileId": "authprof-demo-shop-7dc73feb"
+        },
+        "id": "find-auth-plan-20f86bf3-replan-1-1",
+        "severity": "info",
+        "subject": "app:demo-shop",
+        "summary": "Primary auth mechanism \"httponly_cookie\" (5 token(s), 0 protected endpoint(s))",
+        "value": "httponly_cookie"
+      },
+      "recordedAt": "2026-12-18T11:00:22.853Z",
+      "taskId": "plan-20f86bf3-replan-1-1"
+    }
+  ],
+  "orchestrationId": "orch-c6e2f573",
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-18T11:00:22.853Z"
+}

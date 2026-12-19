@@ -1,0 +1,904 @@
+{
+  "entries": {
+    "applications:commerce-web:surface-plan-3547f9f9-task-2": {
+      "applicationId": "commerce-web",
+      "category": "applications",
+      "format": "json",
+      "id": "surface-plan-3547f9f9-task-2",
+      "key": "applications:commerce-web:surface-plan-3547f9f9-task-2",
+      "relativePath": "memory/applications/commerce-web/surface-plan-3547f9f9-task-2.json",
+      "tags": [
+        "discovery",
+        "surface"
+      ],
+      "title": "Surface observation for commerce-web",
+      "updatedAt": "2026-12-18T05:02:37.643Z"
+    },
+    "applications:demo-shop:auth-profile-demo-shop": {
+      "applicationId": "demo-shop",
+      "category": "applications",
+      "format": "json",
+      "id": "auth-profile-demo-shop",
+      "key": "applications:demo-shop:auth-profile-demo-shop",
+      "relativePath": "memory/applications/demo-shop/auth-profile-demo-shop.json",
+      "tags": [
+        "auth-profile",
+        "httponly_cookie"
+      ],
+      "title": "Authentication Profile (demo-shop)",
+      "updatedAt": "2026-12-18T11:00:22.653Z"
+    },
+    "applications:demo-shop:live-auth-observations-demo-shop": {
+      "applicationId": "demo-shop",
+      "category": "applications",
+      "format": "json",
+      "id": "live-auth-observations-demo-shop",
+      "key": "applications:demo-shop:live-auth-observations-demo-shop",
+      "relativePath": "memory/applications/demo-shop/live-auth-observations-demo-shop.json",
+      "tags": [
+        "auth-observations",
+        "p10"
+      ],
+      "title": "Sanitized Auth Observations (demo-shop)",
+      "updatedAt": "2026-12-18T11:00:21.645Z"
+    },
+    "applications:demo-shop:live-discovery-demo-shop": {
+      "applicationId": "demo-shop",
+      "category": "applications",
+      "format": "json",
+      "id": "live-discovery-demo-shop",
+      "key": "applications:demo-shop:live-discovery-demo-shop",
+      "relativePath": "memory/applications/demo-shop/live-discovery-demo-shop.json",
+      "tags": [
+        "discovery",
+        "live-exploration",
+        "p10"
+      ],
+      "title": "Live Discovery Summary (demo-shop)",
+      "updatedAt": "2026-12-18T11:00:21.582Z"
+    },
+    "applications:mock-shop-fresh:browser-trace-mock-shop-fresh": {
+      "applicationId": "mock-shop-fresh",
+      "category": "applications",
+      "format": "json",
+      "id": "browser-trace-mock-shop-fresh",
+      "key": "applications:mock-shop-fresh:browser-trace-mock-shop-fresh",
+      "relativePath": "memory/applications/mock-shop-fresh/browser-trace-mock-shop-fresh.json",
+      "tags": [
+        "browser-exploration",
+        "ego-lite",
+        "p2"
+      ],
+      "title": "Browser Exploration Trace: mock-shop-fresh (ego-lite)",
+      "updatedAt": "2026-12-18T19:26:21.021Z"
+    },
+    "applications:mock-shop-fresh:discovery-inventory-mock-shop-fresh": {
+      "applicationId": "mock-shop-fresh",
+      "category": "applications",
+      "format": "json",
+      "id": "discovery-inventory-mock-shop-fresh",
+      "key": "applications:mock-shop-fresh:discovery-inventory-mock-shop-fresh",
+      "relativePath": "memory/applications/mock-shop-fresh/discovery-inventory-mock-shop-fresh.json",
+      "tags": [
+        "discovery",
+        "local",
+        "p2"
+      ],
+      "title": "Discovery Summary: mock-shop-fresh (local)",
+      "updatedAt": "2026-12-18T19:26:19.335Z"
+    },
+    "applications:mock-shop-jmeter:browser-trace-mock-shop-jmeter": {
+      "applicationId": "mock-shop-jmeter",
+      "category": "applications",
+      "format": "json",
+      "id": "browser-trace-mock-shop-jmeter",
+      "key": "applications:mock-shop-jmeter:browser-trace-mock-shop-jmeter",
+      "relativePath": "memory/applications/mock-shop-jmeter/browser-trace-mock-shop-jmeter.json",
+      "tags": [
+        "browser-exploration",
+        "ego-lite",
+        "p2"
+      ],
+      "title": "Browser Exploration Trace: mock-shop-jmeter (ego-lite)",
+      "updatedAt": "2026-12-18T19:33:40.848Z"
+    },
+    "applications:mock-shop-jmeter:discovery-inventory-mock-shop-jmeter": {
+      "applicationId": "mock-shop-jmeter",
+      "category": "applications",
+      "format": "json",
+      "id": "discovery-inventory-mock-shop-jmeter",
+      "key": "applications:mock-shop-jmeter:discovery-inventory-mock-shop-jmeter",
+      "relativePath": "memory/applications/mock-shop-jmeter/discovery-inventory-mock-shop-jmeter.json",
+      "tags": [
+        "discovery",
+        "local",
+        "p2"
+      ],
+      "title": "Discovery Summary: mock-shop-jmeter (local)",
+      "updatedAt": "2026-12-18T19:33:39.305Z"
+    },
+    "applications:mock-shop:browser-trace-mock-shop": {
+      "applicationId": "mock-shop",
+      "category": "applications",
+      "format": "json",
+      "id": "browser-trace-mock-shop",
+      "key": "applications:mock-shop:browser-trace-mock-shop",
+      "relativePath": "memory/applications/mock-shop/browser-trace-mock-shop.json",
+      "tags": [
+        "browser-exploration",
+        "ego-lite",
+        "p2"
+      ],
+      "title": "Browser Exploration Trace: mock-shop (ego-lite)",
+      "updatedAt": "2026-12-18T18:27:18.600Z"
+    },
+    "applications:mock-shop:discovery-inventory-mock-shop": {
+      "applicationId": "mock-shop",
+      "category": "applications",
+      "format": "json",
+      "id": "discovery-inventory-mock-shop",
+      "key": "applications:mock-shop:discovery-inventory-mock-shop",
+      "relativePath": "memory/applications/mock-shop/discovery-inventory-mock-shop.json",
+      "tags": [
+        "discovery",
+        "local",
+        "p2"
+      ],
+      "title": "Discovery Summary: mock-shop (local)",
+      "updatedAt": "2026-12-18T18:21:53.352Z"
+    },
+    "applications:qa01:api-verification-qa01": {
+      "applicationId": "qa01",
+      "category": "applications",
+      "format": "json",
+      "id": "api-verification-qa01",
+      "key": "applications:qa01:api-verification-qa01",
+      "relativePath": "memory/applications/qa01/api-verification-qa01.json",
+      "tags": [
+        "api-verification",
+        "p10",
+        "read-only"
+      ],
+      "title": "API Verification Report (qa01)",
+      "updatedAt": "2026-12-18T11:11:54.320Z"
+    },
+    "applications:qa01:auth-profile-qa01": {
+      "applicationId": "qa01",
+      "category": "applications",
+      "format": "json",
+      "id": "auth-profile-qa01",
+      "key": "applications:qa01:auth-profile-qa01",
+      "relativePath": "memory/applications/qa01/auth-profile-qa01.json",
+      "tags": [
+        "auth-profile",
+        "httponly_cookie"
+      ],
+      "title": "Authentication Profile (qa01)",
+      "updatedAt": "2026-12-18T11:11:40.197Z"
+    },
+    "applications:qa01:live-auth-observations-qa01": {
+      "applicationId": "qa01",
+      "category": "applications",
+      "format": "json",
+      "id": "live-auth-observations-qa01",
+      "key": "applications:qa01:live-auth-observations-qa01",
+      "relativePath": "memory/applications/qa01/live-auth-observations-qa01.json",
+      "tags": [
+        "auth-observations",
+        "p10"
+      ],
+      "title": "Sanitized Auth Observations (qa01)",
+      "updatedAt": "2026-12-18T11:11:39.520Z"
+    },
+    "applications:qa01:live-discovery-qa01": {
+      "applicationId": "qa01",
+      "category": "applications",
+      "format": "json",
+      "id": "live-discovery-qa01",
+      "key": "applications:qa01:live-discovery-qa01",
+      "relativePath": "memory/applications/qa01/live-discovery-qa01.json",
+      "tags": [
+        "discovery",
+        "live-exploration",
+        "p10"
+      ],
+      "title": "Live Discovery Summary (qa01)",
+      "updatedAt": "2026-12-18T11:11:39.446Z"
+    },
+    "correlations:commerce-web:corr-plan-3547f9f9-task-4": {
+      "applicationId": "commerce-web",
+      "category": "correlations",
+      "format": "json",
+      "id": "corr-plan-3547f9f9-task-4",
+      "key": "correlations:commerce-web:corr-plan-3547f9f9-task-4",
+      "relativePath": "memory/correlations/commerce-web/corr-plan-3547f9f9-task-4.json",
+      "tags": [
+        "api",
+        "correlation"
+      ],
+      "title": "Correlation candidates for commerce-web",
+      "updatedAt": "2026-12-18T05:02:38.156Z"
+    },
+    "engineering:mock-shop-fresh:workload-wl-e2e-load": {
+      "applicationId": "mock-shop-fresh",
+      "category": "engineering",
+      "format": "json",
+      "id": "workload-wl-e2e-load",
+      "key": "engineering:mock-shop-fresh:workload-wl-e2e-load",
+      "relativePath": "memory/engineering/mock-shop-fresh/workload-wl-e2e-load.json",
+      "tags": [
+        "concurrency",
+        "p5",
+        "workload"
+      ],
+      "title": "Workload Model: E2E Load",
+      "updatedAt": "2026-12-18T19:26:32.737Z"
+    },
+    "engineering:mock-shop-fresh:workload-wl-e2e-perf": {
+      "applicationId": "mock-shop-fresh",
+      "category": "engineering",
+      "format": "json",
+      "id": "workload-wl-e2e-perf",
+      "key": "engineering:mock-shop-fresh:workload-wl-e2e-perf",
+      "relativePath": "memory/engineering/mock-shop-fresh/workload-wl-e2e-perf.json",
+      "tags": [
+        "concurrency",
+        "p5",
+        "workload"
+      ],
+      "title": "Workload Model: E2E Performance",
+      "updatedAt": "2026-12-18T19:26:30.553Z"
+    },
+    "engineering:mock-shop-fresh:workload-wl-e2e-spike": {
+      "applicationId": "mock-shop-fresh",
+      "category": "engineering",
+      "format": "json",
+      "id": "workload-wl-e2e-spike",
+      "key": "engineering:mock-shop-fresh:workload-wl-e2e-spike",
+      "relativePath": "memory/engineering/mock-shop-fresh/workload-wl-e2e-spike.json",
+      "tags": [
+        "concurrency",
+        "p5",
+        "workload"
+      ],
+      "title": "Workload Model: E2E Spike",
+      "updatedAt": "2026-12-18T19:26:36.835Z"
+    },
+    "engineering:mock-shop-fresh:workload-wl-e2e-stress": {
+      "applicationId": "mock-shop-fresh",
+      "category": "engineering",
+      "format": "json",
+      "id": "workload-wl-e2e-stress",
+      "key": "engineering:mock-shop-fresh:workload-wl-e2e-stress",
+      "relativePath": "memory/engineering/mock-shop-fresh/workload-wl-e2e-stress.json",
+      "tags": [
+        "concurrency",
+        "p5",
+        "workload"
+      ],
+      "title": "Workload Model: E2E Stress",
+      "updatedAt": "2026-12-18T19:26:34.688Z"
+    },
+    "engineering:mock-shop-fresh:workload-wl-fresh-load": {
+      "applicationId": "mock-shop-fresh",
+      "category": "engineering",
+      "format": "json",
+      "id": "workload-wl-fresh-load",
+      "key": "engineering:mock-shop-fresh:workload-wl-fresh-load",
+      "relativePath": "memory/engineering/mock-shop-fresh/workload-wl-fresh-load.json",
+      "tags": [
+        "concurrency",
+        "p5",
+        "workload"
+      ],
+      "title": "Workload Model: MockShop Fresh Load",
+      "updatedAt": "2026-12-18T18:56:03.240Z"
+    },
+    "engineering:mock-shop-fresh:workload-wl-fresh-perf": {
+      "applicationId": "mock-shop-fresh",
+      "category": "engineering",
+      "format": "json",
+      "id": "workload-wl-fresh-perf",
+      "key": "engineering:mock-shop-fresh:workload-wl-fresh-perf",
+      "relativePath": "memory/engineering/mock-shop-fresh/workload-wl-fresh-perf.json",
+      "tags": [
+        "concurrency",
+        "p5",
+        "workload"
+      ],
+      "title": "Workload Model: Fresh Performance Baseline",
+      "updatedAt": "2026-12-18T18:59:20.581Z"
+    },
+    "engineering:mock-shop-fresh:workload-wl-fresh-spike": {
+      "applicationId": "mock-shop-fresh",
+      "category": "engineering",
+      "format": "json",
+      "id": "workload-wl-fresh-spike",
+      "key": "engineering:mock-shop-fresh:workload-wl-fresh-spike",
+      "relativePath": "memory/engineering/mock-shop-fresh/workload-wl-fresh-spike.json",
+      "tags": [
+        "concurrency",
+        "p5",
+        "workload"
+      ],
+      "title": "Workload Model: Fresh Spike Test",
+      "updatedAt": "2026-12-18T18:59:22.447Z"
+    },
+    "engineering:mock-shop-fresh:workload-wl-fresh-stress": {
+      "applicationId": "mock-shop-fresh",
+      "category": "engineering",
+      "format": "json",
+      "id": "workload-wl-fresh-stress",
+      "key": "engineering:mock-shop-fresh:workload-wl-fresh-stress",
+      "relativePath": "memory/engineering/mock-shop-fresh/workload-wl-fresh-stress.json",
+      "tags": [
+        "concurrency",
+        "p5",
+        "workload"
+      ],
+      "title": "Workload Model: Fresh Stress Test",
+      "updatedAt": "2026-12-18T18:59:21.535Z"
+    },
+    "engineering:mock-shop-jmeter:workload-wl-jmeter-load": {
+      "applicationId": "mock-shop-jmeter",
+      "category": "engineering",
+      "format": "json",
+      "id": "workload-wl-jmeter-load",
+      "key": "engineering:mock-shop-jmeter:workload-wl-jmeter-load",
+      "relativePath": "memory/engineering/mock-shop-jmeter/workload-wl-jmeter-load.json",
+      "tags": [
+        "concurrency",
+        "p5",
+        "workload"
+      ],
+      "title": "Workload Model: MockShop JMeter Load",
+      "updatedAt": "2026-12-18T19:33:42.452Z"
+    },
+    "engineering:mock-shop:workload-wl-mock-shop-concurrency": {
+      "applicationId": "mock-shop",
+      "category": "engineering",
+      "format": "json",
+      "id": "workload-wl-mock-shop-concurrency",
+      "key": "engineering:mock-shop:workload-wl-mock-shop-concurrency",
+      "relativePath": "memory/engineering/mock-shop/workload-wl-mock-shop-concurrency.json",
+      "tags": [
+        "concurrency",
+        "p5",
+        "workload"
+      ],
+      "title": "Workload Model: MockShop E-Commerce concurrency workload",
+      "updatedAt": "2026-12-18T18:22:09.085Z"
+    },
+    "engineering:mock-shop:workload-wl-mock-shop-load": {
+      "applicationId": "mock-shop",
+      "category": "engineering",
+      "format": "json",
+      "id": "workload-wl-mock-shop-load",
+      "key": "engineering:mock-shop:workload-wl-mock-shop-load",
+      "relativePath": "memory/engineering/mock-shop/workload-wl-mock-shop-load.json",
+      "tags": [
+        "concurrency",
+        "p5",
+        "workload"
+      ],
+      "title": "Workload Model: MockShop Load Test",
+      "updatedAt": "2026-12-18T18:33:21.730Z"
+    },
+    "engineering:mock-shop:workload-wl-mock-shop-performance": {
+      "applicationId": "mock-shop",
+      "category": "engineering",
+      "format": "json",
+      "id": "workload-wl-mock-shop-performance",
+      "key": "engineering:mock-shop:workload-wl-mock-shop-performance",
+      "relativePath": "memory/engineering/mock-shop/workload-wl-mock-shop-performance.json",
+      "tags": [
+        "concurrency",
+        "p5",
+        "workload"
+      ],
+      "title": "Workload Model: MockShop Performance Baseline",
+      "updatedAt": "2026-12-18T18:33:20.831Z"
+    },
+    "engineering:mock-shop:workload-wl-mock-shop-spike": {
+      "applicationId": "mock-shop",
+      "category": "engineering",
+      "format": "json",
+      "id": "workload-wl-mock-shop-spike",
+      "key": "engineering:mock-shop:workload-wl-mock-shop-spike",
+      "relativePath": "memory/engineering/mock-shop/workload-wl-mock-shop-spike.json",
+      "tags": [
+        "concurrency",
+        "p5",
+        "workload"
+      ],
+      "title": "Workload Model: MockShop Spike Test",
+      "updatedAt": "2026-12-18T18:33:23.496Z"
+    },
+    "engineering:mock-shop:workload-wl-mock-shop-stress": {
+      "applicationId": "mock-shop",
+      "category": "engineering",
+      "format": "json",
+      "id": "workload-wl-mock-shop-stress",
+      "key": "engineering:mock-shop:workload-wl-mock-shop-stress",
+      "relativePath": "memory/engineering/mock-shop/workload-wl-mock-shop-stress.json",
+      "tags": [
+        "concurrency",
+        "p5",
+        "workload"
+      ],
+      "title": "Workload Model: MockShop Stress Test",
+      "updatedAt": "2026-12-18T18:33:22.578Z"
+    },
+    "journeys:commerce-web:journey-plan-3547f9f9-task-5": {
+      "applicationId": "commerce-web",
+      "category": "journeys",
+      "format": "markdown",
+      "id": "journey-plan-3547f9f9-task-5",
+      "key": "journeys:commerce-web:journey-plan-3547f9f9-task-5",
+      "relativePath": "memory/journeys/commerce-web/journey-plan-3547f9f9-task-5.md",
+      "tags": [
+        "blueprint",
+        "journey"
+      ],
+      "title": "Journey Blueprint: Performance Journey Modeling (5/5)",
+      "updatedAt": "2026-12-18T05:02:38.427Z"
+    },
+    "journeys:mock-shop-fresh:journey-ir-jrn-browse-and-discover-50152d9b": {
+      "applicationId": "mock-shop-fresh",
+      "category": "journeys",
+      "format": "json",
+      "id": "journey-ir-jrn-browse-and-discover-50152d9b",
+      "key": "journeys:mock-shop-fresh:journey-ir-jrn-browse-and-discover-50152d9b",
+      "relativePath": "memory/journeys/mock-shop-fresh/journey-ir-jrn-browse-and-discover-50152d9b.json",
+      "tags": [
+        "browse-and-discover",
+        "journey-ir",
+        "p3"
+      ],
+      "title": "Canonical Journey IR: Browse And Discover",
+      "updatedAt": "2026-12-18T19:26:21.864Z"
+    },
+    "journeys:mock-shop-fresh:journey-ir-jrn-checkout-flow-f79ce40f": {
+      "applicationId": "mock-shop-fresh",
+      "category": "journeys",
+      "format": "json",
+      "id": "journey-ir-jrn-checkout-flow-f79ce40f",
+      "key": "journeys:mock-shop-fresh:journey-ir-jrn-checkout-flow-f79ce40f",
+      "relativePath": "memory/journeys/mock-shop-fresh/journey-ir-jrn-checkout-flow-f79ce40f.json",
+      "tags": [
+        "checkout-flow",
+        "journey-ir",
+        "p3"
+      ],
+      "title": "Canonical Journey IR: Checkout Flow",
+      "updatedAt": "2026-12-18T19:26:21.807Z"
+    },
+    "journeys:mock-shop-fresh:journey-ir-jrn-platform-health-ce27093e": {
+      "applicationId": "mock-shop-fresh",
+      "category": "journeys",
+      "format": "json",
+      "id": "journey-ir-jrn-platform-health-ce27093e",
+      "key": "journeys:mock-shop-fresh:journey-ir-jrn-platform-health-ce27093e",
+      "relativePath": "memory/journeys/mock-shop-fresh/journey-ir-jrn-platform-health-ce27093e.json",
+      "tags": [
+        "journey-ir",
+        "p3",
+        "platform-health"
+      ],
+      "title": "Canonical Journey IR: Platform Health",
+      "updatedAt": "2026-12-18T19:26:21.923Z"
+    },
+    "journeys:mock-shop-jmeter:journey-ir-jrn-browse-and-discover-50152d9b": {
+      "applicationId": "mock-shop-jmeter",
+      "category": "journeys",
+      "format": "json",
+      "id": "journey-ir-jrn-browse-and-discover-50152d9b",
+      "key": "journeys:mock-shop-jmeter:journey-ir-jrn-browse-and-discover-50152d9b",
+      "relativePath": "memory/journeys/mock-shop-jmeter/journey-ir-jrn-browse-and-discover-50152d9b.json",
+      "tags": [
+        "browse-and-discover",
+        "journey-ir",
+        "p3"
+      ],
+      "title": "Canonical Journey IR: Browse And Discover",
+      "updatedAt": "2026-12-18T19:33:41.671Z"
+    },
+    "journeys:mock-shop-jmeter:journey-ir-jrn-checkout-flow-f79ce40f": {
+      "applicationId": "mock-shop-jmeter",
+      "category": "journeys",
+      "format": "json",
+      "id": "journey-ir-jrn-checkout-flow-f79ce40f",
+      "key": "journeys:mock-shop-jmeter:journey-ir-jrn-checkout-flow-f79ce40f",
+      "relativePath": "memory/journeys/mock-shop-jmeter/journey-ir-jrn-checkout-flow-f79ce40f.json",
+      "tags": [
+        "checkout-flow",
+        "journey-ir",
+        "p3"
+      ],
+      "title": "Canonical Journey IR: Checkout Flow",
+      "updatedAt": "2026-12-18T19:33:41.623Z"
+    },
+    "journeys:mock-shop-jmeter:journey-ir-jrn-platform-health-ce27093e": {
+      "applicationId": "mock-shop-jmeter",
+      "category": "journeys",
+      "format": "json",
+      "id": "journey-ir-jrn-platform-health-ce27093e",
+      "key": "journeys:mock-shop-jmeter:journey-ir-jrn-platform-health-ce27093e",
+      "relativePath": "memory/journeys/mock-shop-jmeter/journey-ir-jrn-platform-health-ce27093e.json",
+      "tags": [
+        "journey-ir",
+        "p3",
+        "platform-health"
+      ],
+      "title": "Canonical Journey IR: Platform Health",
+      "updatedAt": "2026-12-18T19:33:41.718Z"
+    },
+    "journeys:mock-shop:journey-ir-jrn-browse-and-discover-50152d9b": {
+      "applicationId": "mock-shop",
+      "category": "journeys",
+      "format": "json",
+      "id": "journey-ir-jrn-browse-and-discover-50152d9b",
+      "key": "journeys:mock-shop:journey-ir-jrn-browse-and-discover-50152d9b",
+      "relativePath": "memory/journeys/mock-shop/journey-ir-jrn-browse-and-discover-50152d9b.json",
+      "tags": [
+        "browse-and-discover",
+        "journey-ir",
+        "p3"
+      ],
+      "title": "Canonical Journey IR: Browse And Discover",
+      "updatedAt": "2026-12-18T18:25:53.483Z"
+    },
+    "journeys:mock-shop:journey-ir-jrn-checkout-flow-f79ce40f": {
+      "applicationId": "mock-shop",
+      "category": "journeys",
+      "format": "json",
+      "id": "journey-ir-jrn-checkout-flow-f79ce40f",
+      "key": "journeys:mock-shop:journey-ir-jrn-checkout-flow-f79ce40f",
+      "relativePath": "memory/journeys/mock-shop/journey-ir-jrn-checkout-flow-f79ce40f.json",
+      "tags": [
+        "checkout-flow",
+        "journey-ir",
+        "p3"
+      ],
+      "title": "Canonical Journey IR: Checkout Flow",
+      "updatedAt": "2026-12-18T18:25:53.443Z"
+    },
+    "journeys:mock-shop:journey-ir-jrn-platform-health-ce27093e": {
+      "applicationId": "mock-shop",
+      "category": "journeys",
+      "format": "json",
+      "id": "journey-ir-jrn-platform-health-ce27093e",
+      "key": "journeys:mock-shop:journey-ir-jrn-platform-health-ce27093e",
+      "relativePath": "memory/journeys/mock-shop/journey-ir-jrn-platform-health-ce27093e.json",
+      "tags": [
+        "journey-ir",
+        "p3",
+        "platform-health"
+      ],
+      "title": "Canonical Journey IR: Platform Health",
+      "updatedAt": "2026-12-18T18:25:53.523Z"
+    },
+    "performance:mock-shop-fresh:exec-run-run-20052a40": {
+      "applicationId": "mock-shop-fresh",
+      "category": "performance",
+      "format": "json",
+      "id": "exec-run-run-20052a40",
+      "key": "performance:mock-shop-fresh:exec-run-run-20052a40",
+      "relativePath": "memory/performance/mock-shop-fresh/exec-run-run-20052a40.json",
+      "tags": [
+        "completed",
+        "execution",
+        "k6",
+        "p6"
+      ],
+      "title": "Execution Run run-20052a40 (k6, completed)",
+      "updatedAt": "2026-12-18T19:28:27.878Z"
+    },
+    "performance:mock-shop-fresh:exec-run-run-213ba123": {
+      "applicationId": "mock-shop-fresh",
+      "category": "performance",
+      "format": "json",
+      "id": "exec-run-run-213ba123",
+      "key": "performance:mock-shop-fresh:exec-run-run-213ba123",
+      "relativePath": "memory/performance/mock-shop-fresh/exec-run-run-213ba123.json",
+      "tags": [
+        "completed",
+        "execution",
+        "k6",
+        "p6"
+      ],
+      "title": "Execution Run run-213ba123 (k6, completed)",
+      "updatedAt": "2026-12-18T19:24:43.818Z"
+    },
+    "performance:mock-shop-fresh:exec-run-run-34a53eb5": {
+      "applicationId": "mock-shop-fresh",
+      "category": "performance",
+      "format": "json",
+      "id": "exec-run-run-34a53eb5",
+      "key": "performance:mock-shop-fresh:exec-run-run-34a53eb5",
+      "relativePath": "memory/performance/mock-shop-fresh/exec-run-run-34a53eb5.json",
+      "tags": [
+        "completed",
+        "execution",
+        "k6",
+        "p6"
+      ],
+      "title": "Execution Run run-34a53eb5 (k6, completed)",
+      "updatedAt": "2026-12-18T18:59:56.711Z"
+    },
+    "performance:mock-shop-fresh:exec-run-run-68339d2d": {
+      "applicationId": "mock-shop-fresh",
+      "category": "performance",
+      "format": "json",
+      "id": "exec-run-run-68339d2d",
+      "key": "performance:mock-shop-fresh:exec-run-run-68339d2d",
+      "relativePath": "memory/performance/mock-shop-fresh/exec-run-run-68339d2d.json",
+      "tags": [
+        "completed",
+        "execution",
+        "k6",
+        "p6"
+      ],
+      "title": "Execution Run run-68339d2d (k6, completed)",
+      "updatedAt": "2026-12-18T19:00:16.362Z"
+    },
+    "performance:mock-shop-fresh:exec-run-run-694d5c44": {
+      "applicationId": "mock-shop-fresh",
+      "category": "performance",
+      "format": "json",
+      "id": "exec-run-run-694d5c44",
+      "key": "performance:mock-shop-fresh:exec-run-run-694d5c44",
+      "relativePath": "memory/performance/mock-shop-fresh/exec-run-run-694d5c44.json",
+      "tags": [
+        "completed",
+        "execution",
+        "k6",
+        "p6"
+      ],
+      "title": "Execution Run run-694d5c44 (k6, completed)",
+      "updatedAt": "2026-12-18T18:56:41.932Z"
+    },
+    "performance:mock-shop-fresh:exec-run-run-6afc464c": {
+      "applicationId": "mock-shop-fresh",
+      "category": "performance",
+      "format": "json",
+      "id": "exec-run-run-6afc464c",
+      "key": "performance:mock-shop-fresh:exec-run-run-6afc464c",
+      "relativePath": "memory/performance/mock-shop-fresh/exec-run-run-6afc464c.json",
+      "tags": [
+        "completed",
+        "execution",
+        "k6",
+        "p6"
+      ],
+      "title": "Execution Run run-6afc464c (k6, completed)",
+      "updatedAt": "2026-12-18T19:28:09.926Z"
+    },
+    "performance:mock-shop-fresh:exec-run-run-7c02ff62": {
+      "applicationId": "mock-shop-fresh",
+      "category": "performance",
+      "format": "json",
+      "id": "exec-run-run-7c02ff62",
+      "key": "performance:mock-shop-fresh:exec-run-run-7c02ff62",
+      "relativePath": "memory/performance/mock-shop-fresh/exec-run-run-7c02ff62.json",
+      "tags": [
+        "completed",
+        "execution",
+        "k6",
+        "p6"
+      ],
+      "title": "Execution Run run-7c02ff62 (k6, completed)",
+      "updatedAt": "2026-12-18T19:27:03.162Z"
+    },
+    "performance:mock-shop-fresh:exec-run-run-85350d46": {
+      "applicationId": "mock-shop-fresh",
+      "category": "performance",
+      "format": "json",
+      "id": "exec-run-run-85350d46",
+      "key": "performance:mock-shop-fresh:exec-run-run-85350d46",
+      "relativePath": "memory/performance/mock-shop-fresh/exec-run-run-85350d46.json",
+      "tags": [
+        "completed",
+        "execution",
+        "k6",
+        "p6"
+      ],
+      "title": "Execution Run run-85350d46 (k6, completed)",
+      "updatedAt": "2026-12-18T19:27:31.372Z"
+    },
+    "performance:mock-shop-fresh:exec-run-run-8d2fcc8b": {
+      "applicationId": "mock-shop-fresh",
+      "category": "performance",
+      "format": "json",
+      "id": "exec-run-run-8d2fcc8b",
+      "key": "performance:mock-shop-fresh:exec-run-run-8d2fcc8b",
+      "relativePath": "memory/performance/mock-shop-fresh/exec-run-run-8d2fcc8b.json",
+      "tags": [
+        "completed",
+        "execution",
+        "k6",
+        "p6"
+      ],
+      "title": "Execution Run run-8d2fcc8b (k6, completed)",
+      "updatedAt": "2026-12-18T19:01:17.553Z"
+    },
+    "performance:mock-shop-fresh:exec-run-run-c07110e8": {
+      "applicationId": "mock-shop-fresh",
+      "category": "performance",
+      "format": "json",
+      "id": "exec-run-run-c07110e8",
+      "key": "performance:mock-shop-fresh:exec-run-run-c07110e8",
+      "relativePath": "memory/performance/mock-shop-fresh/exec-run-run-c07110e8.json",
+      "tags": [
+        "completed",
+        "execution",
+        "k6",
+        "p6"
+      ],
+      "title": "Execution Run run-c07110e8 (k6, completed)",
+      "updatedAt": "2026-12-18T19:00:58.638Z"
+    },
+    "performance:mock-shop-jmeter:exec-run-run-ebd3e454": {
+      "applicationId": "mock-shop-jmeter",
+      "category": "performance",
+      "format": "json",
+      "id": "exec-run-run-ebd3e454",
+      "key": "performance:mock-shop-jmeter:exec-run-run-ebd3e454",
+      "relativePath": "memory/performance/mock-shop-jmeter/exec-run-run-ebd3e454.json",
+      "tags": [
+        "completed",
+        "execution",
+        "jmeter",
+        "p6"
+      ],
+      "title": "Execution Run run-ebd3e454 (jmeter, completed)",
+      "updatedAt": "2026-12-18T19:34:17.169Z"
+    },
+    "performance:mock-shop:exec-run-run-00f15ce2": {
+      "applicationId": "mock-shop",
+      "category": "performance",
+      "format": "json",
+      "id": "exec-run-run-00f15ce2",
+      "key": "performance:mock-shop:exec-run-run-00f15ce2",
+      "relativePath": "memory/performance/mock-shop/exec-run-run-00f15ce2.json",
+      "tags": [
+        "completed",
+        "execution",
+        "k6",
+        "p6"
+      ],
+      "title": "Execution Run run-00f15ce2 (k6, completed)",
+      "updatedAt": "2026-12-18T18:22:55.346Z"
+    },
+    "performance:mock-shop:exec-run-run-64e33940": {
+      "applicationId": "mock-shop",
+      "category": "performance",
+      "format": "json",
+      "id": "exec-run-run-64e33940",
+      "key": "performance:mock-shop:exec-run-run-64e33940",
+      "relativePath": "memory/performance/mock-shop/exec-run-run-64e33940.json",
+      "tags": [
+        "completed",
+        "execution",
+        "k6",
+        "p6"
+      ],
+      "title": "Execution Run run-64e33940 (k6, completed)",
+      "updatedAt": "2026-12-18T18:35:40.324Z"
+    },
+    "performance:mock-shop:exec-run-run-678a55e3": {
+      "applicationId": "mock-shop",
+      "category": "performance",
+      "format": "json",
+      "id": "exec-run-run-678a55e3",
+      "key": "performance:mock-shop:exec-run-run-678a55e3",
+      "relativePath": "memory/performance/mock-shop/exec-run-run-678a55e3.json",
+      "tags": [
+        "execution",
+        "k6",
+        "p6",
+        "timed_out"
+      ],
+      "title": "Execution Run run-678a55e3 (k6, timed_out)",
+      "updatedAt": "2026-12-18T18:36:51.957Z"
+    },
+    "performance:mock-shop:exec-run-run-8a09f75d": {
+      "applicationId": "mock-shop",
+      "category": "performance",
+      "format": "json",
+      "id": "exec-run-run-8a09f75d",
+      "key": "performance:mock-shop:exec-run-run-8a09f75d",
+      "relativePath": "memory/performance/mock-shop/exec-run-run-8a09f75d.json",
+      "tags": [
+        "completed",
+        "execution",
+        "k6",
+        "p6"
+      ],
+      "title": "Execution Run run-8a09f75d (k6, completed)",
+      "updatedAt": "2026-12-18T18:26:03.620Z"
+    },
+    "performance:mock-shop:exec-run-run-9930bd1c": {
+      "applicationId": "mock-shop",
+      "category": "performance",
+      "format": "json",
+      "id": "exec-run-run-9930bd1c",
+      "key": "performance:mock-shop:exec-run-run-9930bd1c",
+      "relativePath": "memory/performance/mock-shop/exec-run-run-9930bd1c.json",
+      "tags": [
+        "completed",
+        "execution",
+        "k6",
+        "p6"
+      ],
+      "title": "Execution Run run-9930bd1c (k6, completed)",
+      "updatedAt": "2026-12-18T18:36:08.925Z"
+    },
+    "performance:mock-shop:exec-run-run-c8b5458f": {
+      "applicationId": "mock-shop",
+      "category": "performance",
+      "format": "json",
+      "id": "exec-run-run-c8b5458f",
+      "key": "performance:mock-shop:exec-run-run-c8b5458f",
+      "relativePath": "memory/performance/mock-shop/exec-run-run-c8b5458f.json",
+      "tags": [
+        "completed",
+        "execution",
+        "k6",
+        "p6"
+      ],
+      "title": "Execution Run run-c8b5458f (k6, completed)",
+      "updatedAt": "2026-12-18T18:24:39.182Z"
+    },
+    "performance:mock-shop:exec-run-run-cd42d1eb": {
+      "applicationId": "mock-shop",
+      "category": "performance",
+      "format": "json",
+      "id": "exec-run-run-cd42d1eb",
+      "key": "performance:mock-shop:exec-run-run-cd42d1eb",
+      "relativePath": "memory/performance/mock-shop/exec-run-run-cd42d1eb.json",
+      "tags": [
+        "completed",
+        "execution",
+        "k6",
+        "p6"
+      ],
+      "title": "Execution Run run-cd42d1eb (k6, completed)",
+      "updatedAt": "2026-12-18T18:37:50.067Z"
+    },
+    "performance:mock-shop:exec-run-run-dfb214f6": {
+      "applicationId": "mock-shop",
+      "category": "performance",
+      "format": "json",
+      "id": "exec-run-run-dfb214f6",
+      "key": "performance:mock-shop:exec-run-run-dfb214f6",
+      "relativePath": "memory/performance/mock-shop/exec-run-run-dfb214f6.json",
+      "tags": [
+        "execution",
+        "failed",
+        "k6",
+        "p6"
+      ],
+      "title": "Execution Run run-dfb214f6 (k6, failed)",
+      "updatedAt": "2026-12-18T18:34:13.401Z"
+    },
+    "performance:mock-shop:exec-run-run-f3177aee": {
+      "applicationId": "mock-shop",
+      "category": "performance",
+      "format": "json",
+      "id": "exec-run-run-f3177aee",
+      "key": "performance:mock-shop:exec-run-run-f3177aee",
+      "relativePath": "memory/performance/mock-shop/exec-run-run-f3177aee.json",
+      "tags": [
+        "completed",
+        "execution",
+        "k6",
+        "p6"
+      ],
+      "title": "Execution Run run-f3177aee (k6, completed)",
+      "updatedAt": "2026-12-18T18:37:10.140Z"
+    }
+  },
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-18T19:34:17.196Z"
+}

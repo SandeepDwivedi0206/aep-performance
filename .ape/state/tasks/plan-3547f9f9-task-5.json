@@ -1,0 +1,38 @@
+{
+  "actionType": "read_only_discovery",
+  "applicationId": "commerce-web",
+  "assignedAgentId": "journey-blueprint-synthesizer",
+  "attempts": 1,
+  "delegationDepth": 0,
+  "dependencies": [
+    {
+      "taskId": "plan-3547f9f9-task-4",
+      "type": "must_complete"
+    }
+  ],
+  "description": "Execute capability \"performance-journey-modeling\" toward objective: Discover checkout APIs and model user journey",
+  "failedAgentIds": [],
+  "id": "plan-3547f9f9-task-5",
+  "input": {
+    "objective": "Discover checkout APIs and model user journey",
+    "priorMemoryCount": 0
+  },
+  "lastCheckpointId": "chk-1797570158457-0004",
+  "maxAttempts": 3,
+  "orchestrationId": "orch-3c4bfa21",
+  "planId": "plan-3547f9f9",
+  "priority": 4,
+  "readOnly": true,
+  "requiredCapability": "performance-journey-modeling",
+  "requiresApproval": false,
+  "schemaVersion": "1.0.0",
+  "status": "completed",
+  "timeoutMs": 30000,
+  "timestamps": {
+    "completedAt": "2026-12-18T05:02:38.543Z",
+    "createdAt": "2026-12-18T05:02:37.186Z",
+    "startedAt": "2026-12-18T05:02:38.383Z",
+    "updatedAt": "2026-12-18T05:02:38.543Z"
+  },
+  "title": "Performance Journey Modeling (5/5)"
+}

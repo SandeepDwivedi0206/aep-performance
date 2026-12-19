@@ -1,0 +1,264 @@
+{
+  "applicationId": "commerce-web",
+  "createdAt": "2026-12-18T05:02:36.774Z",
+  "evidence": [
+    {
+      "capturedAt": "2026-12-18T05:02:37.364Z",
+      "id": "ev-verify-plan-3547f9f9-task-1",
+      "source": "evidence-verifier-test-agent",
+      "summary": "Direct verification probe for unknown -> unknown=true",
+      "type": "http_observation"
+    },
+    {
+      "capturedAt": "2026-12-18T05:02:37.750Z",
+      "id": "ev-plan-3547f9f9-task-2",
+      "sha256": "7959c670c241d15e51526c34054f741023e68d53d41dd80b0d86c2286f61c58b",
+      "source": "app-surface-inspector",
+      "summary": "Persisted application surface record surface-plan-3547f9f9-task-2",
+      "type": "memory_record"
+    },
+    {
+      "capturedAt": "2026-12-18T05:02:37.961Z",
+      "id": "ev-explore-plan-3547f9f9-task-3",
+      "source": "workflow-explorer-test-agent",
+      "summary": "Captured workflow response parameters during deterministic exploration",
+      "type": "http_observation"
+    },
+    {
+      "capturedAt": "2026-12-18T05:02:38.225Z",
+      "id": "ev-plan-3547f9f9-task-4",
+      "sha256": "9562fd7cdcf3ee639c6f388ea86e001c6dfacb68b4673cb84ce4a741fbace174",
+      "source": "workflow-correlation-mapper",
+      "summary": "Persisted correlation record corr-plan-3547f9f9-task-4",
+      "type": "memory_record"
+    },
+    {
+      "capturedAt": "2026-12-18T05:02:38.494Z",
+      "id": "ev-plan-3547f9f9-task-5",
+      "sha256": "ecf5458eea72b7a32e17480c86e4c34367ebc29f8d689f55018980ccd94a831b",
+      "source": "journey-blueprint-synthesizer",
+      "summary": "Persisted Markdown journey document journey-plan-3547f9f9-task-5",
+      "type": "memory_record"
+    }
+  ],
+  "facts": {
+    "unknown::unknown": {
+      "confidence": 0.98,
+      "evidenceIds": [
+        "ev-verify-plan-3547f9f9-task-1"
+      ],
+      "key": "unknown::unknown",
+      "provenance": {
+        "attempt": 1,
+        "contextVersion": 2,
+        "recordedAt": "2026-12-18T05:02:37.454Z",
+        "sourceAgentId": "evidence-verifier-test-agent",
+        "sourceTaskId": "plan-3547f9f9-task-1",
+        "sourceType": "task_result"
+      },
+      "value": true
+    }
+  },
+  "findings": [
+    {
+      "confidence": 0.98,
+      "finding": {
+        "attribute": "unknown",
+        "category": "diagnostics",
+        "details": {
+          "verified": true
+        },
+        "evidenceIds": [
+          "ev-verify-plan-3547f9f9-task-1"
+        ],
+        "id": "finding-verified-plan-3547f9f9-task-1",
+        "severity": "info",
+        "subject": "unknown",
+        "summary": "Authoritative verification for unknown (unknown)",
+        "value": true
+      },
+      "provenance": {
+        "attempt": 1,
+        "contextVersion": 2,
+        "recordedAt": "2026-12-18T05:02:37.454Z",
+        "sourceAgentId": "evidence-verifier-test-agent",
+        "sourceTaskId": "plan-3547f9f9-task-1",
+        "sourceType": "task_result"
+      }
+    },
+    {
+      "confidence": 0.85,
+      "finding": {
+        "category": "discovery",
+        "details": {
+          "memoryRecordId": "surface-plan-3547f9f9-task-2"
+        },
+        "id": "finding-surface-recorded",
+        "severity": "info",
+        "summary": "Recorded deterministic surface baseline \"surface-plan-3547f9f9-task-2\""
+      },
+      "provenance": {
+        "attempt": 1,
+        "contextVersion": 3,
+        "recordedAt": "2026-12-18T05:02:37.835Z",
+        "sourceAgentId": "app-surface-inspector",
+        "sourceTaskId": "plan-3547f9f9-task-2",
+        "sourceType": "task_result"
+      }
+    },
+    {
+      "confidence": 0.92,
+      "finding": {
+        "category": "workflow_exploration",
+        "details": {},
+        "id": "finding-explored-plan-3547f9f9-task-3",
+        "severity": "info",
+        "summary": "Discovered workflow context keys: general"
+      },
+      "provenance": {
+        "attempt": 1,
+        "contextVersion": 4,
+        "recordedAt": "2026-12-18T05:02:38.029Z",
+        "sourceAgentId": "workflow-explorer-test-agent",
+        "sourceTaskId": "plan-3547f9f9-task-3",
+        "sourceType": "task_result"
+      }
+    },
+    {
+      "confidence": 0.8,
+      "finding": {
+        "category": "correlation",
+        "details": {
+          "surfaceRecordsEvaluated": 1
+        },
+        "id": "finding-correlation-candidates",
+        "severity": "info",
+        "summary": "Identified correlation blueprint \"corr-plan-3547f9f9-task-4\" from 1 surface record(s)"
+      },
+      "provenance": {
+        "attempt": 1,
+        "contextVersion": 5,
+        "recordedAt": "2026-12-18T05:02:38.290Z",
+        "sourceAgentId": "workflow-correlation-mapper",
+        "sourceTaskId": "plan-3547f9f9-task-4",
+        "sourceType": "task_result"
+      }
+    },
+    {
+      "confidence": 0.82,
+      "finding": {
+        "category": "journey_modeling",
+        "details": {
+          "memoryRecordId": "journey-plan-3547f9f9-task-5"
+        },
+        "id": "finding-journey-blueprint",
+        "severity": "info",
+        "summary": "Created Markdown journey blueprint \"journey-plan-3547f9f9-task-5\""
+      },
+      "provenance": {
+        "attempt": 1,
+        "contextVersion": 6,
+        "recordedAt": "2026-12-18T05:02:38.564Z",
+        "sourceAgentId": "journey-blueprint-synthesizer",
+        "sourceTaskId": "plan-3547f9f9-task-5",
+        "sourceType": "task_result"
+      }
+    }
+  ],
+  "orchestrationId": "orch-3c4bfa21",
+  "parentObjective": "Discover checkout APIs and model user journey",
+  "relevantMemory": [],
+  "revisionHistory": [
+    {
+      "provenance": {
+        "contextVersion": 1,
+        "recordedAt": "2026-12-18T05:02:36.774Z",
+        "sourceType": "objective"
+      },
+      "summary": "Initialized context for objective with 0 relevant memory summary item(s)",
+      "version": 1
+    },
+    {
+      "provenance": {
+        "attempt": 1,
+        "contextVersion": 2,
+        "recordedAt": "2026-12-18T05:02:37.454Z",
+        "sourceAgentId": "evidence-verifier-test-agent",
+        "sourceTaskId": "plan-3547f9f9-task-1",
+        "sourceType": "task_result"
+      },
+      "summary": "Enriched from task \"plan-3547f9f9-task-1\" (1 finding(s), 1 evidence ref(s))",
+      "version": 2
+    },
+    {
+      "provenance": {
+        "attempt": 1,
+        "contextVersion": 3,
+        "recordedAt": "2026-12-18T05:02:37.835Z",
+        "sourceAgentId": "app-surface-inspector",
+        "sourceTaskId": "plan-3547f9f9-task-2",
+        "sourceType": "task_result"
+      },
+      "summary": "Enriched from task \"plan-3547f9f9-task-2\" (1 finding(s), 1 evidence ref(s))",
+      "version": 3
+    },
+    {
+      "provenance": {
+        "attempt": 1,
+        "contextVersion": 4,
+        "recordedAt": "2026-12-18T05:02:38.029Z",
+        "sourceAgentId": "workflow-explorer-test-agent",
+        "sourceTaskId": "plan-3547f9f9-task-3",
+        "sourceType": "task_result"
+      },
+      "summary": "Enriched from task \"plan-3547f9f9-task-3\" (1 finding(s), 1 evidence ref(s))",
+      "version": 4
+    },
+    {
+      "provenance": {
+        "attempt": 1,
+        "contextVersion": 5,
+        "recordedAt": "2026-12-18T05:02:38.290Z",
+        "sourceAgentId": "workflow-correlation-mapper",
+        "sourceTaskId": "plan-3547f9f9-task-4",
+        "sourceType": "task_result"
+      },
+      "summary": "Enriched from task \"plan-3547f9f9-task-4\" (1 finding(s), 1 evidence ref(s))",
+      "version": 5
+    },
+    {
+      "provenance": {
+        "attempt": 1,
+        "contextVersion": 6,
+        "recordedAt": "2026-12-18T05:02:38.564Z",
+        "sourceAgentId": "journey-blueprint-synthesizer",
+        "sourceTaskId": "plan-3547f9f9-task-5",
+        "sourceType": "task_result"
+      },
+      "summary": "Enriched from task \"plan-3547f9f9-task-5\" (1 finding(s), 1 evidence ref(s))",
+      "version": 6
+    }
+  ],
+  "schemaVersion": "1.0.0",
+  "taskOutputs": {
+    "plan-3547f9f9-task-1": {
+      "verifiedAttribute": "unknown",
+      "verifiedSubject": "unknown",
+      "verifiedValue": true
+    },
+    "plan-3547f9f9-task-2": {
+      "memoryRecordId": "surface-plan-3547f9f9-task-2"
+    },
+    "plan-3547f9f9-task-3": {
+      "discoveredFacts": {}
+    },
+    "plan-3547f9f9-task-4": {
+      "memoryRecordId": "corr-plan-3547f9f9-task-4"
+    },
+    "plan-3547f9f9-task-5": {
+      "memoryRecordId": "journey-plan-3547f9f9-task-5"
+    }
+  },
+  "updatedAt": "2026-12-18T05:02:38.564Z",
+  "version": 6
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "default-local-policy",
+  "name": "Default Local-First Safe Exploration Policy",
+  "allowedDomains": ["localhost", "127.0.0.1", "*.local.test", "staging.example-commerce.internal", "qa01-web.rethinkbhbeta.com"],
+  "readOnlyByDefault": true,
+  "approvalRequiredActions": [
+    "mutate_data",
+    "execute_load_test",
+    "modify_script_baseline",
+    "external_network_write"
+  ],
+  "maxTaskAttempts": 3,
+  "defaultTaskTimeoutMs": 30000,
+  "maxTaskTimeoutMs": 120000,
+  "maxOrchestrationDurationMs": 300000,
+  "maxReplanIterations": 5,
+  "delegationLimits": {
+    "maxDelegationDepth": 3,
+    "maxTasksPerPlan": 25,
+    "maxConcurrentTasks": 4,
+    "maxReplanIterations": 5,
+    "maxOrchestrationDurationMs": 300000
+  }
+}

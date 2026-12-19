@@ -1,0 +1,29 @@
+{
+  "applicationId": "mock-shop-fresh",
+  "correlationPlanId": "corr-jrn-browse-and-discover-50152d9b-7db50ae3",
+  "correlationVariablesUsed": [
+    "id"
+  ],
+  "deterministicSeed": "51535df9b070",
+  "engine": "k6",
+  "evidence": [
+    {
+      "capturedAt": "2026-12-18T19:26:31.313Z",
+      "id": "ev-scr-51535df9b070",
+      "path": "artifacts/mock-shop-fresh/scripts/k6/v1/jrn-browse-and-discover-50152d9b.wl-e2e-perf.js",
+      "sha256": "1ad75169528437b03e67e7d5e8735d7c7d0a3b143387236635e5bf4b054a2e66",
+      "source": "p5-k6-compiler",
+      "summary": "Compiled deterministic k6 script \"jrn-browse-and-discover-50152d9b.wl-e2e-perf.js\" (1ad751695284)",
+      "type": "artifact_file"
+    }
+  ],
+  "fileName": "jrn-browse-and-discover-50152d9b.wl-e2e-perf.js",
+  "filePath": "artifacts/mock-shop-fresh/scripts/k6/v1/jrn-browse-and-discover-50152d9b.wl-e2e-perf.js",
+  "generatedAt": "2026-12-18T19:26:31.313Z",
+  "id": "scr-k6-51535df9b070",
+  "journeyId": "jrn-browse-and-discover-50152d9b",
+  "schemaVersion": "1.0.0",
+  "sha256": "1ad75169528437b03e67e7d5e8735d7c7d0a3b143387236635e5bf4b054a2e66",
+  "version": "v1",
+  "workloadId": "wl-e2e-perf"
+}

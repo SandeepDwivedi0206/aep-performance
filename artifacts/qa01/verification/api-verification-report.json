@@ -1,0 +1,17 @@
+{
+  "applicationId": "qa01",
+  "generatedAt": "2026-12-18T11:11:54.247Z",
+  "id": "apiver-334667acc1",
+  "readOnlyMode": true,
+  "results": [],
+  "schemaVersion": "1.0.0",
+  "summary": {
+    "blocked": 0,
+    "discovered": 0,
+    "failed": 0,
+    "requiresReview": 0,
+    "totalEndpoints": 0,
+    "verified": 0
+  },
+  "targetBaseUrl": "https://qa01-web.rethinkbhbeta.com/Healthcare#/Login"
+}

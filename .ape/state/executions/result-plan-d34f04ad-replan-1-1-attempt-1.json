@@ -1,0 +1,81 @@
+{
+  "agentId": "live-auth-intelligence-agent",
+  "blockers": [],
+  "confidence": 0.9,
+  "evidence": [
+    {
+      "capturedAt": "2026-12-18T11:11:40.173Z",
+      "id": "ev-authprof-qa01-aa02a3ef",
+      "source": "auth-traffic-observer",
+      "summary": "Analyzed 2 sanitized auth observation(s): primary=httponly_cookie, tokens=5, protectedEndpoints=0",
+      "type": "analysis_note"
+    },
+    {
+      "capturedAt": "2026-12-18T11:11:40.272Z",
+      "id": "ev-auth-file-plan-d34f04ad-replan-1-1",
+      "path": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\qa01\\auth\\auth-profile.json",
+      "source": "live-auth-intelligence-agent",
+      "summary": "Persisted sanitized AuthenticationProfile to C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\qa01\\auth\\auth-profile.json",
+      "type": "artifact_file"
+    }
+  ],
+  "findings": [
+    {
+      "attribute": "primaryAuthMechanism",
+      "category": "authentication-intelligence",
+      "details": {
+        "credentialProfileAvailable": null,
+        "detectedMechanisms": [
+          "cookie_session",
+          "httponly_cookie"
+        ],
+        "missingCredentialKeys": [],
+        "profileId": "authprof-qa01-aa02a3ef"
+      },
+      "id": "find-auth-plan-d34f04ad-replan-1-1",
+      "severity": "info",
+      "subject": "app:qa01",
+      "summary": "Primary auth mechanism \"httponly_cookie\" (5 token(s), 0 protected endpoint(s))",
+      "value": "httponly_cookie"
+    }
+  ],
+  "investigationRequests": [],
+  "missingInformation": [],
+  "output": {
+    "applicationId": "qa01",
+    "authEndpoints": {},
+    "credentialAvailability": null,
+    "detectedMechanisms": [
+      "cookie_session",
+      "httponly_cookie"
+    ],
+    "memoryRecordId": "auth-profile-qa01",
+    "primaryMechanism": "httponly_cookie",
+    "profileFilePath": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\qa01\\auth\\auth-profile.json",
+    "profileId": "authprof-qa01-aa02a3ef",
+    "protectedEndpointCount": 0,
+    "tokenCount": "[REDACTED]"
+  },
+  "recommendedCapabilities": [],
+  "recommendedNextActions": [
+    {
+      "actionId": "act-corr-from-auth-plan-d34f04ad-replan-1-1",
+      "input": {
+        "applicationId": "qa01",
+        "authProfileId": "authprof-qa01-aa02a3ef",
+        "environment": "local"
+      },
+      "priority": 8,
+      "rationale": "AuthenticationProfile (httponly_cookie) is persisted and ready for correlation planning.",
+      "requiredCapability": "correlation-analysis",
+      "title": "Run auth-aware correlation analysis for qa01"
+    }
+  ],
+  "status": "completed",
+  "taskId": "plan-d34f04ad-replan-1-1",
+  "timestamps": {
+    "completedAt": "2026-12-18T11:11:40.272Z",
+    "durationMs": 202,
+    "startedAt": "2026-12-18T11:11:40.070Z"
+  }
+}

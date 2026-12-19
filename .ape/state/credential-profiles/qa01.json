@@ -1,0 +1,23 @@
+{
+  "applicationId": "qa01",
+  "authMethod": "cookie_session",
+  "profileName": "qa01",
+  "schemaVersion": "1.0.0",
+  "secretRefs": {
+    "password": {
+      "description": "Authentication credential reference",
+      "key": "qa01.password",
+      "name": "password",
+      "required": true,
+      "source": "local_vault_ref"
+    },
+    "username": {
+      "description": "Authentication username reference",
+      "key": "qa01.username",
+      "name": "username",
+      "required": true,
+      "source": "local_vault_ref"
+    }
+  },
+  "updatedAt": "2026-12-18T11:11:09.113Z"
+}

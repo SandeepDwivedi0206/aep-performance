@@ -1,0 +1,38 @@
+{
+  "actionType": "read_only_discovery",
+  "applicationId": "commerce-web",
+  "assignedAgentId": "workflow-correlation-mapper",
+  "attempts": 1,
+  "delegationDepth": 0,
+  "dependencies": [
+    {
+      "taskId": "plan-3547f9f9-task-3",
+      "type": "must_complete"
+    }
+  ],
+  "description": "Execute capability \"api-correlation-analysis\" toward objective: Discover checkout APIs and model user journey",
+  "failedAgentIds": [],
+  "id": "plan-3547f9f9-task-4",
+  "input": {
+    "objective": "Discover checkout APIs and model user journey",
+    "priorMemoryCount": 0
+  },
+  "lastCheckpointId": "chk-1797570158186-0003",
+  "maxAttempts": 3,
+  "orchestrationId": "orch-3c4bfa21",
+  "planId": "plan-3547f9f9",
+  "priority": 5,
+  "readOnly": true,
+  "requiredCapability": "api-correlation-analysis",
+  "requiresApproval": false,
+  "schemaVersion": "1.0.0",
+  "status": "completed",
+  "timeoutMs": 30000,
+  "timestamps": {
+    "completedAt": "2026-12-18T05:02:38.272Z",
+    "createdAt": "2026-12-18T05:02:37.094Z",
+    "startedAt": "2026-12-18T05:02:38.113Z",
+    "updatedAt": "2026-12-18T05:02:38.272Z"
+  },
+  "title": "API & State Correlation Analysis (4/5)"
+}

@@ -1,0 +1,13 @@
+{
+  "agentId": "journey-blueprint-synthesizer",
+  "attempt": 1,
+  "createdAt": "2026-12-18T05:02:38.462Z",
+  "id": "chk-1797570158457-0004",
+  "progressPercent": 100,
+  "schemaVersion": "1.0.0",
+  "state": {
+    "memoryRecordId": "journey-plan-3547f9f9-task-5"
+  },
+  "stepName": "persisted-journey-blueprint",
+  "taskId": "plan-3547f9f9-task-5"
+}

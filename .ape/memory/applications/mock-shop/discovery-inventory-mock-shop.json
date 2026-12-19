@@ -1,0 +1,31 @@
+{
+  "applicationId": "mock-shop",
+  "category": "applications",
+  "checksum": "412f864719a3eecf2878d01d67311dffa3e182d4d50c9424240614140db152c5",
+  "confidence": 0.92,
+  "content": {
+    "applicationId": "mock-shop",
+    "bundleArtifact": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\mock-shop\\discovery\\discovery-bundle.json",
+    "discoveredFrom": [
+      "openapi:examples/mock-ecommerce/openapi.json"
+    ],
+    "endpointCount": 7,
+    "environment": "local",
+    "primaryAuthStrategy": "none",
+    "redactedCount": 0,
+    "topologyEdges": 0,
+    "topologyNodes": 7
+  },
+  "createdAt": "2026-12-18T18:21:53.352Z",
+  "format": "json",
+  "id": "discovery-inventory-mock-shop",
+  "schemaVersion": "1.0.0",
+  "sourceAgentId": "p2-application-discovery-agent",
+  "tags": [
+    "discovery",
+    "local",
+    "p2"
+  ],
+  "title": "Discovery Summary: mock-shop (local)",
+  "updatedAt": "2026-12-18T18:21:53.352Z"
+}

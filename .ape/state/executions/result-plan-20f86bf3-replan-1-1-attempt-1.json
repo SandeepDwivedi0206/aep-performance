@@ -1,0 +1,81 @@
+{
+  "agentId": "live-auth-intelligence-agent",
+  "blockers": [],
+  "confidence": 0.9,
+  "evidence": [
+    {
+      "capturedAt": "2026-12-18T11:00:22.628Z",
+      "id": "ev-authprof-demo-shop-7dc73feb",
+      "source": "auth-traffic-observer",
+      "summary": "Analyzed 2 sanitized auth observation(s): primary=httponly_cookie, tokens=5, protectedEndpoints=0",
+      "type": "analysis_note"
+    },
+    {
+      "capturedAt": "2026-12-18T11:00:22.724Z",
+      "id": "ev-auth-file-plan-20f86bf3-replan-1-1",
+      "path": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\demo-shop\\auth\\auth-profile.json",
+      "source": "live-auth-intelligence-agent",
+      "summary": "Persisted sanitized AuthenticationProfile to C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\demo-shop\\auth\\auth-profile.json",
+      "type": "artifact_file"
+    }
+  ],
+  "findings": [
+    {
+      "attribute": "primaryAuthMechanism",
+      "category": "authentication-intelligence",
+      "details": {
+        "credentialProfileAvailable": null,
+        "detectedMechanisms": [
+          "cookie_session",
+          "httponly_cookie"
+        ],
+        "missingCredentialKeys": [],
+        "profileId": "authprof-demo-shop-7dc73feb"
+      },
+      "id": "find-auth-plan-20f86bf3-replan-1-1",
+      "severity": "info",
+      "subject": "app:demo-shop",
+      "summary": "Primary auth mechanism \"httponly_cookie\" (5 token(s), 0 protected endpoint(s))",
+      "value": "httponly_cookie"
+    }
+  ],
+  "investigationRequests": [],
+  "missingInformation": [],
+  "output": {
+    "applicationId": "demo-shop",
+    "authEndpoints": {},
+    "credentialAvailability": null,
+    "detectedMechanisms": [
+      "cookie_session",
+      "httponly_cookie"
+    ],
+    "memoryRecordId": "auth-profile-demo-shop",
+    "primaryMechanism": "httponly_cookie",
+    "profileFilePath": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\demo-shop\\auth\\auth-profile.json",
+    "profileId": "authprof-demo-shop-7dc73feb",
+    "protectedEndpointCount": 0,
+    "tokenCount": "[REDACTED]"
+  },
+  "recommendedCapabilities": [],
+  "recommendedNextActions": [
+    {
+      "actionId": "act-corr-from-auth-plan-20f86bf3-replan-1-1",
+      "input": {
+        "applicationId": "demo-shop",
+        "authProfileId": "authprof-demo-shop-7dc73feb",
+        "environment": "local"
+      },
+      "priority": 8,
+      "rationale": "AuthenticationProfile (httponly_cookie) is persisted and ready for correlation planning.",
+      "requiredCapability": "correlation-analysis",
+      "title": "Run auth-aware correlation analysis for demo-shop"
+    }
+  ],
+  "status": "completed",
+  "taskId": "plan-20f86bf3-replan-1-1",
+  "timestamps": {
+    "completedAt": "2026-12-18T11:00:22.724Z",
+    "durationMs": 186,
+    "startedAt": "2026-12-18T11:00:22.538Z"
+  }
+}

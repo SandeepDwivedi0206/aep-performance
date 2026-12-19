@@ -1,0 +1,53 @@
+{
+  "conflicts": [],
+  "observations": [
+    {
+      "agentId": "live-auth-intelligence-agent",
+      "confidence": 0.65,
+      "environment": "local",
+      "evidence": [
+        {
+          "capturedAt": "2026-12-18T10:59:50.321Z",
+          "id": "ev-authprof-demo-shop-7a1da5d6",
+          "source": "auth-traffic-observer",
+          "sourceAgentId": "live-auth-intelligence-agent",
+          "sourceTaskId": "plan-301cd1a4-task-1",
+          "summary": "Analyzed 0 sanitized auth observation(s): primary=none, tokens=0, protectedEndpoints=0",
+          "type": "analysis_note"
+        },
+        {
+          "capturedAt": "2026-12-18T10:59:50.449Z",
+          "id": "ev-auth-file-plan-301cd1a4-task-1",
+          "path": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\demo-shop\\auth\\auth-profile.json",
+          "source": "live-auth-intelligence-agent",
+          "sourceAgentId": "live-auth-intelligence-agent",
+          "sourceTaskId": "plan-301cd1a4-task-1",
+          "summary": "Persisted sanitized AuthenticationProfile to C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\demo-shop\\auth\\auth-profile.json",
+          "type": "artifact_file"
+        }
+      ],
+      "finding": {
+        "attribute": "primaryAuthMechanism",
+        "category": "authentication-intelligence",
+        "details": {
+          "credentialProfileAvailable": true,
+          "detectedMechanisms": [
+            "none"
+          ],
+          "missingCredentialKeys": [],
+          "profileId": "authprof-demo-shop-7a1da5d6"
+        },
+        "id": "find-auth-plan-301cd1a4-task-1",
+        "severity": "info",
+        "subject": "app:demo-shop",
+        "summary": "Primary auth mechanism \"none\" (0 token(s), 0 protected endpoint(s))",
+        "value": "none"
+      },
+      "recordedAt": "2026-12-18T10:59:50.564Z",
+      "taskId": "plan-301cd1a4-task-1"
+    }
+  ],
+  "orchestrationId": "orch-05bb86d8",
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-18T10:59:50.564Z"
+}

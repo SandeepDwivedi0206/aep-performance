@@ -1,0 +1,374 @@
+{
+  "applicationId": "mock-shop-jmeter",
+  "deduplicatedCount": 0,
+  "environment": "local",
+  "generatedAt": "2026-12-18T19:33:41.562Z",
+  "journeys": [
+    {
+      "applicationId": "mock-shop-jmeter",
+      "baseUrl": "http://127.0.0.1:4100",
+      "clusterKey": "checkout-flow",
+      "confidence": 0.78,
+      "createdAt": "2026-12-18T19:33:41.558Z",
+      "dependencies": [],
+      "description": "Engine-independent canonical user journey clustered under \"checkout-flow\"",
+      "dynamicValues": [],
+      "entryPoint": "/api/cart",
+      "environment": "local",
+      "evidence": [
+        {
+          "capturedAt": "2026-12-18T19:33:39.238Z",
+          "id": "ev-openapi-c7da8ff4",
+          "source": "examples/mock-ecommerce/openapi.json",
+          "summary": "OpenAPI/Swagger 3.0.3 specification \"MockShop E-Commerce API\" (7 paths)",
+          "type": "artifact_file"
+        },
+        {
+          "capturedAt": "2026-12-18T19:33:41.558Z",
+          "id": "ev-jrn-checkout-flow-f79ce40f",
+          "source": "journey-intelligence-engine",
+          "summary": "Reconstructed canonical Journey IR \"Checkout Flow\" (3 steps, 1 transactions, 0 dynamic values)",
+          "type": "analysis_note"
+        }
+      ],
+      "id": "jrn-checkout-flow-f79ce40f",
+      "irVersion": "1.0.0",
+      "name": "Checkout Flow",
+      "observationCount": 1,
+      "schemaVersion": "1.0.0",
+      "signatureFingerprint": "f79ce40ffc634f94",
+      "sources": [
+        "openapi"
+      ],
+      "steps": [
+        {
+          "assertions": [
+            {
+              "expected": [
+                200
+              ],
+              "kind": "status_in"
+            }
+          ],
+          "dependsOnStepIds": [],
+          "evidenceIds": [
+            "ev-openapi-c7da8ff4"
+          ],
+          "expectedStatuses": [
+            200
+          ],
+          "headers": {},
+          "id": "step-1",
+          "isStateChanging": false,
+          "method": "GET",
+          "name": "GET /api/cart",
+          "normalizedPath": "/api/cart",
+          "order": 1,
+          "path": "/api/cart",
+          "queryParams": {},
+          "requiresAuth": false,
+          "thinkTimeMs": 1000,
+          "transactionId": "tx-cart_checkout"
+        },
+        {
+          "assertions": [
+            {
+              "expected": [
+                201
+              ],
+              "kind": "status_in"
+            }
+          ],
+          "dependsOnStepIds": [],
+          "evidenceIds": [
+            "ev-openapi-c7da8ff4"
+          ],
+          "expectedStatuses": [
+            201
+          ],
+          "headers": {},
+          "id": "step-2",
+          "isStateChanging": true,
+          "method": "POST",
+          "name": "POST /api/cart/items",
+          "normalizedPath": "/api/cart/items",
+          "order": 2,
+          "path": "/api/cart/items",
+          "queryParams": {},
+          "requiresAuth": false,
+          "thinkTimeMs": 1000,
+          "transactionId": "tx-cart_checkout"
+        },
+        {
+          "assertions": [
+            {
+              "expected": [
+                201
+              ],
+              "kind": "status_in"
+            }
+          ],
+          "dependsOnStepIds": [],
+          "evidenceIds": [
+            "ev-openapi-c7da8ff4"
+          ],
+          "expectedStatuses": [
+            201
+          ],
+          "headers": {},
+          "id": "step-3",
+          "isStateChanging": true,
+          "method": "POST",
+          "name": "POST /api/checkout",
+          "normalizedPath": "/api/checkout",
+          "order": 3,
+          "path": "/api/checkout",
+          "queryParams": {},
+          "requiresAuth": false,
+          "thinkTimeMs": 1000,
+          "transactionId": "tx-cart_checkout"
+        }
+      ],
+      "transactions": [
+        {
+          "category": "cart_checkout",
+          "critical": true,
+          "id": "tx-cart_checkout",
+          "name": "Cart Checkout",
+          "slaP95Ms": 800,
+          "stepIds": [
+            "step-1",
+            "step-2",
+            "step-3"
+          ]
+        }
+      ],
+      "updatedAt": "2026-12-18T19:33:41.558Z"
+    },
+    {
+      "applicationId": "mock-shop-jmeter",
+      "baseUrl": "http://127.0.0.1:4100",
+      "clusterKey": "browse-and-discover",
+      "confidence": 0.76,
+      "createdAt": "2026-12-18T19:33:41.561Z",
+      "dependencies": [
+        {
+          "fieldOrHeader": "id",
+          "fromStepId": "step-1",
+          "reason": "entity_id_flow",
+          "toStepId": "step-2"
+        }
+      ],
+      "description": "Engine-independent canonical user journey clustered under \"browse-and-discover\"",
+      "dynamicValues": [
+        {
+          "confidence": 0.88,
+          "consumedByStepIds": [
+            "step-2"
+          ],
+          "id": "dyn-path-step-2-id",
+          "kind": "entity_id",
+          "location": "path",
+          "mandatory": true,
+          "name": "id",
+          "producedByStepId": "step-1",
+          "rationale": "Dynamic path segment \"{id}\" in GET /api/products/{id}"
+        }
+      ],
+      "entryPoint": "/api/products",
+      "environment": "local",
+      "evidence": [
+        {
+          "capturedAt": "2026-12-18T19:33:39.238Z",
+          "id": "ev-openapi-c7da8ff4",
+          "source": "examples/mock-ecommerce/openapi.json",
+          "summary": "OpenAPI/Swagger 3.0.3 specification \"MockShop E-Commerce API\" (7 paths)",
+          "type": "artifact_file"
+        },
+        {
+          "capturedAt": "2026-12-18T19:33:41.561Z",
+          "id": "ev-jrn-browse-and-discover-50152d9b",
+          "source": "journey-intelligence-engine",
+          "summary": "Reconstructed canonical Journey IR \"Browse And Discover\" (2 steps, 2 transactions, 1 dynamic values)",
+          "type": "analysis_note"
+        }
+      ],
+      "id": "jrn-browse-and-discover-50152d9b",
+      "irVersion": "1.0.0",
+      "name": "Browse And Discover",
+      "observationCount": 1,
+      "schemaVersion": "1.0.0",
+      "signatureFingerprint": "50152d9b75a1f669",
+      "sources": [
+        "openapi"
+      ],
+      "steps": [
+        {
+          "assertions": [
+            {
+              "expected": [
+                200
+              ],
+              "kind": "status_in"
+            }
+          ],
+          "dependsOnStepIds": [],
+          "evidenceIds": [
+            "ev-openapi-c7da8ff4"
+          ],
+          "expectedStatuses": [
+            200
+          ],
+          "headers": {},
+          "id": "step-1",
+          "isStateChanging": false,
+          "method": "GET",
+          "name": "GET /api/products",
+          "normalizedPath": "/api/products",
+          "order": 1,
+          "path": "/api/products",
+          "queryParams": {},
+          "requiresAuth": false,
+          "thinkTimeMs": 1000,
+          "transactionId": "tx-browse_catalog"
+        },
+        {
+          "assertions": [
+            {
+              "expected": [
+                200
+              ],
+              "kind": "status_in"
+            }
+          ],
+          "dependsOnStepIds": [
+            "step-1"
+          ],
+          "evidenceIds": [
+            "ev-openapi-c7da8ff4"
+          ],
+          "expectedStatuses": [
+            200
+          ],
+          "headers": {},
+          "id": "step-2",
+          "isStateChanging": false,
+          "method": "GET",
+          "name": "GET /api/products/{id}",
+          "normalizedPath": "/api/products/{id}",
+          "order": 2,
+          "path": "/api/products/{id}",
+          "queryParams": {},
+          "requiresAuth": false,
+          "thinkTimeMs": 1000,
+          "transactionId": "tx-detail_view"
+        }
+      ],
+      "transactions": [
+        {
+          "category": "browse_catalog",
+          "critical": false,
+          "id": "tx-browse_catalog",
+          "name": "Browse Catalog",
+          "slaP95Ms": 400,
+          "stepIds": [
+            "step-1"
+          ]
+        },
+        {
+          "category": "detail_view",
+          "critical": false,
+          "id": "tx-detail_view",
+          "name": "Detail View",
+          "slaP95Ms": 400,
+          "stepIds": [
+            "step-2"
+          ]
+        }
+      ],
+      "updatedAt": "2026-12-18T19:33:41.561Z"
+    },
+    {
+      "applicationId": "mock-shop-jmeter",
+      "baseUrl": "http://127.0.0.1:4100",
+      "clusterKey": "platform-health",
+      "confidence": 0.74,
+      "createdAt": "2026-12-18T19:33:41.562Z",
+      "dependencies": [],
+      "description": "Engine-independent canonical user journey clustered under \"platform-health\"",
+      "dynamicValues": [],
+      "entryPoint": "/health",
+      "environment": "local",
+      "evidence": [
+        {
+          "capturedAt": "2026-12-18T19:33:39.238Z",
+          "id": "ev-openapi-c7da8ff4",
+          "source": "examples/mock-ecommerce/openapi.json",
+          "summary": "OpenAPI/Swagger 3.0.3 specification \"MockShop E-Commerce API\" (7 paths)",
+          "type": "artifact_file"
+        },
+        {
+          "capturedAt": "2026-12-18T19:33:41.562Z",
+          "id": "ev-jrn-platform-health-ce27093e",
+          "source": "journey-intelligence-engine",
+          "summary": "Reconstructed canonical Journey IR \"Platform Health\" (1 steps, 1 transactions, 0 dynamic values)",
+          "type": "analysis_note"
+        }
+      ],
+      "id": "jrn-platform-health-ce27093e",
+      "irVersion": "1.0.0",
+      "name": "Platform Health",
+      "observationCount": 1,
+      "schemaVersion": "1.0.0",
+      "signatureFingerprint": "ce27093e6856b11c",
+      "sources": [
+        "openapi"
+      ],
+      "steps": [
+        {
+          "assertions": [
+            {
+              "expected": [
+                200
+              ],
+              "kind": "status_in"
+            }
+          ],
+          "dependsOnStepIds": [],
+          "evidenceIds": [
+            "ev-openapi-c7da8ff4"
+          ],
+          "expectedStatuses": [
+            200
+          ],
+          "headers": {},
+          "id": "step-1",
+          "isStateChanging": false,
+          "method": "GET",
+          "name": "GET /health",
+          "normalizedPath": "/health",
+          "order": 1,
+          "path": "/health",
+          "queryParams": {},
+          "requiresAuth": false,
+          "thinkTimeMs": 250,
+          "transactionId": "tx-health_check"
+        }
+      ],
+      "transactions": [
+        {
+          "category": "health_check",
+          "critical": false,
+          "id": "tx-health_check",
+          "name": "Health Check",
+          "slaP95Ms": 400,
+          "stepIds": [
+            "step-1"
+          ]
+        }
+      ],
+      "updatedAt": "2026-12-18T19:33:41.562Z"
+    }
+  ],
+  "schemaVersion": "1.0.0"
+}

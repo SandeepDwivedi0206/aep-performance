@@ -1,0 +1,27 @@
+{
+  "applicationId": "qa01",
+  "createdAt": "2026-12-18T10:58:02.270Z",
+  "evidence": [],
+  "facts": {},
+  "findings": [],
+  "orchestrationId": "orch-0572bc5d",
+  "parentObjective": "Explore application \"qa01\" (https://qa01-web.rethinkbhbeta.com/Healthcare#/Login) in read-only mode",
+  "quarantinedEvidence": [],
+  "relevantMemory": [],
+  "revisionHistory": [
+    {
+      "provenance": {
+        "contextVersion": 1,
+        "recordedAt": "2026-12-18T10:58:02.270Z",
+        "sourceAgentId": "orchestrator",
+        "sourceType": "objective"
+      },
+      "summary": "Initialized context for objective with 0 relevant memory summary item(s)",
+      "version": 1
+    }
+  ],
+  "schemaVersion": "1.0.0",
+  "taskOutputs": {},
+  "updatedAt": "2026-12-18T10:58:02.270Z",
+  "version": 1
+}

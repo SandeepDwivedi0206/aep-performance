@@ -1,0 +1,121 @@
+{
+  "applicationId": "mock-shop",
+  "edges": [],
+  "entryPoints": [
+    "ep-post-api-auth-login-46602de70e"
+  ],
+  "environment": "local",
+  "evidence": [
+    {
+      "capturedAt": "2026-12-18T18:21:53.270Z",
+      "id": "ev-openapi-c7da8ff4",
+      "source": "examples/mock-ecommerce/openapi.json",
+      "summary": "OpenAPI/Swagger 3.0.3 specification \"MockShop E-Commerce API\" (7 paths)",
+      "type": "artifact_file"
+    }
+  ],
+  "externalDependencies": [],
+  "generatedAt": "2026-12-18T18:21:53.281Z",
+  "nodes": [
+    {
+      "id": "ep-post-api-auth-login-46602de70e",
+      "kind": "api_endpoint",
+      "label": "POST /api/auth/login",
+      "metadata": {
+        "isStateChanging": true,
+        "method": "POST",
+        "normalizedPath": "/api/auth/login",
+        "requiresAuth": false,
+        "sources": [
+          "openapi"
+        ]
+      }
+    },
+    {
+      "id": "ep-get-api-cart-4916041227",
+      "kind": "api_endpoint",
+      "label": "GET /api/cart",
+      "metadata": {
+        "isStateChanging": false,
+        "method": "GET",
+        "normalizedPath": "/api/cart",
+        "requiresAuth": false,
+        "sources": [
+          "openapi"
+        ]
+      }
+    },
+    {
+      "id": "ep-post-api-cart-items-3181d4b215",
+      "kind": "api_endpoint",
+      "label": "POST /api/cart/items",
+      "metadata": {
+        "isStateChanging": true,
+        "method": "POST",
+        "normalizedPath": "/api/cart/items",
+        "requiresAuth": false,
+        "sources": [
+          "openapi"
+        ]
+      }
+    },
+    {
+      "id": "ep-post-api-checkout-a0295a1fcf",
+      "kind": "api_endpoint",
+      "label": "POST /api/checkout",
+      "metadata": {
+        "isStateChanging": true,
+        "method": "POST",
+        "normalizedPath": "/api/checkout",
+        "requiresAuth": false,
+        "sources": [
+          "openapi"
+        ]
+      }
+    },
+    {
+      "id": "ep-get-api-products-9767a30e84",
+      "kind": "api_endpoint",
+      "label": "GET /api/products",
+      "metadata": {
+        "isStateChanging": false,
+        "method": "GET",
+        "normalizedPath": "/api/products",
+        "requiresAuth": false,
+        "sources": [
+          "openapi"
+        ]
+      }
+    },
+    {
+      "id": "ep-get-api-products-id-80876775b3",
+      "kind": "api_endpoint",
+      "label": "GET /api/products/{id}",
+      "metadata": {
+        "isStateChanging": false,
+        "method": "GET",
+        "normalizedPath": "/api/products/{id}",
+        "requiresAuth": false,
+        "sources": [
+          "openapi"
+        ]
+      }
+    },
+    {
+      "id": "ep-get-health-ce27093e68",
+      "kind": "api_endpoint",
+      "label": "GET /health",
+      "metadata": {
+        "isStateChanging": false,
+        "method": "GET",
+        "normalizedPath": "/health",
+        "requiresAuth": false,
+        "sources": [
+          "openapi"
+        ]
+      }
+    }
+  ],
+  "relationships": [],
+  "schemaVersion": "1.0.0"
+}

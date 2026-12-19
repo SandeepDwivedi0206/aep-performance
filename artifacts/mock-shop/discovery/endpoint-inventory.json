@@ -1,0 +1,234 @@
+{
+  "applicationId": "mock-shop",
+  "baseUrl": "http://127.0.0.1:4100",
+  "discoveredFrom": [
+    "openapi:examples/mock-ecommerce/openapi.json"
+  ],
+  "endpoints": [
+    {
+      "authSchemes": [],
+      "confidence": 0.95,
+      "evidenceIds": [
+        "ev-openapi-c7da8ff4"
+      ],
+      "id": "ep-post-api-auth-login-46602de70e",
+      "isStateChanging": true,
+      "method": "POST",
+      "normalizedPath": "/api/auth/login",
+      "parameters": [],
+      "path": "/api/auth/login",
+      "requestContentTypes": [
+        "application/json"
+      ],
+      "requiresAuth": false,
+      "responseContentTypes": [],
+      "responseStatuses": [
+        200,
+        401
+      ],
+      "riskClass": "sensitive_auth",
+      "sources": [
+        "openapi"
+      ],
+      "summary": "Authenticate user and issue session token",
+      "tags": [],
+      "verificationStatus": "discovered"
+    },
+    {
+      "authSchemes": [],
+      "confidence": 0.95,
+      "evidenceIds": [
+        "ev-openapi-c7da8ff4"
+      ],
+      "id": "ep-get-api-cart-4916041227",
+      "isStateChanging": false,
+      "method": "GET",
+      "normalizedPath": "/api/cart",
+      "parameters": [],
+      "path": "/api/cart",
+      "requestContentTypes": [],
+      "requiresAuth": false,
+      "responseContentTypes": [],
+      "responseStatuses": [
+        200,
+        401
+      ],
+      "riskClass": "safe_read_only",
+      "sources": [
+        "openapi"
+      ],
+      "summary": "Get active user shopping cart",
+      "tags": [],
+      "verificationStatus": "discovered"
+    },
+    {
+      "authSchemes": [],
+      "confidence": 0.95,
+      "evidenceIds": [
+        "ev-openapi-c7da8ff4"
+      ],
+      "id": "ep-post-api-cart-items-3181d4b215",
+      "isStateChanging": true,
+      "method": "POST",
+      "normalizedPath": "/api/cart/items",
+      "parameters": [],
+      "path": "/api/cart/items",
+      "requestContentTypes": [
+        "application/json"
+      ],
+      "requiresAuth": false,
+      "responseContentTypes": [],
+      "responseStatuses": [
+        201,
+        401
+      ],
+      "riskClass": "mutating_state_change",
+      "sources": [
+        "openapi"
+      ],
+      "summary": "Add product to shopping cart",
+      "tags": [],
+      "verificationStatus": "discovered"
+    },
+    {
+      "authSchemes": [],
+      "confidence": 0.95,
+      "evidenceIds": [
+        "ev-openapi-c7da8ff4"
+      ],
+      "id": "ep-post-api-checkout-a0295a1fcf",
+      "isStateChanging": true,
+      "method": "POST",
+      "normalizedPath": "/api/checkout",
+      "parameters": [],
+      "path": "/api/checkout",
+      "requestContentTypes": [
+        "application/json"
+      ],
+      "requiresAuth": false,
+      "responseContentTypes": [],
+      "responseStatuses": [
+        201,
+        400
+      ],
+      "riskClass": "mutating_state_change",
+      "sources": [
+        "openapi"
+      ],
+      "summary": "Checkout active shopping cart and create order",
+      "tags": [],
+      "verificationStatus": "discovered"
+    },
+    {
+      "authSchemes": [],
+      "confidence": 0.95,
+      "evidenceIds": [
+        "ev-openapi-c7da8ff4"
+      ],
+      "id": "ep-get-api-products-9767a30e84",
+      "isStateChanging": false,
+      "method": "GET",
+      "normalizedPath": "/api/products",
+      "parameters": [
+        {
+          "in": "query",
+          "name": "q",
+          "required": false,
+          "schemaType": "string"
+        },
+        {
+          "in": "query",
+          "name": "category",
+          "required": false,
+          "schemaType": "string"
+        }
+      ],
+      "path": "/api/products",
+      "requestContentTypes": [],
+      "requiresAuth": false,
+      "responseContentTypes": [],
+      "responseStatuses": [
+        200
+      ],
+      "riskClass": "safe_read_only",
+      "sources": [
+        "openapi"
+      ],
+      "summary": "List and search catalog products",
+      "tags": [],
+      "verificationStatus": "discovered"
+    },
+    {
+      "authSchemes": [],
+      "confidence": 0.95,
+      "evidenceIds": [
+        "ev-openapi-c7da8ff4"
+      ],
+      "id": "ep-get-api-products-id-80876775b3",
+      "isStateChanging": false,
+      "method": "GET",
+      "normalizedPath": "/api/products/{id}",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "schemaType": "string"
+        }
+      ],
+      "path": "/api/products/{id}",
+      "requestContentTypes": [],
+      "requiresAuth": false,
+      "responseContentTypes": [],
+      "responseStatuses": [
+        200,
+        404
+      ],
+      "riskClass": "safe_read_only",
+      "sources": [
+        "openapi"
+      ],
+      "summary": "Get product detail by ID",
+      "tags": [],
+      "verificationStatus": "discovered"
+    },
+    {
+      "authSchemes": [],
+      "confidence": 0.95,
+      "evidenceIds": [
+        "ev-openapi-c7da8ff4"
+      ],
+      "id": "ep-get-health-ce27093e68",
+      "isStateChanging": false,
+      "method": "GET",
+      "normalizedPath": "/health",
+      "parameters": [],
+      "path": "/health",
+      "requestContentTypes": [],
+      "requiresAuth": false,
+      "responseContentTypes": [],
+      "responseStatuses": [
+        200
+      ],
+      "riskClass": "safe_read_only",
+      "sources": [
+        "openapi"
+      ],
+      "summary": "Service health check",
+      "tags": [],
+      "verificationStatus": "discovered"
+    }
+  ],
+  "environment": "local",
+  "evidence": [
+    {
+      "capturedAt": "2026-12-18T18:21:53.270Z",
+      "id": "ev-openapi-c7da8ff4",
+      "source": "examples/mock-ecommerce/openapi.json",
+      "summary": "OpenAPI/Swagger 3.0.3 specification \"MockShop E-Commerce API\" (7 paths)",
+      "type": "artifact_file"
+    }
+  ],
+  "generatedAt": "2026-12-18T18:21:53.280Z",
+  "schemaVersion": "1.0.0"
+}

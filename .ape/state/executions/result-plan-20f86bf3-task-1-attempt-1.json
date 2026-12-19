@@ -1,0 +1,63 @@
+{
+  "agentId": "live-discovery-agent",
+  "blockers": [],
+  "confidence": 0.92,
+  "evidence": [
+    {
+      "capturedAt": "2026-12-18T11:00:21.460Z",
+      "id": "ev-htrace-69746fe305",
+      "source": "live-http-explorer",
+      "summary": "LiveHttpExplorer visited 1 pages, sent 1 safe GET requests, discovered 0 forms and 0 endpoints (10 blocked, 1 redacted)",
+      "type": "http_observation"
+    }
+  ],
+  "findings": [
+    {
+      "attribute": "endpointCount",
+      "category": "application-discovery",
+      "details": {
+        "authSignalsDetected": true,
+        "formsDiscovered": 0,
+        "pagesVisited": 1
+      },
+      "id": "find-disc-plan-20f86bf3-task-1",
+      "severity": "info",
+      "subject": "app:demo-shop",
+      "summary": "Discovered 0 endpoint(s) and 1 page(s) for \"demo-shop\"",
+      "value": 0
+    }
+  ],
+  "investigationRequests": [],
+  "missingInformation": [],
+  "output": {
+    "applicationId": "demo-shop",
+    "authObservationsCount": 1,
+    "authSignalsDetected": true,
+    "bundleFile": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\demo-shop\\discovery\\discovery-bundle.json",
+    "endpointsCount": 0,
+    "endpointsFile": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\demo-shop\\discovery\\endpoint-inventory.json",
+    "formsDiscovered": 0,
+    "pagesVisited": 1
+  },
+  "recommendedCapabilities": [],
+  "recommendedNextActions": [
+    {
+      "actionId": "act-auth-from-disc-plan-20f86bf3-task-1",
+      "input": {
+        "applicationId": "demo-shop",
+        "environment": "local"
+      },
+      "priority": 8,
+      "rationale": "Discovery observed authentication signals (1 sanitized auth observation(s), strategy=cookie_session).",
+      "requiredCapability": "authentication-intelligence",
+      "title": "Analyze authentication flows for demo-shop"
+    }
+  ],
+  "status": "completed",
+  "taskId": "plan-20f86bf3-task-1",
+  "timestamps": {
+    "completedAt": "2026-12-18T11:00:21.719Z",
+    "durationMs": 2173,
+    "startedAt": "2026-12-18T11:00:19.546Z"
+  }
+}

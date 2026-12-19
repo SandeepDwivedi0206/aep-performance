@@ -1,0 +1,86 @@
+{
+  "conflicts": [],
+  "observations": [
+    {
+      "agentId": "live-discovery-agent",
+      "confidence": 0.92,
+      "environment": "local",
+      "evidence": [
+        {
+          "capturedAt": "2026-12-18T11:06:35.389Z",
+          "id": "ev-htrace-adee728949",
+          "source": "live-http-explorer",
+          "sourceAgentId": "live-discovery-agent",
+          "sourceTaskId": "plan-3d345c8e-task-1",
+          "summary": "LiveHttpExplorer visited 1 pages, sent 1 safe GET requests, discovered 0 forms and 0 endpoints (10 blocked, 1 redacted)",
+          "type": "http_observation"
+        }
+      ],
+      "finding": {
+        "attribute": "endpointCount",
+        "category": "application-discovery",
+        "details": {
+          "authSignalsDetected": true,
+          "formsDiscovered": 0,
+          "pagesVisited": 1
+        },
+        "id": "find-disc-plan-3d345c8e-task-1",
+        "severity": "info",
+        "subject": "app:qa01",
+        "summary": "Discovered 0 endpoint(s) and 1 page(s) for \"qa01\"",
+        "value": 0
+      },
+      "recordedAt": "2026-12-18T11:06:35.717Z",
+      "taskId": "plan-3d345c8e-task-1"
+    },
+    {
+      "agentId": "live-auth-intelligence-agent",
+      "confidence": 0.9,
+      "environment": "local",
+      "evidence": [
+        {
+          "capturedAt": "2026-12-18T11:06:36.067Z",
+          "id": "ev-authprof-qa01-aa02a3ef",
+          "source": "auth-traffic-observer",
+          "sourceAgentId": "live-auth-intelligence-agent",
+          "sourceTaskId": "plan-3d345c8e-replan-1-1",
+          "summary": "Analyzed 2 sanitized auth observation(s): primary=httponly_cookie, tokens=5, protectedEndpoints=0",
+          "type": "analysis_note"
+        },
+        {
+          "capturedAt": "2026-12-18T11:06:36.175Z",
+          "id": "ev-auth-file-plan-3d345c8e-replan-1-1",
+          "path": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\qa01\\auth\\auth-profile.json",
+          "source": "live-auth-intelligence-agent",
+          "sourceAgentId": "live-auth-intelligence-agent",
+          "sourceTaskId": "plan-3d345c8e-replan-1-1",
+          "summary": "Persisted sanitized AuthenticationProfile to C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\qa01\\auth\\auth-profile.json",
+          "type": "artifact_file"
+        }
+      ],
+      "finding": {
+        "attribute": "primaryAuthMechanism",
+        "category": "authentication-intelligence",
+        "details": {
+          "credentialProfileAvailable": null,
+          "detectedMechanisms": [
+            "cookie_session",
+            "httponly_cookie"
+          ],
+          "missingCredentialKeys": [],
+          "profileId": "authprof-qa01-aa02a3ef"
+        },
+        "id": "find-auth-plan-3d345c8e-replan-1-1",
+        "severity": "info",
+        "subject": "app:qa01",
+        "summary": "Primary auth mechanism \"httponly_cookie\" (5 token(s), 0 protected endpoint(s))",
+        "value": "httponly_cookie"
+      },
+      "recordedAt": "2026-12-18T11:06:36.282Z",
+      "taskId": "plan-3d345c8e-replan-1-1"
+    }
+  ],
+  "orchestrationId": "orch-4e000975",
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-18T11:06:36.282Z"
+}

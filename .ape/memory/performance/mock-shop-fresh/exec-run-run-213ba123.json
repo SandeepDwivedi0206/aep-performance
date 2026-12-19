@@ -1,0 +1,130 @@
+{
+  "applicationId": "mock-shop-fresh",
+  "category": "performance",
+  "checksum": "c755f132678d5b9b29692443cda378980ac7a898c02885fdfdd967cd75d52d16",
+  "confidence": 0.96,
+  "content": {
+    "applicationId": "mock-shop-fresh",
+    "approvedBy": "operator",
+    "artifactManifest": [
+      {
+        "bytes": 1898,
+        "filePath": "artifacts/mock-shop-fresh/scripts/k6/v1/jrn-browse-and-discover-50152d9b.wl-fresh-perf.js",
+        "name": "script",
+        "sha256": "683bfa8de4d17e453143f4faafbb4ecd10beebff53d1441291a5d28b0b7d1c7a"
+      },
+      {
+        "bytes": 254540,
+        "filePath": "artifacts/mock-shop-fresh/runs/run-213ba123/k6-results.ndjson",
+        "name": "raw_results",
+        "sha256": "2c6a5476b2ccc7dca0478371ab709ceb7d5fd5c724aa4eda5e70ef3a7858c0e6"
+      },
+      {
+        "bytes": 951,
+        "filePath": "artifacts/mock-shop-fresh/runs/run-213ba123/result-summary.json",
+        "name": "result_summary",
+        "sha256": "6a511c4750f2b4d3799494fb98daaededd54b48eb051c2797193b79c04b09834"
+      }
+    ],
+    "completedAt": "2026-12-18T19:24:43.737Z",
+    "createdAt": "2026-12-18T19:24:25.895Z",
+    "durationMs": 17825,
+    "effectiveTimeoutMs": 60000,
+    "engine": "k6",
+    "engineVersion": "k6.exe v2.4.0 (commit/dd9395906d, go1.26.11, windows/amd64)",
+    "environment": "local",
+    "evidence": [
+      {
+        "capturedAt": "2026-12-18T19:24:43.737Z",
+        "id": "ev-run-213ba123",
+        "path": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\mock-shop-fresh\\runs\\run-213ba123\\result-summary.json",
+        "sha256": "6a511c4750f2b4d3799494fb98daaededd54b48eb051c2797193b79c04b09834",
+        "source": "local_k6",
+        "summary": "Executed k6 (k6.exe v2.4.0 (commit/dd9395906d, go1.26.11, windows/amd64)) run \"run-213ba123\": 56 reqs, p95=492.85ms, err=0%",
+        "type": "artifact_file"
+      }
+    ],
+    "executionMode": "local_k6",
+    "isDeterministicTestAdapter": false,
+    "plannedTimeoutMs": 60000,
+    "rawResultFile": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\mock-shop-fresh\\runs\\run-213ba123\\k6-results.ndjson",
+    "resultSummary": {
+      "avgMs": 280.09,
+      "durationSeconds": 14.878,
+      "errorRatePct": 0,
+      "failedRequests": 0,
+      "maxMs": 509.1,
+      "minMs": 103.93,
+      "p50Ms": 264.88,
+      "p90Ms": 428.81,
+      "p95Ms": 492.85,
+      "p99Ms": 509.1,
+      "perEndpoint": [
+        {
+          "avgMs": 313.95,
+          "errorRatePct": 0,
+          "failures": 0,
+          "label": "step-1",
+          "maxMs": 509.1,
+          "p50Ms": 312.42,
+          "p90Ms": 492.85,
+          "p95Ms": 493.8,
+          "p99Ms": 509.1,
+          "requests": 28
+        },
+        {
+          "avgMs": 246.23,
+          "errorRatePct": 0,
+          "failures": 0,
+          "label": "step-2",
+          "maxMs": 373.7,
+          "p50Ms": 231.36,
+          "p90Ms": 332.44,
+          "p95Ms": 370.36,
+          "p99Ms": 373.7,
+          "requests": 28
+        }
+      ],
+      "slaEvaluation": {
+        "passed": true,
+        "thresholds": {
+          "maxErrorRatePct": 1,
+          "minThroughputRps": 1,
+          "p95Ms": 500,
+          "p99Ms": 1000
+        },
+        "violations": []
+      },
+      "throughputRps": 3.764,
+      "totalRequests": 56
+    },
+    "runId": "run-213ba123",
+    "schemaVersion": "1.0.0",
+    "scriptPath": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\mock-shop-fresh\\scripts\\k6\\v1\\jrn-browse-and-discover-50152d9b.wl-fresh-perf.js",
+    "scriptSha256": "683bfa8de4d17e453143f4faafbb4ecd10beebff53d1441291a5d28b0b7d1c7a",
+    "startedAt": "2026-12-18T19:24:25.913Z",
+    "status": "completed",
+    "telemetry": {
+      "memoryMb": 77.4,
+      "queueWaitMs": 0,
+      "streamedLines": 70
+    },
+    "timeoutMs": 60000,
+    "timeoutSource": "explicit_task",
+    "updatedAt": "2026-12-18T19:24:43.737Z",
+    "workloadId": "wl-fresh-perf"
+  },
+  "createdAt": "2026-12-18T19:24:43.818Z",
+  "format": "json",
+  "id": "exec-run-run-213ba123",
+  "schemaVersion": "1.0.0",
+  "sourceAgentId": "p6-execution-agent",
+  "tags": [
+    "completed",
+    "execution",
+    "k6",
+    "p6"
+  ],
+  "title": "Execution Run run-213ba123 (k6, completed)",
+  "updatedAt": "2026-12-18T19:24:43.818Z"
+}

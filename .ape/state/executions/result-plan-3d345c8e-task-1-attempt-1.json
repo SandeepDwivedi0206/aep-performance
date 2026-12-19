@@ -1,0 +1,63 @@
+{
+  "agentId": "live-discovery-agent",
+  "blockers": [],
+  "confidence": 0.92,
+  "evidence": [
+    {
+      "capturedAt": "2026-12-18T11:06:35.389Z",
+      "id": "ev-htrace-adee728949",
+      "source": "live-http-explorer",
+      "summary": "LiveHttpExplorer visited 1 pages, sent 1 safe GET requests, discovered 0 forms and 0 endpoints (10 blocked, 1 redacted)",
+      "type": "http_observation"
+    }
+  ],
+  "findings": [
+    {
+      "attribute": "endpointCount",
+      "category": "application-discovery",
+      "details": {
+        "authSignalsDetected": true,
+        "formsDiscovered": 0,
+        "pagesVisited": 1
+      },
+      "id": "find-disc-plan-3d345c8e-task-1",
+      "severity": "info",
+      "subject": "app:qa01",
+      "summary": "Discovered 0 endpoint(s) and 1 page(s) for \"qa01\"",
+      "value": 0
+    }
+  ],
+  "investigationRequests": [],
+  "missingInformation": [],
+  "output": {
+    "applicationId": "qa01",
+    "authObservationsCount": 1,
+    "authSignalsDetected": true,
+    "bundleFile": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\qa01\\discovery\\discovery-bundle.json",
+    "endpointsCount": 0,
+    "endpointsFile": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\qa01\\discovery\\endpoint-inventory.json",
+    "formsDiscovered": 0,
+    "pagesVisited": 1
+  },
+  "recommendedCapabilities": [],
+  "recommendedNextActions": [
+    {
+      "actionId": "act-auth-from-disc-plan-3d345c8e-task-1",
+      "input": {
+        "applicationId": "qa01",
+        "environment": "local"
+      },
+      "priority": 8,
+      "rationale": "Discovery observed authentication signals (1 sanitized auth observation(s), strategy=cookie_session).",
+      "requiredCapability": "authentication-intelligence",
+      "title": "Analyze authentication flows for qa01"
+    }
+  ],
+  "status": "completed",
+  "taskId": "plan-3d345c8e-task-1",
+  "timestamps": {
+    "completedAt": "2026-12-18T11:06:35.628Z",
+    "durationMs": 1872,
+    "startedAt": "2026-12-18T11:06:33.756Z"
+  }
+}

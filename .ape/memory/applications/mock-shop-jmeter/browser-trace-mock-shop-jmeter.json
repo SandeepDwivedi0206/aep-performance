@@ -1,0 +1,30 @@
+{
+  "applicationId": "mock-shop-jmeter",
+  "category": "applications",
+  "checksum": "5cba1ec73a5ccc4b86b497172c1b94651a7591e91308d8e6693cb2248463e6f4",
+  "confidence": 0.88,
+  "content": {
+    "blockedUrlCount": 0,
+    "engine": "ego-lite",
+    "interactionCount": 0,
+    "isDeterministicTestAdapter": false,
+    "networkCallCount": 1,
+    "pageCount": 1,
+    "readOnlyEnforced": true,
+    "redactedCount": 0,
+    "traceArtifact": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\mock-shop-jmeter\\discovery\\browser-trace.json",
+    "traceId": "btrace-ego-42b529bd"
+  },
+  "createdAt": "2026-12-18T19:33:40.848Z",
+  "format": "json",
+  "id": "browser-trace-mock-shop-jmeter",
+  "schemaVersion": "1.0.0",
+  "sourceAgentId": "p2-browser-exploration-agent",
+  "tags": [
+    "browser-exploration",
+    "ego-lite",
+    "p2"
+  ],
+  "title": "Browser Exploration Trace: mock-shop-jmeter (ego-lite)",
+  "updatedAt": "2026-12-18T19:33:40.848Z"
+}

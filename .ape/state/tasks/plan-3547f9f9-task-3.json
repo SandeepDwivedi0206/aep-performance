@@ -1,0 +1,37 @@
+{
+  "actionType": "read_only_discovery",
+  "applicationId": "commerce-web",
+  "assignedAgentId": "workflow-explorer-test-agent",
+  "attempts": 1,
+  "delegationDepth": 0,
+  "dependencies": [
+    {
+      "taskId": "plan-3547f9f9-task-2",
+      "type": "must_complete"
+    }
+  ],
+  "description": "Execute capability \"workflow-exploration\" toward objective: Discover checkout APIs and model user journey",
+  "failedAgentIds": [],
+  "id": "plan-3547f9f9-task-3",
+  "input": {
+    "objective": "Discover checkout APIs and model user journey",
+    "priorMemoryCount": 0
+  },
+  "maxAttempts": 3,
+  "orchestrationId": "orch-3c4bfa21",
+  "planId": "plan-3547f9f9",
+  "priority": 6,
+  "readOnly": true,
+  "requiredCapability": "workflow-exploration",
+  "requiresApproval": false,
+  "schemaVersion": "1.0.0",
+  "status": "completed",
+  "timeoutMs": 30000,
+  "timestamps": {
+    "completedAt": "2026-12-18T05:02:38.007Z",
+    "createdAt": "2026-12-18T05:02:37.039Z",
+    "startedAt": "2026-12-18T05:02:37.930Z",
+    "updatedAt": "2026-12-18T05:02:38.007Z"
+  },
+  "title": "Business Workflow Exploration (3/5)"
+}

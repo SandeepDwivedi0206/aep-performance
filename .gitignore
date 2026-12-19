@@ -1,0 +1,17 @@
+# Dependencies and build outputs
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Runtime lockfiles and temporary atomic write files
+.ape/**/*.tmp
+.ape/**/*.lock
+
+# OS / IDE artifacts
+.DS_Store
+Thumbs.db
+coverage/
+
+.ape/.secrets.local.json
+.ape/.secrets*.json
+.ape/.secrets*

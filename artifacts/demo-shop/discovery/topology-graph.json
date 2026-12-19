@@ -1,0 +1,78 @@
+{
+  "applicationId": "demo-shop",
+  "edges": [
+    {
+      "evidenceIds": [
+        "ev-htrace-69746fe305"
+      ],
+      "from": "page-24ee31e982",
+      "id": "edge-95353b4657",
+      "relation": "calls_api",
+      "to": "ep-get-healthcare-f215647c5d",
+      "weight": 1
+    }
+  ],
+  "entryPoints": [
+    "page-24ee31e982"
+  ],
+  "environment": "local",
+  "evidence": [
+    {
+      "capturedAt": "2026-12-18T11:00:21.460Z",
+      "id": "ev-htrace-69746fe305",
+      "source": "live-http-explorer",
+      "summary": "LiveHttpExplorer visited 1 pages, sent 1 safe GET requests, discovered 0 forms and 0 endpoints (10 blocked, 1 redacted)",
+      "type": "http_observation"
+    }
+  ],
+  "externalDependencies": [],
+  "generatedAt": "2026-12-18T11:00:21.461Z",
+  "nodes": [
+    {
+      "id": "auth-4e5a337ebc",
+      "kind": "auth_service",
+      "label": "Auth (cookie_session)",
+      "metadata": {
+        "loginEndpoints": [],
+        "strategies": [
+          "cookie_session"
+        ]
+      }
+    },
+    {
+      "id": "page-24ee31e982",
+      "kind": "page",
+      "label": "/Healthcare (Rethink)",
+      "metadata": {
+        "componentCount": 0,
+        "url": "https://qa01-web.rethinkbhbeta.com/Healthcare"
+      }
+    },
+    {
+      "id": "ep-get-healthcare-f215647c5d",
+      "kind": "api_endpoint",
+      "label": "GET /Healthcare",
+      "metadata": {
+        "method": "GET",
+        "normalizedPath": "/Healthcare",
+        "sources": [
+          "browser"
+        ]
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "confidence": 0.9,
+      "evidenceIds": [
+        "ev-htrace-69746fe305"
+      ],
+      "fieldOrHeader": "fetch",
+      "id": "rel-1b4def1ac6",
+      "relationshipType": "page_to_api",
+      "sourceEndpoint": "PAGE /Healthcare",
+      "targetEndpoint": "GET /Healthcare"
+    }
+  ],
+  "schemaVersion": "1.0.0"
+}

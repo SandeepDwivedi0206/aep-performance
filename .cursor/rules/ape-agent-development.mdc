@@ -1,0 +1,22 @@
+---
+description: Specialist agent contracts, managed service usage, and registry rules
+globs: "packages/{agents,orchestrator}/**/*.ts"
+alwaysApply: false
+---
+
+# APE Agent Development Rules
+
+1. **No Direct Filesystem Access in Agents**
+   - Specialist agents in `packages/agents/` must **never** import `node:fs`, `node:fs/promises`, or `fs`.
+   - Persist and query knowledge exclusively via `context.memory` (`AgentMemoryFacade`) and save execution progress via `context.checkpoints` (`AgentCheckpointWriter`).
+
+2. **Contract Compliance**
+   - Every agent must register a valid `AgentDefinition` with explicit `AgentCapability` descriptors in `AgentRegistry`.
+   - Every agent execution must accept `(task: AgentTask, context: AgentContext)` and return a Zod-validated `AgentResult` containing `taskId`, `agentId`, `status`, `findings`, `evidence`, `confidence`, `blockers`, `recommendedNextActions`, and `timestamps`.
+
+3. **No Hardcoded Workflows**
+   - Agents must not directly invoke other agents or hardcode successor agent IDs.
+   - To propose follow-up work, return `recommendedNextActions` referencing a `requiredCapability` so the `MasterSupervisor` and `PlannerAdapter` can replan dynamically under policy limits.
+
+4. **Checkpoint Hygiene**
+   - Long or multi-step agents must inspect `context.resumeCheckpoint` on entry and record incremental checkpoints via `context.checkpoints.save(...)` so interrupted runs can resume cleanly.

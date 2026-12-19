@@ -1,0 +1,14 @@
+{
+  "agentId": "live-auth-intelligence-agent",
+  "attempt": 1,
+  "createdAt": "2026-12-18T11:11:23.798Z",
+  "id": "chk-1797592283788-0001",
+  "progressPercent": 15,
+  "schemaVersion": "1.0.0",
+  "state": {
+    "applicationId": "qa01",
+    "environment": "local"
+  },
+  "stepName": "auth-init",
+  "taskId": "plan-72cf8cca-task-1"
+}

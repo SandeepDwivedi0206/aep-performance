@@ -1,0 +1,36 @@
+{
+  "actionType": "read_only_discovery",
+  "applicationId": "qa01",
+  "assignedAgentId": "live-discovery-agent",
+  "attempts": 1,
+  "delegationDepth": 0,
+  "dependencies": [],
+  "description": "Bounded read-only live HTTP discovery against https://qa01-web.rethinkbhbeta.com/Healthcare#/Login",
+  "failedAgentIds": [],
+  "id": "plan-d34f04ad-task-1",
+  "input": {
+    "applicationId": "qa01",
+    "environment": "local",
+    "includeLiveHttpExploration": true
+  },
+  "lastCheckpointId": "chk-1797592299558-0003",
+  "maxAttempts": 3,
+  "orchestrationId": "orch-7b1118fc",
+  "planId": "plan-d34f04ad",
+  "preferredSpecialization": "live-runtime",
+  "priority": 5,
+  "readOnly": true,
+  "requiredCapability": "application-discovery",
+  "requiresApproval": false,
+  "schemaVersion": "1.0.0",
+  "status": "completed",
+  "targetUrl": "https://qa01-web.rethinkbhbeta.com/Healthcare#/Login",
+  "timeoutMs": 30000,
+  "timestamps": {
+    "completedAt": "2026-12-18T11:11:39.665Z",
+    "createdAt": "2026-12-18T11:11:37.683Z",
+    "startedAt": "2026-12-18T11:11:37.832Z",
+    "updatedAt": "2026-12-18T11:11:39.665Z"
+  },
+  "title": "Explore qa01 surface & APIs"
+}

@@ -1,0 +1,21 @@
+{
+  "applicationId": "demo-shop",
+  "completedAt": "2026-12-18T11:00:23.017Z",
+  "completionSummary": "Objective satisfied: all 2 planned and dynamically inserted task(s) completed with validated context (v3, evidence=3).",
+  "conflictIds": [],
+  "contextVersion": 3,
+  "environment": "local",
+  "extraAllowedDomains": [
+    "qa01-web.rethinkbhbeta.com"
+  ],
+  "id": "orch-c6e2f573",
+  "objective": "Explore application \"demo-shop\" (https://qa01-web.rethinkbhbeta.com/Healthcare) in read-only mode",
+  "pendingApprovalTaskIds": [],
+  "planId": "plan-20f86bf3",
+  "replanCount": 1,
+  "schemaVersion": "1.0.0",
+  "startedAt": "2026-12-18T11:00:19.216Z",
+  "status": "completed",
+  "targetUrl": "https://qa01-web.rethinkbhbeta.com/Healthcare",
+  "updatedAt": "2026-12-18T11:00:23.017Z"
+}

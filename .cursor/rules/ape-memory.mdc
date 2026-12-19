@@ -1,0 +1,24 @@
+---
+description: Local filesystem memory, atomic writes, concurrency, and schema rules
+globs: "packages/memory/**/*.ts"
+alwaysApply: false
+---
+
+# APE Local Memory Rules
+
+1. **Managed Persistence Only**
+   - All reads and writes to `.ape/memory/` and `.ape/indexes/` must go through `LocalMemoryManager`.
+   - Never introduce vector stores, SQLite, or external indexing engines.
+
+2. **Atomic & Concurrent-Safe Operations**
+   - Every write must acquire `withFileLock` and write via `atomicWriteFile` / `atomicWriteJson` (write sibling `.tmp`, `fsync`, atomic `rename`).
+   - Serialize JSON deterministically (`canonicalJsonStringify`) so Git diffs stay minimal and human-reviewable.
+
+3. **Schema Versioning, Checksums & Corruption Recovery**
+   - Every `AgentMemoryRecord` (both `.json` and `.md` with `<!-- ape:memory-meta ... -->`) must carry `schemaVersion` and SHA-256 `checksum`.
+   - Missing files on `get()` must safely return `null`.
+   - Corrupted JSON, broken Markdown headers, schema mismatches, or checksum failures must raise recoverable `StorageCorruptionError` with actionable `recoveryHint`s.
+
+4. **Application Isolation**
+   - Partition records under `.ape/memory/<category>/<applicationId>/` (`_global` only when explicitly unscoped).
+   - Validate all identifiers with `SafeIdentifierSchema` and verify paths via `ensureSafeSubpath`.

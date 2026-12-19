@@ -1,0 +1,49 @@
+{
+  "applicationId": "mock-shop",
+  "category": "performance",
+  "checksum": "888436166cde79ca36b184c88b39ef8ea0902359d3f4987b4ed76549c4f72400",
+  "confidence": 0.96,
+  "content": {
+    "applicationId": "mock-shop",
+    "approvedBy": "operator",
+    "artifactManifest": [],
+    "completedAt": "2026-12-18T18:36:51.862Z",
+    "createdAt": "2026-12-18T18:36:21.530Z",
+    "durationMs": 30311,
+    "effectiveTimeoutMs": 30000,
+    "engine": "k6",
+    "environment": "local",
+    "error": "Local execution timed out after 30000ms",
+    "evidence": [],
+    "executionMode": "local_k6",
+    "isDeterministicTestAdapter": false,
+    "plannedTimeoutMs": 30000,
+    "runId": "run-678a55e3",
+    "schemaVersion": "1.0.0",
+    "scriptPath": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\mock-shop\\scripts\\k6\\v2\\jrn-browse-and-discover-50152d9b.wl-mock-shop-stress.js",
+    "scriptSha256": "4229a65e4400c0f0dde08268144a24a58c9f18bf55dfd8bdb5d8d9969dcdf4c7",
+    "startedAt": "2026-12-18T18:36:21.551Z",
+    "status": "timed_out",
+    "telemetry": {
+      "queueWaitMs": 0,
+      "streamedLines": 0
+    },
+    "timeoutMs": 30000,
+    "timeoutSource": "policy_default",
+    "updatedAt": "2026-12-18T18:36:51.862Z",
+    "workloadId": "wl-mock-shop-stress"
+  },
+  "createdAt": "2026-12-18T18:36:51.957Z",
+  "format": "json",
+  "id": "exec-run-run-678a55e3",
+  "schemaVersion": "1.0.0",
+  "sourceAgentId": "p6-execution-agent",
+  "tags": [
+    "execution",
+    "k6",
+    "p6",
+    "timed_out"
+  ],
+  "title": "Execution Run run-678a55e3 (k6, timed_out)",
+  "updatedAt": "2026-12-18T18:36:51.957Z"
+}

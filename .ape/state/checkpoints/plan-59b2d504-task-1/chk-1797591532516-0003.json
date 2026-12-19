@@ -1,0 +1,14 @@
+{
+  "agentId": "live-auth-intelligence-agent",
+  "attempt": 1,
+  "createdAt": "2026-12-18T10:58:52.522Z",
+  "id": "chk-1797591532516-0003",
+  "progressPercent": 100,
+  "schemaVersion": "1.0.0",
+  "state": {
+    "primaryMechanism": "none",
+    "profileId": "authprof-demo-shop-7a1da5d6"
+  },
+  "stepName": "auth-persisted",
+  "taskId": "plan-59b2d504-task-1"
+}

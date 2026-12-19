@@ -1,0 +1,21 @@
+{
+  "applicationId": "commerce-web",
+  "category": "correlations",
+  "checksum": "9562fd7cdcf3ee639c6f388ea86e001c6dfacb68b4673cb84ce4a741fbace174",
+  "confidence": 0.8,
+  "content": {
+    "correlationCandidates": ["session_token", "cart_id", "csrf_header"],
+    "deterministicAdapter": true,
+    "evaluatedSurfaceCount": 1,
+    "sharedContextVersion": 4
+  },
+  "createdAt": "2026-12-18T05:02:38.156Z",
+  "format": "json",
+  "id": "corr-plan-3547f9f9-task-4",
+  "schemaVersion": "1.0.0",
+  "sourceAgentId": "workflow-correlation-mapper",
+  "sourceTaskId": "plan-3547f9f9-task-4",
+  "tags": ["api", "correlation"],
+  "title": "Correlation candidates for commerce-web",
+  "updatedAt": "2026-12-18T05:02:38.156Z"
+}

@@ -1,0 +1,27 @@
+{
+  "applicationId": "qa01",
+  "createdAt": "2026-12-18T10:58:11.319Z",
+  "evidence": [],
+  "facts": {},
+  "findings": [],
+  "orchestrationId": "orch-6a0eeb43",
+  "parentObjective": "Verify API inventory across 8 categories for \"qa01\"",
+  "quarantinedEvidence": [],
+  "relevantMemory": [],
+  "revisionHistory": [
+    {
+      "provenance": {
+        "contextVersion": 1,
+        "recordedAt": "2026-12-18T10:58:11.319Z",
+        "sourceAgentId": "orchestrator",
+        "sourceType": "objective"
+      },
+      "summary": "Initialized context for objective with 0 relevant memory summary item(s)",
+      "version": 1
+    }
+  ],
+  "schemaVersion": "1.0.0",
+  "taskOutputs": {},
+  "updatedAt": "2026-12-18T10:58:11.319Z",
+  "version": 1
+}

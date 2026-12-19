@@ -1,0 +1,113 @@
+{
+  "events": [
+    {
+      "details": {
+        "applicationId": "demo-shop",
+        "objective": "Analyze authentication flows and token lifecycles for \"demo-shop\"",
+        "targetUrl": "https://qa01-web.rethinkbhbeta.com/Healthcare"
+      },
+      "eventId": "evt-0001-95b1ee",
+      "orchestrationId": "orch-05bb86d8",
+      "schemaVersion": "1.0.0",
+      "timestamp": "2026-12-18T10:59:49.958Z",
+      "type": "objective_received"
+    },
+    {
+      "details": {
+        "planId": "plan-301cd1a4",
+        "plannerId": "deterministic-dev-planner",
+        "taskCount": 1
+      },
+      "eventId": "evt-0002-e79403",
+      "orchestrationId": "orch-05bb86d8",
+      "schemaVersion": "1.0.0",
+      "timestamp": "2026-12-18T10:59:50.041Z",
+      "type": "plan_created"
+    },
+    {
+      "details": {
+        "delegationDepth": 0,
+        "dependencies": [],
+        "priority": 5,
+        "requiredCapability": "authentication-intelligence"
+      },
+      "eventId": "evt-0003-40f1a6",
+      "orchestrationId": "orch-05bb86d8",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-301cd1a4-task-1",
+      "timestamp": "2026-12-18T10:59:50.108Z",
+      "type": "task_created"
+    },
+    {
+      "details": {
+        "agentId": "live-auth-intelligence-agent",
+        "reassignedFrom": [],
+        "reservationId": "res-1",
+        "score": 178
+      },
+      "eventId": "evt-0004-416bc6",
+      "orchestrationId": "orch-05bb86d8",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-301cd1a4-task-1",
+      "timestamp": "2026-12-18T10:59:50.153Z",
+      "type": "agent_selected"
+    },
+    {
+      "details": {
+        "agentId": "live-auth-intelligence-agent",
+        "attempt": 1,
+        "delegationDepth": 0
+      },
+      "eventId": "evt-0005-723a04",
+      "orchestrationId": "orch-05bb86d8",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-301cd1a4-task-1",
+      "timestamp": "2026-12-18T10:59:50.198Z",
+      "type": "task_delegated"
+    },
+    {
+      "details": {
+        "agentId": "live-auth-intelligence-agent",
+        "blockersCount": 0,
+        "confidence": 0.65,
+        "findingsCount": 1,
+        "status": "completed"
+      },
+      "eventId": "evt-0006-72c03d",
+      "orchestrationId": "orch-05bb86d8",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-301cd1a4-task-1",
+      "timestamp": "2026-12-18T10:59:50.496Z",
+      "type": "agent_result_received"
+    },
+    {
+      "details": {
+        "contextVersion": 2,
+        "evidenceAdded": 2,
+        "findingsAdded": 1,
+        "quarantinedEvidenceCount": 0
+      },
+      "eventId": "evt-0007-bfa8f2",
+      "orchestrationId": "orch-05bb86d8",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-301cd1a4-task-1",
+      "timestamp": "2026-12-18T10:59:50.606Z",
+      "type": "context_updated"
+    },
+    {
+      "details": {
+        "completedTaskCount": 1,
+        "replanCount": 0,
+        "summary": "Objective satisfied: all 1 planned and dynamically inserted task(s) completed with validated context (v2, evidence=2)."
+      },
+      "eventId": "evt-0008-eb248b",
+      "orchestrationId": "orch-05bb86d8",
+      "schemaVersion": "1.0.0",
+      "timestamp": "2026-12-18T10:59:50.704Z",
+      "type": "objective_completed"
+    }
+  ],
+  "orchestrationId": "orch-05bb86d8",
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-18T10:59:50.704Z"
+}

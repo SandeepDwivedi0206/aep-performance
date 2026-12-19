@@ -1,0 +1,49 @@
+{
+  "applicationId": "mock-shop",
+  "category": "performance",
+  "checksum": "b02a02aee0e6f3397d34b530094af900c34ee2bef3ab7ef0f41587c37dc94cee",
+  "confidence": 0.96,
+  "content": {
+    "applicationId": "mock-shop",
+    "approvedBy": "operator",
+    "artifactManifest": [],
+    "completedAt": "2026-12-18T18:34:13.318Z",
+    "createdAt": "2026-12-18T18:33:53.517Z",
+    "durationMs": 19773,
+    "effectiveTimeoutMs": 30000,
+    "engine": "k6",
+    "environment": "local",
+    "error": "k6 exited with code 0 and produced 0 request samples: iterations...........: 555781 37051.584008/s | vus..................: 1      min=1          max=5 | vus_max..............: 5      min=5          max=5 | NETWORK | data_received........: 0 B    0 B/s | data_sent............: 0 B    0 B/s | running (15.0s), 0/5 VUs, 555781 complete and 0 interrupted iterations | wl-mock-shop-performance ✓ [ 100% ] 0/5 VUs  15s",
+    "evidence": [],
+    "executionMode": "local_k6",
+    "isDeterministicTestAdapter": false,
+    "plannedTimeoutMs": 30000,
+    "runId": "run-dfb214f6",
+    "schemaVersion": "1.0.0",
+    "scriptPath": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\mock-shop\\scripts\\k6\\v1\\jrn-checkout-flow-f79ce40f.wl-mock-shop-performance.js",
+    "scriptSha256": "661ccc20dda59488481f47810b64b5f2ec5aee75d9b904f57d1447bd3c709f79",
+    "startedAt": "2026-12-18T18:33:53.545Z",
+    "status": "failed",
+    "telemetry": {
+      "queueWaitMs": 0,
+      "streamedLines": 0
+    },
+    "timeoutMs": 30000,
+    "timeoutSource": "policy_default",
+    "updatedAt": "2026-12-18T18:34:13.318Z",
+    "workloadId": "wl-mock-shop-performance"
+  },
+  "createdAt": "2026-12-18T18:34:13.401Z",
+  "format": "json",
+  "id": "exec-run-run-dfb214f6",
+  "schemaVersion": "1.0.0",
+  "sourceAgentId": "p6-execution-agent",
+  "tags": [
+    "execution",
+    "failed",
+    "k6",
+    "p6"
+  ],
+  "title": "Execution Run run-dfb214f6 (k6, failed)",
+  "updatedAt": "2026-12-18T18:34:13.401Z"
+}

@@ -1,0 +1,181 @@
+{
+  "applicationId": "qa01",
+  "createdAt": "2026-12-18T11:11:23.487Z",
+  "evidence": [
+    {
+      "capturedAt": "2026-12-18T11:11:23.941Z",
+      "id": "ev-authprof-qa01-aa02a3ef",
+      "source": "auth-traffic-observer",
+      "sourceAgentId": "live-auth-intelligence-agent",
+      "sourceTaskId": "plan-72cf8cca-task-1",
+      "summary": "Analyzed 2 sanitized auth observation(s): primary=httponly_cookie, tokens=5, protectedEndpoints=0",
+      "type": "analysis_note"
+    },
+    {
+      "capturedAt": "2026-12-18T11:11:24.105Z",
+      "id": "ev-auth-file-plan-72cf8cca-task-1",
+      "path": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\qa01\\auth\\auth-profile.json",
+      "source": "live-auth-intelligence-agent",
+      "sourceAgentId": "live-auth-intelligence-agent",
+      "sourceTaskId": "plan-72cf8cca-task-1",
+      "summary": "Persisted sanitized AuthenticationProfile to C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\qa01\\auth\\auth-profile.json",
+      "type": "artifact_file"
+    }
+  ],
+  "facts": {
+    "app:qa01::primaryAuthMechanism": {
+      "competingClaims": [],
+      "confidence": 0.9,
+      "evidenceIds": [
+        "ev-authprof-qa01-aa02a3ef",
+        "ev-auth-file-plan-72cf8cca-task-1"
+      ],
+      "history": [],
+      "key": "app:qa01::primaryAuthMechanism",
+      "provenance": {
+        "attempt": 1,
+        "contextVersion": 2,
+        "recordedAt": "2026-12-18T11:11:24.257Z",
+        "sourceAgentId": "live-auth-intelligence-agent",
+        "sourceTaskId": "plan-72cf8cca-task-1",
+        "sourceType": "task_result"
+      },
+      "status": "observed",
+      "value": "httponly_cookie"
+    }
+  },
+  "findings": [
+    {
+      "confidence": 0.9,
+      "finding": {
+        "attribute": "primaryAuthMechanism",
+        "category": "authentication-intelligence",
+        "details": {
+          "credentialProfileAvailable": true,
+          "detectedMechanisms": [
+            "cookie_session",
+            "httponly_cookie"
+          ],
+          "missingCredentialKeys": [],
+          "profileId": "authprof-qa01-aa02a3ef"
+        },
+        "id": "find-auth-plan-72cf8cca-task-1",
+        "severity": "info",
+        "subject": "app:qa01",
+        "summary": "Primary auth mechanism \"httponly_cookie\" (5 token(s), 0 protected endpoint(s))",
+        "value": "httponly_cookie"
+      },
+      "provenance": {
+        "attempt": 1,
+        "contextVersion": 2,
+        "recordedAt": "2026-12-18T11:11:24.257Z",
+        "sourceAgentId": "live-auth-intelligence-agent",
+        "sourceTaskId": "plan-72cf8cca-task-1",
+        "sourceType": "task_result"
+      }
+    }
+  ],
+  "orchestrationId": "orch-91505a89",
+  "parentObjective": "Analyze authentication flows and token lifecycles for \"qa01\"",
+  "quarantinedEvidence": [],
+  "relevantMemory": [
+    {
+      "applicationId": "qa01",
+      "category": "applications",
+      "confidence": 0.94,
+      "id": "api-verification-qa01",
+      "tags": [
+        "api-verification",
+        "p10",
+        "read-only"
+      ],
+      "title": "API Verification Report (qa01)",
+      "updatedAt": "2026-12-18T11:06:48.429Z"
+    },
+    {
+      "applicationId": "qa01",
+      "category": "applications",
+      "confidence": 0.92,
+      "id": "live-discovery-qa01",
+      "tags": [
+        "discovery",
+        "live-exploration",
+        "p10"
+      ],
+      "title": "Live Discovery Summary (qa01)",
+      "updatedAt": "2026-12-18T11:06:35.504Z"
+    },
+    {
+      "applicationId": "qa01",
+      "category": "applications",
+      "confidence": 0.9,
+      "id": "auth-profile-qa01",
+      "tags": [
+        "auth-profile",
+        "httponly_cookie"
+      ],
+      "title": "Authentication Profile (qa01)",
+      "updatedAt": "2026-12-18T11:06:36.095Z"
+    },
+    {
+      "applicationId": "qa01",
+      "category": "applications",
+      "confidence": 0.9,
+      "id": "live-auth-observations-qa01",
+      "tags": [
+        "auth-observations",
+        "p10"
+      ],
+      "title": "Sanitized Auth Observations (qa01)",
+      "updatedAt": "2026-12-18T11:06:35.543Z"
+    }
+  ],
+  "revisionHistory": [
+    {
+      "provenance": {
+        "contextVersion": 1,
+        "recordedAt": "2026-12-18T11:11:23.487Z",
+        "sourceAgentId": "orchestrator",
+        "sourceType": "objective"
+      },
+      "summary": "Initialized context for objective with 4 relevant memory summary item(s)",
+      "version": 1
+    },
+    {
+      "provenance": {
+        "attempt": 1,
+        "contextVersion": 2,
+        "recordedAt": "2026-12-18T11:11:24.257Z",
+        "sourceAgentId": "live-auth-intelligence-agent",
+        "sourceTaskId": "plan-72cf8cca-task-1",
+        "sourceType": "task_result"
+      },
+      "summary": "Enriched from task \"plan-72cf8cca-task-1\" (1 finding(s), 2 evidence ref(s))",
+      "version": 2
+    }
+  ],
+  "schemaVersion": "1.0.0",
+  "taskOutputs": {
+    "plan-72cf8cca-task-1": {
+      "applicationId": "qa01",
+      "authEndpoints": {},
+      "credentialAvailability": {
+        "available": true,
+        "missingKeys": [],
+        "profileName": "qa01"
+      },
+      "detectedMechanisms": [
+        "cookie_session",
+        "httponly_cookie"
+      ],
+      "memoryRecordId": "auth-profile-qa01",
+      "primaryMechanism": "httponly_cookie",
+      "profileFilePath": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\qa01\\auth\\auth-profile.json",
+      "profileId": "authprof-qa01-aa02a3ef",
+      "protectedEndpointCount": 0,
+      "tokenCount": "[REDACTED]"
+    }
+  },
+  "updatedAt": "2026-12-18T11:11:24.257Z",
+  "version": 2
+}

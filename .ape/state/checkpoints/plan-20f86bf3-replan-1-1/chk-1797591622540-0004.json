@@ -1,0 +1,14 @@
+{
+  "agentId": "live-auth-intelligence-agent",
+  "attempt": 1,
+  "createdAt": "2026-12-18T11:00:22.546Z",
+  "id": "chk-1797591622540-0004",
+  "progressPercent": 15,
+  "schemaVersion": "1.0.0",
+  "state": {
+    "applicationId": "demo-shop",
+    "environment": "local"
+  },
+  "stepName": "auth-init",
+  "taskId": "plan-20f86bf3-replan-1-1"
+}

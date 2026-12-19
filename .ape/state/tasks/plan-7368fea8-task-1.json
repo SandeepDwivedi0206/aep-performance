@@ -1,0 +1,36 @@
+{
+  "actionType": "read_only_discovery",
+  "applicationId": "demo-shop",
+  "assignedAgentId": "live-auth-intelligence-agent",
+  "attempts": 1,
+  "delegationDepth": 0,
+  "dependencies": [],
+  "description": "Discover auth mechanisms, token lifecycle, and endpoint dependencies",
+  "failedAgentIds": [],
+  "id": "plan-7368fea8-task-1",
+  "input": {
+    "applicationId": "demo-shop",
+    "environment": "local",
+    "profile": "qa01-login"
+  },
+  "lastCheckpointId": "chk-1797591543534-0003",
+  "maxAttempts": 3,
+  "orchestrationId": "orch-c8531844",
+  "planId": "plan-7368fea8",
+  "preferredSpecialization": "live-runtime",
+  "priority": 5,
+  "readOnly": true,
+  "requiredCapability": "authentication-intelligence",
+  "requiresApproval": false,
+  "schemaVersion": "1.0.0",
+  "status": "completed",
+  "targetUrl": "https://qa01-web.rethinkbhbeta.com/Healthcare#/Login",
+  "timeoutMs": 30000,
+  "timestamps": {
+    "completedAt": "2026-12-18T10:59:03.620Z",
+    "createdAt": "2026-12-18T10:59:03.284Z",
+    "startedAt": "2026-12-18T10:59:03.362Z",
+    "updatedAt": "2026-12-18T10:59:03.620Z"
+  },
+  "title": "Analyze authentication intelligence for demo-shop"
+}

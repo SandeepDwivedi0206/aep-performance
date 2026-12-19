@@ -1,0 +1,40 @@
+{
+  "agentId": "workflow-correlation-mapper",
+  "blockers": [],
+  "confidence": 0.8,
+  "evidence": [
+    {
+      "capturedAt": "2026-12-18T05:02:38.225Z",
+      "id": "ev-plan-3547f9f9-task-4",
+      "sha256": "9562fd7cdcf3ee639c6f388ea86e001c6dfacb68b4673cb84ce4a741fbace174",
+      "source": "workflow-correlation-mapper",
+      "summary": "Persisted correlation record corr-plan-3547f9f9-task-4",
+      "type": "memory_record"
+    }
+  ],
+  "findings": [
+    {
+      "category": "correlation",
+      "details": {
+        "surfaceRecordsEvaluated": 1
+      },
+      "id": "finding-correlation-candidates",
+      "severity": "info",
+      "summary": "Identified correlation blueprint \"corr-plan-3547f9f9-task-4\" from 1 surface record(s)"
+    }
+  ],
+  "investigationRequests": [],
+  "missingInformation": [],
+  "output": {
+    "memoryRecordId": "corr-plan-3547f9f9-task-4"
+  },
+  "recommendedCapabilities": [],
+  "recommendedNextActions": [],
+  "status": "completed",
+  "taskId": "plan-3547f9f9-task-4",
+  "timestamps": {
+    "completedAt": "2026-12-18T05:02:38.225Z",
+    "durationMs": 78,
+    "startedAt": "2026-12-18T05:02:38.147Z"
+  }
+}

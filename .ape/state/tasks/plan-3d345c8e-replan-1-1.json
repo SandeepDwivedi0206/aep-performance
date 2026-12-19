@@ -1,0 +1,40 @@
+{
+  "actionType": "read_only_discovery",
+  "applicationId": "qa01",
+  "assignedAgentId": "live-auth-intelligence-agent",
+  "attempts": 1,
+  "delegationDepth": 1,
+  "dependencies": [
+    {
+      "taskId": "plan-3d345c8e-task-1",
+      "type": "must_complete"
+    }
+  ],
+  "description": "Discovery observed authentication signals (1 sanitized auth observation(s), strategy=cookie_session).",
+  "failedAgentIds": [],
+  "id": "plan-3d345c8e-replan-1-1",
+  "input": {
+    "applicationId": "qa01",
+    "environment": "local"
+  },
+  "lastCheckpointId": "chk-1797591996136-0006",
+  "maxAttempts": 3,
+  "orchestrationId": "orch-4e000975",
+  "parentTaskId": "plan-3d345c8e-task-1",
+  "planId": "plan-3d345c8e",
+  "priority": 8,
+  "readOnly": true,
+  "requiredCapability": "authentication-intelligence",
+  "requiresApproval": false,
+  "schemaVersion": "1.0.0",
+  "status": "completed",
+  "targetUrl": "https://qa01-web.rethinkbhbeta.com/Healthcare#/Login",
+  "timeoutMs": 30000,
+  "timestamps": {
+    "completedAt": "2026-12-18T11:06:36.243Z",
+    "createdAt": "2026-12-18T11:06:35.816Z",
+    "startedAt": "2026-12-18T11:06:35.951Z",
+    "updatedAt": "2026-12-18T11:06:36.243Z"
+  },
+  "title": "Analyze authentication flows for qa01"
+}

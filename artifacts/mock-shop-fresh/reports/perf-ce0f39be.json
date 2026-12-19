@@ -1,0 +1,201 @@
+{
+  "anomalies": [],
+  "applicationId": "mock-shop-fresh",
+  "bottlenecks": [
+    {
+      "component": "step-1",
+      "evidenceRefs": [
+        "ev-run-run-8d2fcc8b"
+      ],
+      "id": "bn-ep-1",
+      "measuredMetrics": {
+        "errorRatePct": 0,
+        "p50Ms": 292.77,
+        "p95Ms": 500.25
+      },
+      "severity": "warning",
+      "summary": "Endpoint \"step-1\" shows tail latency amplification (p50=292.77ms, p95=500.25ms, ratio=1.71x).",
+      "type": "endpoint_latency_tail"
+    }
+  ],
+  "capacityEstimate": {
+    "confidence": 0.65,
+    "estimatedMaxSustainableRps": 87.95,
+    "headroomPct": 51.64,
+    "kneeOfCurveRps": 65.96,
+    "limitingFactor": "endpoint_latency_tail",
+    "observedThroughputRps": 42.53,
+    "saturationDetected": false
+  },
+  "evidence": [
+    {
+      "capturedAt": "2026-12-18T19:01:18.176Z",
+      "id": "ev-run-run-8d2fcc8b",
+      "source": "performance-intelligence",
+      "summary": "Execution summary for run-8d2fcc8b: 634 requests, p95=483.59ms, p99=506.69ms, err=0%, rps=42.533",
+      "type": "analysis_note"
+    }
+  ],
+  "forecast": {
+    "basis": "Linear regression across 1 run(s) projecting +3 runs ahead.",
+    "confidence": 0.4,
+    "horizonRuns": 3,
+    "projectedErrorRatePct": 0,
+    "projectedP95Ms": 483.59,
+    "projectedThroughputRps": 42.53
+  },
+  "generatedAt": "2026-12-18T19:01:18.176Z",
+  "rca": {
+    "epistemicGuardNote": "Hypotheses are inferred from observed telemetry and are NOT confirmed root causes until verified via controlled profiling or instrumentation.",
+    "hypotheses": [
+      {
+        "confidence": 0.62,
+        "hypothesis": "Observed endpoint_latency_tail on step-1 may indicate upstream contention, throttling, or inefficient request handling.",
+        "id": "hyp-bn-ep-1",
+        "status": "unverified_hypothesis",
+        "supportingFactIds": [
+          "fact-p95",
+          "fact-err"
+        ],
+        "supportingInferenceIds": [
+          "inf-capacity"
+        ],
+        "verificationStepsRequired": [
+          "Correlate application traces and error logs for step-1 during run run-8d2fcc8b."
+        ]
+      }
+    ],
+    "measuredFacts": [
+      {
+        "evidenceRef": "ev-run-run-8d2fcc8b",
+        "id": "fact-p95",
+        "metric": "p95Ms",
+        "statement": "Observed p95 response latency was 483.59ms across 634 requests.",
+        "unit": "ms",
+        "value": 483.59
+      },
+      {
+        "evidenceRef": "ev-run-run-8d2fcc8b",
+        "id": "fact-err",
+        "metric": "errorRatePct",
+        "statement": "Observed HTTP error rate was 0% (0 failed requests).",
+        "unit": "%",
+        "value": 0
+      },
+      {
+        "evidenceRef": "ev-run-run-8d2fcc8b",
+        "id": "fact-rps",
+        "metric": "throughputRps",
+        "statement": "Observed aggregate throughput was 42.533 requests/sec.",
+        "unit": "rps",
+        "value": 42.533
+      }
+    ],
+    "recommendations": [
+      {
+        "action": "Inspect traces, upstream timeouts, and resource limits for step-1.",
+        "evidenceRefs": [
+          "ev-run-run-8d2fcc8b"
+        ],
+        "expectedImpact": "Stabilize error rate and reduce tail response times.",
+        "id": "rec-bn-ep-1",
+        "linkedHypothesisIds": [
+          "hyp-bn-ep-1"
+        ],
+        "priority": "medium",
+        "requiresHumanApproval": true,
+        "title": "Investigate endpoint_latency_tail on step-1"
+      }
+    ],
+    "statisticalInferences": [
+      {
+        "confidence": 0.65,
+        "id": "inf-capacity",
+        "method": "utilization-headroom-extrapolation",
+        "statement": "Estimated maximum sustainable throughput is ~87.95 rps with knee-of-curve near 65.96 rps (51.64% headroom).",
+        "supportingFactIds": [
+          "fact-rps",
+          "fact-p95"
+        ]
+      }
+    ]
+  },
+  "reportId": "perf-ce0f39be",
+  "resultSummary": {
+    "avgMs": 267.85,
+    "durationSeconds": 14.906,
+    "errorRatePct": 0,
+    "failedRequests": 0,
+    "maxMs": 514.71,
+    "minMs": 80.28,
+    "p50Ms": 263.25,
+    "p90Ms": 432.63,
+    "p95Ms": 483.59,
+    "p99Ms": 506.69,
+    "perEndpoint": [
+      {
+        "avgMs": 303.31,
+        "errorRatePct": 0,
+        "failures": 0,
+        "label": "step-1",
+        "maxMs": 514.71,
+        "p50Ms": 292.77,
+        "p90Ms": 483.59,
+        "p95Ms": 500.25,
+        "p99Ms": 508.26,
+        "requests": 317
+      },
+      {
+        "avgMs": 232.38,
+        "errorRatePct": 0,
+        "failures": 0,
+        "label": "step-2",
+        "maxMs": 371.08,
+        "p50Ms": 228.8,
+        "p90Ms": 347.59,
+        "p95Ms": 354.87,
+        "p99Ms": 368.32,
+        "requests": 317
+      }
+    ],
+    "slaEvaluation": {
+      "passed": true,
+      "thresholds": {
+        "maxErrorRatePct": 1,
+        "minThroughputRps": 1,
+        "p95Ms": 2000,
+        "p99Ms": 4000
+      },
+      "violations": []
+    },
+    "throughputRps": 42.533,
+    "totalRequests": 634
+  },
+  "runId": "run-8d2fcc8b",
+  "schemaVersion": "1.0.0",
+  "slaBreaches": [],
+  "slaPassed": true,
+  "trends": [
+    {
+      "direction": "stable",
+      "metric": "p95Ms",
+      "rSquared": 0,
+      "sampleCount": 1,
+      "slopePerRun": 0
+    },
+    {
+      "direction": "stable",
+      "metric": "errorRatePct",
+      "rSquared": 0,
+      "sampleCount": 1,
+      "slopePerRun": 0
+    },
+    {
+      "direction": "stable",
+      "metric": "throughputRps",
+      "rSquared": 0,
+      "sampleCount": 1,
+      "slopePerRun": 0
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+---
+description: Core architectural boundaries, local-first persistence, and orchestration rules for APE
+alwaysApply: true
+---
+
+# APE Architecture Rules
+
+1. **Local-First & Repository Source of Truth**
+   - All durable knowledge, task state, checkpoints, and indexes live exclusively in the local filesystem under `.ape/`.
+   - Do **not** introduce PostgreSQL, SQLite, Redis, vector databases, or external storage services without an approved ADR.
+
+2. **CLI-Only Product Surface**
+   - APE's primary and sole user interface is `@ape/cli` (`apps/cli`).
+   - Do **not** introduce web UIs, React dashboards, or HTTP control servers.
+
+3. **Strict Package Separation of Concerns**
+   - `@ape/shared`: Contracts, Zod schemas, structured logging, typed errors, and low-level atomic file primitives.
+   - `@ape/policy`: Centralized security and execution policy engine.
+   - `@ape/memory`: Managed JSON and Markdown persistence under `.ape/memory/` and `.ape/indexes/`.
+   - `@ape/agents`: `AgentRegistry`, `AgentExecutor` interface, and specialist agents. Agents must **never** import `node:fs` directly; all persistence goes through `AgentContext.memory` and `AgentContext.checkpoints`.
+   - `@ape/orchestrator`: `MasterSupervisor`, `PlannerAdapter`, `TaskGraph`, `TaskStateManager`, and `CheckpointManager`.
+   - `@ape/integrations`: Policy-guarded external target observation boundaries.
+
+4. **Dynamic Orchestration — No Hardcoded Workflows**
+   - Orchestration plans must be constructed dynamically from objective inputs, capability lookup in `AgentRegistry`, and `recommendedNextActions` emitted in `AgentResult`.
+   - Keep `PlannerAdapter` and `AgentExecutor` completely independent of any specific LLM vendor SDK.
+   - Clearly label deterministic test/development adapters (`DeterministicPlannerAdapter`, `deterministicTestAgent: true`) and never misrepresent them as autonomous LLM agents.
+
+5. **Avoid Unnecessary Abstractions**
+   - Introduce interfaces only at genuine architectural boundaries (e.g., `PlannerAdapter`, `AgentExecutor`, `AgentMemoryFacade`).

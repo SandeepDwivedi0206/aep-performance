@@ -1,0 +1,30 @@
+---
+description: Shared runtime parity, reusable performance test asset immutability & import safety, execution independence, and MCP security boundaries
+alwaysApply: true
+---
+
+# APE Reusable Assets & MCP Rules (P14)
+
+1. **Shared Runtime Invariant**
+   - CLI (`@ape/cli`), Cursor (`.cursor/commands/*`, `.cursor/agents/*`), and MCP (`@ape/mcp`) MUST all route through `createApeRuntime()` and `MasterOrchestratorFacade` in `@ape/runtime`.
+   - Never build a parallel orchestrator, duplicate command routing, or bypass `PolicyEngine` / `ApprovalInteractionHandler` in CLI, Cursor, or MCP adapters.
+
+2. **Reusable Asset Immutability & Lifecycle**
+   - Store reusable versioned test assets strictly under `performance-tests/<application-id>/<asset-id>/` and immutable execution artifacts strictly under `artifacts/runs/<asset-id>/<run-id>/`. Never mix them.
+   - Follow the 7-state lifecycle (`DRAFT`, `IMPORTED`, `VALIDATING`, `VALIDATED`, `ACTIVE`, `DEPRECATED`, `BLOCKED`).
+   - Never overwrite released or validated asset versions in place; publish a new semver version and use `activate` / `rollback` / `deprecate` for version lifecycle transitions.
+   - Never store plaintext secrets (passwords, tokens, cookies, API keys, private keys) in assets, manifests, CSV datasets, workload profiles, or run configurations.
+
+3. **Import Safety (Checksum != Trust)**
+   - Computing a SHA-256 checksum verifies file integrity only — it never establishes trust for a user-supplied `.jmx` or `.k6.js` script.
+   - Every imported script MUST pass static inspection (XML/JS syntax, SHA-256 digest, embedded secret scan, external plugin / risky construct detection, workspace path containment, target URL policy check, risk classification).
+   - Never auto-execute untrusted imported scripts. Require explicit operator inspection and approval (`ape asset approve-import <asset-id> --version <ver> --approved-by <actor>` or MCP `ape_approve_asset_import`) before first execution.
+
+4. **Execution Independence**
+   - Executing a saved, validated performance test asset MUST run deterministically via JMeter or k6 **without** requiring `ego(lite)`, Playwright, browser recording, Canonical Journey IR reconstruction, script compilation, or any runtime AI/LLM provider.
+
+5. **MCP Safety Boundaries (`@ape/mcp`)**
+   - Expose ONLY schema-validated APE tools, resources, and prompts backed by `@ape/runtime`.
+   - Zero arbitrary shell execution, zero unrestricted filesystem access, and zero unrestricted outbound HTTP exposure.
+   - Scrub all tool inputs/outputs, events, and diagnostics through `@ape/policy` secret redaction (`redactSensitiveText` / `redactUnknownValue`).
+   - `/ape-github` is strictly informational and read-only (no commits, pushes, merges, PR creation, or repository mutations).

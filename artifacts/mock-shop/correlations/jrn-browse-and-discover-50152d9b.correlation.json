@@ -1,0 +1,80 @@
+{
+  "applicationId": "mock-shop",
+  "blockedByUnapprovedCorrelations": false,
+  "dependencyGraph": {
+    "edges": [
+      {
+        "extractorType": "jsonpath",
+        "fromStepId": "step-1",
+        "injectionLocation": "path",
+        "mandatory": true,
+        "toStepId": "step-2",
+        "variableName": "id"
+      }
+    ],
+    "journeyId": "jrn-browse-and-discover-50152d9b",
+    "nodes": [
+      "step-1",
+      "step-2"
+    ]
+  },
+  "evidence": [
+    {
+      "capturedAt": "2026-12-18T18:35:08.962Z",
+      "id": "ev-corr-jrn-browse-and-discover-50152d9b-7db50ae3",
+      "source": "correlation-engine",
+      "summary": "Derived 1 correlation rule(s), 0 parameterization rule(s), 0 unresolved mandatory value(s), and filtered 0 false positive(s)",
+      "type": "analysis_note"
+    }
+  ],
+  "filteredFalsePositives": [],
+  "generatedAt": "2026-12-18T18:35:08.962Z",
+  "id": "corr-jrn-browse-and-discover-50152d9b-7db50ae3",
+  "journeyId": "jrn-browse-and-discover-50152d9b",
+  "pendingApprovalRuleIds": [],
+  "rules": [
+    {
+      "confidence": 0.88,
+      "evidenceIds": [
+        "ev-corr-jrn-browse-and-discover-50152d9b-7db50ae3"
+      ],
+      "expression": "$.items[0].id",
+      "extractorType": "jsonpath",
+      "id": "crule-id",
+      "injections": [
+        {
+          "location": "path",
+          "stepId": "step-2",
+          "targetName": "id",
+          "templatePattern": "{{id}}"
+        }
+      ],
+      "kind": "entity_id",
+      "mandatory": true,
+      "matchGroup": 1,
+      "producerStepId": "step-1",
+      "rationale": "Dynamic path segment \"{id}\" in GET /api/products/{id}",
+      "reviewStatus": "proposed",
+      "variableName": "id"
+    }
+  ],
+  "schemaVersion": "1.0.0",
+  "testDataStrategy": {
+    "applicationId": "mock-shop",
+    "cleanupRequired": false,
+    "generatedAt": "2026-12-18T18:35:08.962Z",
+    "isolationModel": "read_only_shared_catalog",
+    "journeyId": "jrn-browse-and-discover-50152d9b",
+    "minimumDatasetRows": 100,
+    "notes": [
+      "Never embed production credentials or PII in generated datasets or scripts.",
+      "Read-only journey can safely share parameterized lookup datasets across VUs."
+    ],
+    "parameterRules": [],
+    "recyclable": true,
+    "schemaVersion": "1.0.0"
+  },
+  "unresolvedMandatoryValues": [],
+  "validated": true,
+  "validationErrors": []
+}

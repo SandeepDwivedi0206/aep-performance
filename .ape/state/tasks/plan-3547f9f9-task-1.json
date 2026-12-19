@@ -1,0 +1,32 @@
+{
+  "actionType": "read_only_discovery",
+  "applicationId": "commerce-web",
+  "assignedAgentId": "evidence-verifier-test-agent",
+  "attempts": 1,
+  "delegationDepth": 0,
+  "dependencies": [],
+  "description": "Execute capability \"finding-verification\" toward objective: Discover checkout APIs and model user journey",
+  "failedAgentIds": [],
+  "id": "plan-3547f9f9-task-1",
+  "input": {
+    "objective": "Discover checkout APIs and model user journey",
+    "priorMemoryCount": 0
+  },
+  "maxAttempts": 3,
+  "orchestrationId": "orch-3c4bfa21",
+  "planId": "plan-3547f9f9",
+  "priority": 8,
+  "readOnly": true,
+  "requiredCapability": "finding-verification",
+  "requiresApproval": false,
+  "schemaVersion": "1.0.0",
+  "status": "completed",
+  "timeoutMs": 30000,
+  "timestamps": {
+    "completedAt": "2026-12-18T05:02:37.421Z",
+    "createdAt": "2026-12-18T05:02:36.893Z",
+    "startedAt": "2026-12-18T05:02:37.308Z",
+    "updatedAt": "2026-12-18T05:02:37.421Z"
+  },
+  "title": "Contradiction & Evidence Verification (1/5)"
+}

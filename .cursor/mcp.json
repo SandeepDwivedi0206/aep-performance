@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "ape": {
+      "command": "node",
+      "args": ["packages/mcp/dist/bin.js"],
+      "env": {
+        "APE_WORKSPACE_ROOT": "${workspaceFolder}"
+      }
+    }
+  }
+}

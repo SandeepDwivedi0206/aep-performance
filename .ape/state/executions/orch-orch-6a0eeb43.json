@@ -1,0 +1,21 @@
+{
+  "applicationId": "qa01",
+  "completedAt": "2026-12-18T10:58:11.534Z",
+  "completionSummary": "Orchestration failed: 1 task(s) failed (plan-f216ee89-task-1).",
+  "conflictIds": [],
+  "contextVersion": 1,
+  "environment": "local",
+  "extraAllowedDomains": [
+    "qa01-web.rethinkbhbeta.com"
+  ],
+  "id": "orch-6a0eeb43",
+  "objective": "Verify API inventory across 8 categories for \"qa01\"",
+  "pendingApprovalTaskIds": [],
+  "planId": "plan-f216ee89",
+  "replanCount": 0,
+  "schemaVersion": "1.0.0",
+  "startedAt": "2026-12-18T10:58:11.290Z",
+  "status": "failed",
+  "targetUrl": "https://qa01-web.rethinkbhbeta.com/Healthcare#/Login",
+  "updatedAt": "2026-12-18T10:58:11.534Z"
+}

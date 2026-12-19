@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>APE Performance Report: mock-shop-jmeter (run-ebd3e454)</title>
+  <style>
+    :root { --bg:#f5f7fb; --card:#fff; --text:#0f172a; --muted:#526074; --border:#dfe5ee; --accent:#2563eb; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.62; }
+    .wrap { max-width:1080px; margin:0 auto; padding:28px 20px 72px; }
+    header.hero { background:#0f172a; color:#f8fafc; border-radius:16px; padding:32px; margin-bottom:22px; }
+    header.hero h1 { margin:0 0 8px; font-size:1.8rem; letter-spacing:-0.02em; }
+    header.hero p { margin:0; color:#cbd5e1; max-width:820px; }
+    .pills { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; font-size:.84rem; }
+    .pills span { background:rgba(255,255,255,.12); padding:4px 12px; border-radius:999px; color:#e2e8f0; }
+    .verdict-line { margin-top:14px; }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-bottom:22px; }
+    .kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; }
+    .kpi .lbl { font-size:.78rem; text-transform:uppercase; color:var(--muted); letter-spacing:.04em; }
+    .kpi .val { font-size:1.6rem; font-weight:700; margin:4px 0; }
+    .kpi .sub { font-size:.84rem; color:var(--muted); }
+    section.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px 26px; margin-bottom:20px; }
+    section.card h2 { margin:0 0 6px; font-size:1.3rem; letter-spacing:-0.01em; }
+    section.card h3 { margin:22px 0 8px; font-size:1.02rem; }
+    .lead { margin:0 0 14px; color:var(--muted); }
+    .muted { color:var(--muted); font-size:.9rem; }
+    p { margin:0 0 12px; }
+    ul.plain { margin:6px 0 12px; padding-left:22px; }
+    ul.plain li { margin-bottom:8px; }
+    table { width:100%; border-collapse:collapse; font-size:.92rem; margin:8px 0 12px; }
+    th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
+    th { color:var(--muted); font-size:.78rem; text-transform:uppercase; letter-spacing:.03em; }
+    td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .tag { display:inline-block; padding:2px 9px; border-radius:999px; font-size:.74rem; font-weight:600; margin-right:4px; }
+    .tag.pass { background:#dcfce7; color:#166534; }
+    .tag.fail { background:#fee2e2; color:#991b1b; }
+    .tag.warn { background:#fef3c7; color:#92400e; }
+    .tag.info { background:#e0e7ff; color:#3730a3; }
+    .callout { border-left:4px solid var(--accent); background:#eff6ff; border-radius:8px; padding:12px 16px; margin:12px 0; font-size:.93rem; }
+    .callout.warn { border-left-color:#d97706; background:#fffbeb; }
+    .callout.good { border-left-color:#16a34a; background:#f0fdf4; }
+    .bar-row { display:grid; grid-template-columns:200px 1fr 120px; align-items:center; gap:12px; margin-bottom:12px; font-size:.9rem; }
+    .bar-track { height:14px; background:#e6ebf2; border-radius:7px; overflow:hidden; }
+    .bar-fill { height:100%; border-radius:7px; }
+    .bar-val { text-align:right; font-weight:600; font-variant-numeric:tabular-nums; }
+    .figure { margin:12px 0; }
+    .figure svg { width:100%; height:auto; display:block; background:#fbfcfe; border:1px solid var(--border); border-radius:10px; }
+    .figure figcaption { font-size:.84rem; color:var(--muted); margin-top:6px; }
+    .mermaid-box { background:#fbfcfe; border:1px solid var(--border); border-radius:10px; padding:16px; margin:12px 0; overflow-x:auto; }
+    .mermaid { text-align:center; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
+    .mini { border:1px solid var(--border); border-radius:10px; padding:14px 16px; background:#fbfcfe; }
+    .mini h4 { margin:0 0 6px; font-size:.98rem; }
+    .mini p { font-size:.92rem; color:#334155; }
+    .glossary dt { font-weight:600; margin-top:10px; }
+    .glossary dd { margin:2px 0 0 0; color:#334155; }
+    code { background:#eef2f7; padding:1px 6px; border-radius:4px; font-size:.86em; }
+    nav.toc { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px 22px; margin-bottom:20px; font-size:.92rem; }
+    nav.toc a { color:var(--accent); text-decoration:none; margin-right:14px; white-space:nowrap; }
+    footer { text-align:center; color:var(--muted); font-size:.84rem; margin-top:28px; }
+    @media (max-width:640px) { .bar-row { grid-template-columns:120px 1fr 90px; } section.card { padding:18px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  
+  <header class="hero">
+    <h1>Performance Report: mock-shop-jmeter</h1>
+    <p>Execution <code>run-ebd3e454</code> analysed automatically by APE. This page explains what was measured, what it means, and what to do next, in plain language.</p>
+    <div class="pills">
+      <span>Report perf-e63d6259</span>
+      <span>Generated 2026-12-18T19:37:04.187Z</span>
+      <span>SLA: PASS</span>
+      <span>Saturation: not detected</span>
+    </div>
+    <div class="verdict-line"><span class="tag pass">SLA PASS</span></div>
+  </header>
+  <nav class="toc" aria-label="Report sections"><a href="#summary">Summary</a><a href="#method">Method</a><a href="#latency">Latency</a><a href="#endpoints">Endpoints</a><a href="#capacity">Capacity</a><a href="#forecast">Forecast</a><a href="#bottlenecks">Bottlenecks</a><a href="#anomalies">Anomalies</a><a href="#rca">Findings</a><a href="#evidence">Evidence</a><a href="#workflow">Workflow</a><a href="#agents">Agents</a><a href="#glossary">Glossary</a></nav>
+  <section class="card" id="summary"><h2>1. The short version</h2><p class="lead">Read this first. Every sentence is generated from the measured data.</p>
+    <ul class="plain">
+      <li><strong>Reliability.</strong> None of the 106 requests failed.</li>
+      <li><strong>Speed.</strong> A typical request (median) took 249 ms. Nine out of ten requests finished within 405 ms, and 95 out of 100 within 423 ms. The slowest single request took 468 ms.</li>
+      <li><strong>Throughput.</strong> The system handled 7.64 requests per second on average over 13.9 seconds.</li>
+      <li><strong>Targets.</strong> Every configured SLA target was met.</li>
+      <li><strong>Capacity.</strong> APE estimates the system could carry roughly 18.05 requests per second before saturating, leaving about 57.7% headroom above the observed rate. This is an extrapolation, not a measured ceiling.</li>
+      <li><strong>Bottlenecks.</strong> APE flagged no bottlenecks.</li>
+    </ul>
+  </section>
+  
+  <div class="kpis">
+    <div class="kpi"><div class="lbl">Requests sent</div><div class="val">106</div><div class="sub">0 failed (0%)</div></div>
+    <div class="kpi"><div class="lbl">Median (p50)</div><div class="val">249 ms</div><div class="sub">Half of requests were faster</div></div>
+    <div class="kpi"><div class="lbl">95th percentile (p95)</div><div class="val">423 ms</div><div class="sub">95 of 100 requests were faster</div></div>
+    <div class="kpi"><div class="lbl">Throughput</div><div class="val">7.64 /s</div><div class="sub">Est. max 18.05 /s</div></div>
+  </div>
+  <section class="card" id="method"><h2>2. What was tested</h2><p class="lead">The conditions under which these numbers were produced.</p>
+    <table><tbody><tr><td>Run identifier</td><td class="num">run-ebd3e454</td></tr><tr><td>Measured duration</td><td class="num">13.9 seconds</td></tr><tr><td>Total requests</td><td class="num">106</td></tr><tr><td>Failed requests</td><td class="num">0</td></tr><tr><td>Average response time</td><td class="num">255.2 ms</td></tr><tr><td>Fastest response</td><td class="num">92 ms</td></tr></tbody></table>
+    <h3>Targets this run was judged against</h3>
+      <table><tbody><tr><td>p95 latency limit</td><td class="num">800 ms</td></tr><tr><td>p99 latency limit</td><td class="num">1500 ms</td></tr><tr><td>Maximum error rate</td><td class="num">1%</td></tr><tr><td>Minimum throughput</td><td class="num">1 req/s</td></tr></tbody></table>
+  </section>
+  <section class="card" id="latency"><h2>3. How fast it felt</h2><p class="lead">Percentiles describe the experience of real shoppers. Averages hide slow outliers, so percentiles are used here.</p>
+    <figure class="figure">
+      <svg viewBox="0 0 680 260" role="img" aria-label="Column chart of response times in milliseconds: fastest, average, p50, p90, p95, p99, and slowest.">
+        <line x1="46" y1="215" x2="670" y2="215" stroke="#94a3b8"/>
+        <line x1="46" y1="25" x2="46" y2="215" stroke="#94a3b8"/>
+        <text x="40" y="219" font-size="10" text-anchor="end" fill="#526074">0</text>
+        <text x="40" y="29" font-size="10" text-anchor="end" fill="#526074">468</text>
+        <text x="340" y="256" font-size="11" text-anchor="middle" fill="#526074">Response time (ms)</text>
+        <rect x="67.7" y="181.0" width="53.1" height="34.0" rx="4" fill="#94a3b8"/>
+        <text x="94.3" y="175.0" font-size="11" text-anchor="middle" fill="#0f172a">92</text>
+        <text x="94.3" y="233" font-size="12" text-anchor="middle" fill="#334155">Fastest</text>
+<rect x="156.3" y="120.8" width="53.1" height="94.2" rx="4" fill="#64748b"/>
+        <text x="182.9" y="114.8" font-size="11" text-anchor="middle" fill="#0f172a">255</text>
+        <text x="182.9" y="233" font-size="12" text-anchor="middle" fill="#334155">Average</text>
+<rect x="244.9" y="123.1" width="53.1" height="91.9" rx="4" fill="#3b82f6"/>
+        <text x="271.4" y="117.1" font-size="11" text-anchor="middle" fill="#0f172a">249</text>
+        <text x="271.4" y="233" font-size="12" text-anchor="middle" fill="#334155">p50</text>
+<rect x="333.4" y="65.5" width="53.1" height="149.5" rx="4" fill="#14b8a6"/>
+        <text x="360.0" y="59.5" font-size="11" text-anchor="middle" fill="#0f172a">405</text>
+        <text x="360.0" y="233" font-size="12" text-anchor="middle" fill="#334155">p90</text>
+<rect x="422.0" y="58.9" width="53.1" height="156.1" rx="4" fill="#f59e0b"/>
+        <text x="448.6" y="52.9" font-size="11" text-anchor="middle" fill="#0f172a">423</text>
+        <text x="448.6" y="233" font-size="12" text-anchor="middle" fill="#334155">p95</text>
+<rect x="510.6" y="46.7" width="53.1" height="168.3" rx="4" fill="#ef4444"/>
+        <text x="537.1" y="40.7" font-size="11" text-anchor="middle" fill="#0f172a">456</text>
+        <text x="537.1" y="233" font-size="12" text-anchor="middle" fill="#334155">p99</text>
+<rect x="599.1" y="42.3" width="53.1" height="172.7" rx="4" fill="#7c3aed"/>
+        <text x="625.7" y="36.3" font-size="11" text-anchor="middle" fill="#0f172a">468</text>
+        <text x="625.7" y="233" font-size="12" text-anchor="middle" fill="#334155">Slowest</text>
+      </svg>
+      <figcaption>Each column is one latency statistic from this run. Lower is better.</figcaption>
+    </figure>
+    <p><strong>Reading the distribution.</strong> The median is 249 ms and the 95th percentile is 423 ms, a ratio of 1.7x. The slow end of the distribution stays close to the typical experience, which suggests consistent behaviour.</p>
+    <div class="mermaid-box"><div class="mermaid">
+xychart-beta
+    title "Latency percentiles (ms)"
+    x-axis ["p50", "p90", "p95", "p99", "Max"]
+    y-axis "ms" 0 --> 515
+    bar [249, 405, 423, 456, 468]
+    </div></div>
+  </section>
+  <section class="card" id="endpoints"><h2>4. Endpoint breakdown</h2><p class="lead">Which request is slowest? Bars show each endpoint&#39;s 95th percentile.</p>
+    <div class="bar-row"><div class="lbl"><strong>step-1 GET /api/products</strong><br/><span class="muted">56 requests, 0 failed</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:100.0%;background:#f59e0b"></div></div>
+        <div class="bar-val">p95 435 ms</div></div>
+<div class="bar-row"><div class="lbl"><strong>step-2 GET /api/products/{id}</strong><br/><span class="muted">50 requests, 0 failed</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:86.2%;background:#f59e0b"></div></div>
+        <div class="bar-val">p95 375 ms</div></div>
+    <p>The slowest endpoint at the 95th percentile is <strong>step-1 GET /api/products</strong> (435 ms). It recorded no failures.</p>
+  </section>
+  <section class="card" id="capacity"><h2>5. Throughput and capacity</h2><p class="lead">How much traffic the system is handling and how much more it could take.</p>
+    <div class="bar-row"><div class="lbl">Observed</div><div class="bar-track"><div class="bar-fill" style="width:42.3%;background:#2563eb"></div></div><div class="bar-val">7.64 /s</div></div>
+    <div class="bar-row"><div class="lbl">Knee of curve</div><div class="bar-track"><div class="bar-fill" style="width:75.0%;background:#f59e0b"></div></div><div class="bar-val">13.54 /s</div></div>
+    <div class="bar-row"><div class="lbl">Estimated maximum</div><div class="bar-track"><div class="bar-fill" style="width:100.0%;background:#16a34a"></div></div><div class="bar-val">18.05 /s</div></div>
+    <table><tbody>
+      <tr><td>Headroom above observed load</td><td class="num">57.7%</td></tr>
+      <tr><td>Limiting factor (per APE)</td><td class="num">response_latency_budget</td></tr>
+      <tr><td>Estimate confidence</td><td class="num">0.65</td></tr>
+      <tr><td>Saturation detected</td><td class="num">No</td></tr>
+    </tbody></table>
+    <div class="callout warn"><strong>How to read this.</strong> The estimated maximum is an extrapolation from the observed rate and latency, not a measured breaking point. The knee of the curve is the load level where response times begin to climb faster than throughput. No saturation was detected, so the true limit lies above the tested load.</div>
+    <h3>Request outcomes</h3>
+    <div class="mermaid-box"><div class="mermaid">
+pie showData title Request outcomes
+    "Succeeded" : 106
+    "Failed" : 0
+    </div></div>
+  </section>
+  <section class="card" id="forecast"><h2>6. Forecast</h2><p class="lead">What to expect if the same workload runs 3 more times.</p>
+    <table><tbody>
+      <tr><td>Projected p95 latency</td><td class="num">423 ms</td></tr>
+      <tr><td>Projected error rate</td><td class="num">0%</td></tr>
+      <tr><td>Projected throughput</td><td class="num">7.64 /s</td></tr>
+      <tr><td>Forecast confidence</td><td class="num">0.4</td></tr>
+    </tbody></table>
+    <p>APE does not project an SLA breach within the forecast horizon.</p>
+    <p class="muted">Basis: Linear regression across 1 run(s) projecting +3 runs ahead.</p>
+  </section>
+  <section class="card" id="bottlenecks"><h2>7. Bottlenecks</h2><p class="lead">Components APE believes may be limiting performance, with the measurements behind each finding.</p>
+    <div class="callout good"><strong>No bottlenecks flagged.</strong> None of the bottleneck checks (CPU, memory, database, endpoint tail latency, error spikes, throughput ceiling) raised a finding for this run.</div>
+  </section>
+  <section class="card" id="anomalies"><h2>8. Anomalies and trends</h2><p class="lead">Unusual readings compared with history, and how metrics move across runs.</p>
+    <h3>Anomalies</h3><p>No anomalies were detected against the baseline history.</p>
+    <h3>Trends</h3><table><thead><tr><th>Metric</th><th>Direction</th><th class="num">Slope per run</th><th class="num">Runs</th></tr></thead><tbody><tr><td>p95Ms</td><td>stable</td><td class="num">0</td><td class="num">1</td></tr><tr><td>errorRatePct</td><td>stable</td><td class="num">0</td><td class="num">1</td></tr><tr><td>throughputRps</td><td>stable</td><td class="num">0</td><td class="num">1</td></tr></tbody></table>
+  </section>
+  <section class="card" id="rca"><h2>9. Findings, hypotheses and recommendations</h2><p class="lead">APE keeps three kinds of statement apart. Measured facts come from data. Inferences are calculations. Hypotheses are explanations that still need proof.</p>
+    <div class="callout">Hypotheses are inferred from observed telemetry and are NOT confirmed root causes until verified via controlled profiling or instrumentation.</div>
+    <h3>Measured facts</h3><ul class="plain"><li><strong>p95Ms:</strong> Observed p95 response latency was 423ms across 106 requests. <span class="muted">(423 ms, evidence <code>ev-run-run-ebd3e454</code>)</span></li><li><strong>errorRatePct:</strong> Observed HTTP error rate was 0% (0 failed requests). <span class="muted">(0 %, evidence <code>ev-run-run-ebd3e454</code>)</span></li><li><strong>throughputRps:</strong> Observed aggregate throughput was 7.637 requests/sec. <span class="muted">(7.64 rps, evidence <code>ev-run-run-ebd3e454</code>)</span></li></ul>
+    <h3>Statistical inferences</h3><ul class="plain"><li>Estimated maximum sustainable throughput is ~18.05 rps with knee-of-curve near 13.54 rps (57.69% headroom). <span class="muted">(method: utilization-headroom-extrapolation, confidence 0.65)</span></li></ul>
+    <h3>Hypotheses (unverified)</h3><ul class="plain"><li>No bottleneck hypotheses were raised for this run.</li></ul>
+    <h3>Recommendations</h3><ul class="plain"><li><span class="tag info">LOW</span> <strong>Promote run as performance baseline and track longitudinal trends.</strong> Save run &quot;run-ebd3e454&quot; as a versioned baseline and monitor p95/error-rate trends across subsequent releases. <span class="muted">Expected impact: Enable automated regression detection on future builds.. No approval needed.</span></li></ul>
+  </section>
+  
+  <section class="card" id="evidence"><h2>11. Evidence trail</h2><p class="lead">Every claim above points back to one of these records.</p>
+    <table><thead><tr><th>Evidence ID</th><th>Type</th><th>Source</th><th>Summary</th></tr></thead><tbody><tr><td><code>ev-run-run-ebd3e454</code></td><td>analysis note</td><td>performance-intelligence</td><td>Execution summary for run-ebd3e454: 106 requests, p95=423ms, p99=456ms, err=0%, rps=7.637</td></tr></tbody></table>
+  </section>
+  <section class="card" id="workflow"><h2>12. How this run was produced</h2><p class="lead">The APE workflow that generated this report, with this run&#39;s real values.</p>
+    <div class="mermaid-box"><div class="mermaid">
+flowchart LR
+    A["Workload model<br/>mock-shop-jmeter"] --> B["Load execution<br/>run-ebd3e454"]
+    B --> C["Results parsed<br/>106 requests · 0 failed"]
+    C --> D["Analysis<br/>p95 423 ms · 7.64 rps"]
+    D --> E["SLA PASS<br/>0 bottleneck(s)"]
+    E --> F["Next: Promote as baseline"]
+    </div></div>
+  </section>
+  <section class="card" id="agents"><h2>13. How APE agents worked</h2><p class="lead">Visual overview of how APE coordinates specialist agents through @ape/runtime, PolicyEngine, and local-first storage (.ape/memory/).</p>
+    <figure class="figure">
+      <svg viewBox="0 0 820 340" role="img" aria-label="Graphical diagram of APE multi-agent architecture: Operator to Runtime, MasterSupervisor, PolicyEngine, Specialist Agents pipeline, and Local Storage.">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+          </marker>
+        </defs>
+
+        <!-- Layer 1: Operator & Shared Runtime -->
+        <rect x="20" y="14" width="240" height="44" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
+        <text x="140" y="33" font-size="12" font-weight="700" fill="#1e1b4b" text-anchor="middle">Operator Surface</text>
+        <text x="140" y="49" font-size="10.5" fill="#3730a3" text-anchor="middle">CLI · Cursor · MCP</text>
+
+        <line x1="260" y1="36" x2="305" y2="36" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
+
+        <rect x="308" y="14" width="230" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+        <text x="423" y="33" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle">@ape/runtime</text>
+        <text x="423" y="49" font-size="10.5" fill="#1d4ed8" text-anchor="middle">MasterOrchestratorFacade</text>
+
+        <line x1="538" y1="36" x2="583" y2="36" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
+
+        <rect x="586" y="14" width="214" height="44" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+        <text x="693" y="33" font-size="12" font-weight="700" fill="#78350f" text-anchor="middle">PolicyEngine Gate</text>
+        <text x="693" y="49" font-size="10.5" fill="#92400e" text-anchor="middle">Allowlist · Read-Only · Approval</text>
+
+        <!-- Down arrow to MasterSupervisor -->
+        <line x1="423" y1="58" x2="423" y2="86" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
+
+        <!-- Layer 2: MasterSupervisor -->
+        <rect x="140" y="90" width="540" height="42" rx="8" fill="#0f172a"/>
+        <text x="410" y="109" font-size="12.5" font-weight="700" fill="#f8fafc" text-anchor="middle">MasterSupervisor (@ape/orchestrator)</text>
+        <text x="410" y="124" font-size="10.5" fill="#cbd5e1" text-anchor="middle">Dynamic TaskGraph (DAG) · AgentRegistry Lookup · Checkpoints · Adaptive Replanning</text>
+
+        <!-- Down arrows to Specialist Agents -->
+        <line x1="410" y1="132" x2="410" y2="158" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
+
+        <!-- Layer 3: Specialist Agents Pipeline (6 boxes) -->
+        <rect x="16" y="162" width="118" height="72" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+        <text x="75" y="182" font-size="11" font-weight="700" fill="#14532d" text-anchor="middle">1. Discovery</text>
+        <text x="75" y="198" font-size="9.5" fill="#166534" text-anchor="middle">OpenAPI +</text>
+        <text x="75" y="211" font-size="9.5" fill="#166534" text-anchor="middle">ego-lite trace</text>
+        <text x="75" y="226" font-size="9" fill="#475569" text-anchor="middle">live-discovery</text>
+
+        <line x1="134" y1="198" x2="148" y2="198" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+
+        <rect x="150" y="162" width="118" height="72" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+        <text x="209" y="182" font-size="11" font-weight="700" fill="#14532d" text-anchor="middle">2. Journey IR</text>
+        <text x="209" y="198" font-size="9.5" fill="#166534" text-anchor="middle">Steps, DAG &amp;</text>
+        <text x="209" y="211" font-size="9.5" fill="#166534" text-anchor="middle">correlation</text>
+        <text x="209" y="226" font-size="9" fill="#475569" text-anchor="middle">live-journey</text>
+
+        <line x1="268" y1="198" x2="282" y2="198" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+
+        <rect x="284" y="162" width="118" height="72" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+        <text x="343" y="182" font-size="11" font-weight="700" fill="#1e3a8a" text-anchor="middle">3. Script Gen</text>
+        <text x="343" y="198" font-size="9.5" fill="#1d4ed8" text-anchor="middle">k6 / JMeter +</text>
+        <text x="343" y="211" font-size="9.5" fill="#1d4ed8" text-anchor="middle">SHA-256 check</text>
+        <text x="343" y="226" font-size="9" fill="#475569" text-anchor="middle">live-script-gen</text>
+
+        <line x1="402" y1="198" x2="416" y2="198" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+
+        <rect x="418" y="162" width="118" height="72" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+        <text x="477" y="182" font-size="11" font-weight="700" fill="#78350f" text-anchor="middle">4. Execution</text>
+        <text x="477" y="198" font-size="9.5" fill="#92400e" text-anchor="middle">run-ebd3e454</text>
+        <text x="477" y="211" font-size="9.5" fill="#92400e" text-anchor="middle">106 reqs · 0 err</text>
+        <text x="477" y="226" font-size="9" fill="#475569" text-anchor="middle">live-load-exec</text>
+
+        <line x1="536" y1="198" x2="550" y2="198" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+
+        <rect x="552" y="162" width="118" height="72" rx="8" fill="#fdf2f8" stroke="#db2777" stroke-width="1.5"/>
+        <text x="611" y="182" font-size="11" font-weight="700" fill="#831843" text-anchor="middle">5. Analysis</text>
+        <text x="611" y="198" font-size="9.5" fill="#9d174d" text-anchor="middle">p95 423 ms</text>
+        <text x="611" y="211" font-size="9.5" fill="#9d174d" text-anchor="middle">0 bottleneck(s)</text>
+        <text x="611" y="226" font-size="9" fill="#475569" text-anchor="middle">live-perf-intel</text>
+
+        <line x1="670" y1="198" x2="684" y2="198" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+
+        <rect x="686" y="162" width="118" height="72" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+        <text x="745" y="182" font-size="11" font-weight="700" fill="#4c1d95" text-anchor="middle">6. Report</text>
+        <text x="745" y="198" font-size="9.5" fill="#5b21b6" text-anchor="middle">perf-e63d6259</text>
+        <text x="745" y="211" font-size="9.5" fill="#5b21b6" text-anchor="middle">HTML · MD · JSON</text>
+        <text x="745" y="226" font-size="9" fill="#475569" text-anchor="middle">live-report-gen</text>
+
+        <!-- Layer 4: Local-First Storage -->
+        <line x1="410" y1="234" x2="410" y2="268" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
+        <rect x="110" y="272" width="600" height="48" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 3"/>
+        <text x="410" y="293" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Local-First Durable State &amp; Immutable Artifacts</text>
+        <text x="410" y="310" font-size="10.5" fill="#475569" text-anchor="middle">.ape/memory/ · .ape/state/checkpoints/ · artifacts/mock-shop-jmeter/</text>
+      </svg>
+      <figcaption>Inline SVG agent architecture diagram (works offline) showing how APE specialist agents collaborated to produce this report.</figcaption>
+    </figure>
+    <div class="mermaid-box"><div class="mermaid">
+flowchart TD
+    U["Operator (CLI / Cursor / MCP)"] --> RT["@ape/runtime<br/>MasterOrchestratorFacade"]
+    RT --> SUP["MasterSupervisor<br/>Dynamic TaskGraph &amp; Replanning"]
+    SUP --> POL{"PolicyEngine Gate<br/>Allowlist · Read-Only · Approval"}
+    POL -->|Approved| A1["Discovery &amp; Journey Agents"]
+    A1 --> A2["Workload &amp; Script Agents<br/>k6 / JMeter + SHA-256"]
+    A2 --> A3["Execution Agent<br/>Run run-ebd3e454"]
+    A3 --> A4["Analysis &amp; Report Agents<br/>Report perf-e63d6259"]
+    A4 --> MEM[("Local Memory &amp; Artifacts<br/>.ape/memory/ &amp; artifacts/")]
+    </div></div>
+    <table>
+      <thead><tr><th>Stage</th><th>Registered Agent(s)</th><th>Responsibility</th></tr></thead>
+      <tbody><tr><td><strong>Discovery Agent</strong></td><td><code>live-discovery-agent</code></td><td>Discovers endpoints from OpenAPI/HAR/source and explores the live UI via ego-lite or Playwright under read-only policy.</td></tr><tr><td><strong>Journey &amp; Correlation Agents</strong></td><td><code>live-journey-modeling-agent, live-correlation-analysis-agent</code></td><td>Reconstructs canonical Journey IRs and detects dynamic values (IDs, tokens, CSRF) so steps stay correlated.</td></tr><tr><td><strong>Workload &amp; Script Agents</strong></td><td><code>live-workload-modeling-agent, live-script-generation-agent</code></td><td>Models concurrency or arrival-rate workloads and compiles deterministic, SHA-256-verified k6 or Apache JMeter scripts.</td></tr><tr><td><strong>Execution Agent</strong></td><td><code>live-load-execution-agent</code></td><td>Enforces PolicyEngine approval (--approved-by), runs k6 or JMeter locally, and saves immutable run artifacts.</td></tr><tr><td><strong>Performance Intelligence Agent</strong></td><td><code>live-performance-analysis-agent</code></td><td>Computes percentiles, SLA verdicts, bottlenecks, capacity/knee estimates, anomalies, and evidence-backed RCA.</td></tr><tr><td><strong>Report Generation Agent</strong></td><td><code>live-report-generation-agent</code></td><td>Produces this self-explanatory HTML report alongside Markdown and JSON artifacts under artifacts/&lt;appId&gt;/reports/.</td></tr></tbody>
+    </table>
+    <p class="muted">Agents never write directly to arbitrary paths; all durable state passes through PolicyEngine and local-first stores under <code>.ape/</code> and <code>artifacts/mock-shop-jmeter/</code>.</p>
+  </section>
+  <section class="card" id="glossary"><h2>14. Glossary</h2><p class="lead">Plain-English definitions of every term used in this report.</p>
+    <dl class="glossary"><dt>Virtual user (VU)</dt><dd>One simulated shopper repeating the test journey.</dd><dt>Request</dt><dd>One call from a virtual user to the system under test.</dd><dt>p50 (median)</dt><dd>Half of requests were faster than this time.</dd><dt>p90 / p95 / p99</dt><dd>That share of requests (90, 95, 99 out of 100) were faster than this time.</dd><dt>Max (slowest)</dt><dd>The single slowest request. One outlier can set it.</dd><dt>Throughput (req/s)</dt><dd>Requests completed per second on average.</dd><dt>Error rate</dt><dd>Share of requests that failed their checks.</dd><dt>SLA / threshold</dt><dd>A pass-or-fail target, such as p95 under a set number of milliseconds.</dd><dt>Knee of the curve</dt><dd>Load level where response times start rising faster than throughput.</dd><dt>Headroom</dt><dd>How much extra load could be carried before the estimated maximum, as a percentage.</dd><dt>Confidence</dt><dd>How strongly APE believes an estimate or hypothesis, from 0 to 1.</dd><dt>Hypothesis</dt><dd>A possible explanation that still needs verification with traces or logs.</dd><dt>Anomaly (z-score)</dt><dd>How many standard deviations a reading sits from its historical mean.</dd></dl>
+  </section>
+  <footer>Generated automatically by APE after execution &bull; Local-first, evidence-backed</footer>
+</div>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true, theme: 'neutral', securityLevel: 'loose' });
+</script>
+</body>
+</html>

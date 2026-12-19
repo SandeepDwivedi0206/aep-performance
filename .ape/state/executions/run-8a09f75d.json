@@ -1,0 +1,100 @@
+{
+  "applicationId": "mock-shop",
+  "approvedBy": "operator",
+  "artifactManifest": [
+    {
+      "bytes": 2239,
+      "filePath": "artifacts/mock-shop/scripts/k6/v1/jrn-checkout-flow-f79ce40f.wl-mock-shop-concurrency.js",
+      "name": "script",
+      "sha256": "d0f3a0d4387a892af14c98e86608131c03f395ed1efdfe40ab38601cfaebffbc"
+    },
+    {
+      "bytes": 6785,
+      "filePath": "artifacts/mock-shop/runs/run-8a09f75d/k6-results.ndjson",
+      "name": "raw_results",
+      "sha256": "3b88b978c01b8c392f9d6d1fdd4b96414d639776600abee094b13d218cbb471f"
+    },
+    {
+      "bytes": 709,
+      "filePath": "artifacts/mock-shop/runs/run-8a09f75d/result-summary.json",
+      "name": "result_summary",
+      "sha256": "623f0b9704e95f8454287514d5cec546115aa7d7f7c1afef17774ca9aa56ebfe"
+    }
+  ],
+  "completedAt": "2026-12-18T18:26:03.562Z",
+  "createdAt": "2026-12-18T18:26:03.302Z",
+  "durationMs": 244,
+  "effectiveTimeoutMs": 30000,
+  "engine": "k6",
+  "engineVersion": "deterministic-synthetic-1.0",
+  "environment": "local",
+  "evidence": [
+    {
+      "capturedAt": "2026-12-18T18:26:03.562Z",
+      "id": "ev-run-8a09f75d",
+      "path": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\mock-shop\\runs\\run-8a09f75d\\result-summary.json",
+      "sha256": "623f0b9704e95f8454287514d5cec546115aa7d7f7c1afef17774ca9aa56ebfe",
+      "source": "deterministic_local_k6",
+      "summary": "Executed k6 (deterministic-synthetic-1.0) run \"run-8a09f75d\": 40 reqs, p95=181ms, err=0%",
+      "type": "artifact_file"
+    }
+  ],
+  "executionMode": "deterministic_local_k6",
+  "isDeterministicTestAdapter": true,
+  "plannedTimeoutMs": 30000,
+  "rawResultFile": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\mock-shop\\runs\\run-8a09f75d\\k6-results.ndjson",
+  "resultSummary": {
+    "avgMs": 119.5,
+    "durationSeconds": 9.75,
+    "errorRatePct": 0,
+    "failedRequests": 0,
+    "maxMs": 238,
+    "minMs": 45,
+    "p50Ms": 114,
+    "p90Ms": 177,
+    "p95Ms": 181,
+    "p99Ms": 238,
+    "perEndpoint": [
+      {
+        "avgMs": 116,
+        "errorRatePct": 0,
+        "failures": 0,
+        "label": "step-1",
+        "maxMs": 181,
+        "p50Ms": 109,
+        "p90Ms": 173,
+        "p95Ms": 177,
+        "p99Ms": 181,
+        "requests": 20
+      },
+      {
+        "avgMs": 123,
+        "errorRatePct": 0,
+        "failures": 0,
+        "label": "step-2",
+        "maxMs": 238,
+        "p50Ms": 122,
+        "p90Ms": 178,
+        "p95Ms": 208,
+        "p99Ms": 238,
+        "requests": 20
+      }
+    ],
+    "throughputRps": 4.103,
+    "totalRequests": 40
+  },
+  "runId": "run-8a09f75d",
+  "schemaVersion": "1.0.0",
+  "scriptPath": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\mock-shop\\scripts\\k6\\v1\\jrn-checkout-flow-f79ce40f.wl-mock-shop-concurrency.js",
+  "scriptSha256": "d0f3a0d4387a892af14c98e86608131c03f395ed1efdfe40ab38601cfaebffbc",
+  "startedAt": "2026-12-18T18:26:03.318Z",
+  "status": "completed",
+  "telemetry": {
+    "memoryMb": 85.6,
+    "queueWaitMs": 0,
+    "streamedLines": 4
+  },
+  "timeoutMs": 30000,
+  "timeoutSource": "policy_default",
+  "updatedAt": "2026-12-18T18:26:03.562Z"
+}

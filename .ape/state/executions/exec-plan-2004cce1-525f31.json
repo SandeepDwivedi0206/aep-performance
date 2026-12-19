@@ -1,0 +1,17 @@
+{
+  "applicationId": "qa01",
+  "blockedTaskIds": [],
+  "completedAt": "2026-12-18T11:06:48.708Z",
+  "completedTaskIds": [
+    "plan-2004cce1-task-1"
+  ],
+  "failedTaskIds": [],
+  "id": "exec-plan-2004cce1-525f31",
+  "objective": "Verify API inventory across 8 categories for \"qa01\"",
+  "orchestrationId": "orch-5c800652",
+  "planId": "plan-2004cce1",
+  "replanCount": 0,
+  "schemaVersion": "1.0.0",
+  "startedAt": "2026-12-18T11:06:46.675Z",
+  "status": "completed"
+}

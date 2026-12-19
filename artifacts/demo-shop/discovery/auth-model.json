@@ -1,0 +1,29 @@
+{
+  "applicationId": "demo-shop",
+  "confidence": 0.72,
+  "csrfProtection": {
+    "detected": false
+  },
+  "environment": "local",
+  "evidence": [
+    {
+      "capturedAt": "2026-12-18T11:00:21.460Z",
+      "id": "ev-htrace-69746fe305",
+      "source": "live-http-explorer",
+      "summary": "LiveHttpExplorer visited 1 pages, sent 1 safe GET requests, discovered 0 forms and 0 endpoints (10 blocked, 1 redacted)",
+      "type": "http_observation"
+    }
+  ],
+  "generatedAt": "2026-12-18T11:00:21.461Z",
+  "loginEndpoints": [],
+  "logoutEndpoints": [],
+  "primaryStrategy": "cookie_session",
+  "refreshEndpoints": [],
+  "requiredSecretRefs": [],
+  "schemaVersion": "1.0.0",
+  "steps": [],
+  "strategies": [
+    "cookie_session"
+  ],
+  "tokenLocations": []
+}

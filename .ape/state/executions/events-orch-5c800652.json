@@ -1,0 +1,113 @@
+{
+  "events": [
+    {
+      "details": {
+        "applicationId": "qa01",
+        "objective": "Verify API inventory across 8 categories for \"qa01\"",
+        "targetUrl": "https://qa01-web.rethinkbhbeta.com/Healthcare#/Login"
+      },
+      "eventId": "evt-0001-c2b0d1",
+      "orchestrationId": "orch-5c800652",
+      "schemaVersion": "1.0.0",
+      "timestamp": "2026-12-18T11:06:46.534Z",
+      "type": "objective_received"
+    },
+    {
+      "details": {
+        "planId": "plan-2004cce1",
+        "plannerId": "deterministic-dev-planner",
+        "taskCount": 1
+      },
+      "eventId": "evt-0002-900513",
+      "orchestrationId": "orch-5c800652",
+      "schemaVersion": "1.0.0",
+      "timestamp": "2026-12-18T11:06:46.608Z",
+      "type": "plan_created"
+    },
+    {
+      "details": {
+        "delegationDepth": 0,
+        "dependencies": [],
+        "priority": 5,
+        "requiredCapability": "api-verification"
+      },
+      "eventId": "evt-0003-add91f",
+      "orchestrationId": "orch-5c800652",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-2004cce1-task-1",
+      "timestamp": "2026-12-18T11:06:46.663Z",
+      "type": "task_created"
+    },
+    {
+      "details": {
+        "agentId": "live-api-verification-agent",
+        "reassignedFrom": [],
+        "reservationId": "res-1",
+        "score": 178
+      },
+      "eventId": "evt-0004-339168",
+      "orchestrationId": "orch-5c800652",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-2004cce1-task-1",
+      "timestamp": "2026-12-18T11:06:46.715Z",
+      "type": "agent_selected"
+    },
+    {
+      "details": {
+        "agentId": "live-api-verification-agent",
+        "attempt": 1,
+        "delegationDepth": 0
+      },
+      "eventId": "evt-0005-6a1f24",
+      "orchestrationId": "orch-5c800652",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-2004cce1-task-1",
+      "timestamp": "2026-12-18T11:06:46.751Z",
+      "type": "task_delegated"
+    },
+    {
+      "details": {
+        "agentId": "live-api-verification-agent",
+        "blockersCount": 0,
+        "confidence": 0.94,
+        "findingsCount": 1,
+        "status": "completed"
+      },
+      "eventId": "evt-0006-4a7617",
+      "orchestrationId": "orch-5c800652",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-2004cce1-task-1",
+      "timestamp": "2026-12-18T11:06:48.491Z",
+      "type": "agent_result_received"
+    },
+    {
+      "details": {
+        "contextVersion": 2,
+        "evidenceAdded": 1,
+        "findingsAdded": 1,
+        "quarantinedEvidenceCount": 0
+      },
+      "eventId": "evt-0007-d88334",
+      "orchestrationId": "orch-5c800652",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-2004cce1-task-1",
+      "timestamp": "2026-12-18T11:06:48.609Z",
+      "type": "context_updated"
+    },
+    {
+      "details": {
+        "completedTaskCount": 1,
+        "replanCount": 0,
+        "summary": "Objective satisfied: all 1 planned and dynamically inserted task(s) completed with validated context (v2, evidence=1)."
+      },
+      "eventId": "evt-0008-9ddac0",
+      "orchestrationId": "orch-5c800652",
+      "schemaVersion": "1.0.0",
+      "timestamp": "2026-12-18T11:06:48.749Z",
+      "type": "objective_completed"
+    }
+  ],
+  "orchestrationId": "orch-5c800652",
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-18T11:06:48.749Z"
+}

@@ -1,0 +1,197 @@
+{
+  "events": [
+    {
+      "details": {
+        "applicationId": "demo-shop",
+        "objective": "Explore application \"demo-shop\" (https://qa01-web.rethinkbhbeta.com/Healthcare) in read-only mode",
+        "targetUrl": "https://qa01-web.rethinkbhbeta.com/Healthcare"
+      },
+      "eventId": "evt-0001-9001ec",
+      "orchestrationId": "orch-c6e2f573",
+      "schemaVersion": "1.0.0",
+      "timestamp": "2026-12-18T11:00:19.224Z",
+      "type": "objective_received"
+    },
+    {
+      "details": {
+        "planId": "plan-20f86bf3",
+        "plannerId": "deterministic-dev-planner",
+        "taskCount": 1
+      },
+      "eventId": "evt-0002-f5e273",
+      "orchestrationId": "orch-c6e2f573",
+      "schemaVersion": "1.0.0",
+      "timestamp": "2026-12-18T11:00:19.326Z",
+      "type": "plan_created"
+    },
+    {
+      "details": {
+        "delegationDepth": 0,
+        "dependencies": [],
+        "priority": 5,
+        "requiredCapability": "application-discovery"
+      },
+      "eventId": "evt-0003-1b35ba",
+      "orchestrationId": "orch-c6e2f573",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-20f86bf3-task-1",
+      "timestamp": "2026-12-18T11:00:19.405Z",
+      "type": "task_created"
+    },
+    {
+      "details": {
+        "agentId": "live-discovery-agent",
+        "reassignedFrom": [],
+        "reservationId": "res-1",
+        "score": 175.5
+      },
+      "eventId": "evt-0004-873d27",
+      "orchestrationId": "orch-c6e2f573",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-20f86bf3-task-1",
+      "timestamp": "2026-12-18T11:00:19.453Z",
+      "type": "agent_selected"
+    },
+    {
+      "details": {
+        "agentId": "live-discovery-agent",
+        "attempt": 1,
+        "delegationDepth": 0
+      },
+      "eventId": "evt-0005-e62ce7",
+      "orchestrationId": "orch-c6e2f573",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-20f86bf3-task-1",
+      "timestamp": "2026-12-18T11:00:19.512Z",
+      "type": "task_delegated"
+    },
+    {
+      "details": {
+        "agentId": "live-discovery-agent",
+        "blockersCount": 0,
+        "confidence": 0.92,
+        "findingsCount": 1,
+        "status": "completed"
+      },
+      "eventId": "evt-0006-b7e0ff",
+      "orchestrationId": "orch-c6e2f573",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-20f86bf3-task-1",
+      "timestamp": "2026-12-18T11:00:21.745Z",
+      "type": "agent_result_received"
+    },
+    {
+      "details": {
+        "contextVersion": 2,
+        "evidenceAdded": 1,
+        "findingsAdded": 1,
+        "quarantinedEvidenceCount": 0
+      },
+      "eventId": "evt-0007-b32f5d",
+      "orchestrationId": "orch-c6e2f573",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-20f86bf3-task-1",
+      "timestamp": "2026-12-18T11:00:21.924Z",
+      "type": "context_updated"
+    },
+    {
+      "details": {
+        "delegationDepth": 1,
+        "parentTaskId": "plan-20f86bf3-task-1",
+        "requiredCapability": "authentication-intelligence"
+      },
+      "eventId": "evt-0008-4fadfb",
+      "orchestrationId": "orch-c6e2f573",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-20f86bf3-replan-1-1",
+      "timestamp": "2026-12-18T11:00:22.271Z",
+      "type": "task_created"
+    },
+    {
+      "details": {
+        "accepted": true,
+        "addedTaskIds": [
+          "plan-20f86bf3-replan-1-1"
+        ],
+        "replanCount": 1
+      },
+      "eventId": "evt-0009-572776",
+      "orchestrationId": "orch-c6e2f573",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-20f86bf3-task-1",
+      "timestamp": "2026-12-18T11:00:22.425Z",
+      "type": "plan_revised"
+    },
+    {
+      "details": {
+        "agentId": "live-auth-intelligence-agent",
+        "reassignedFrom": [],
+        "reservationId": "res-2",
+        "score": 169.25
+      },
+      "eventId": "evt-0010-3d4035",
+      "orchestrationId": "orch-c6e2f573",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-20f86bf3-replan-1-1",
+      "timestamp": "2026-12-18T11:00:22.482Z",
+      "type": "agent_selected"
+    },
+    {
+      "details": {
+        "agentId": "live-auth-intelligence-agent",
+        "attempt": 1,
+        "delegationDepth": 1
+      },
+      "eventId": "evt-0011-287a42",
+      "orchestrationId": "orch-c6e2f573",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-20f86bf3-replan-1-1",
+      "timestamp": "2026-12-18T11:00:22.523Z",
+      "type": "task_delegated"
+    },
+    {
+      "details": {
+        "agentId": "live-auth-intelligence-agent",
+        "blockersCount": 0,
+        "confidence": 0.9,
+        "findingsCount": 1,
+        "status": "completed"
+      },
+      "eventId": "evt-0012-7e88ad",
+      "orchestrationId": "orch-c6e2f573",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-20f86bf3-replan-1-1",
+      "timestamp": "2026-12-18T11:00:22.763Z",
+      "type": "agent_result_received"
+    },
+    {
+      "details": {
+        "contextVersion": 3,
+        "evidenceAdded": 2,
+        "findingsAdded": 1,
+        "quarantinedEvidenceCount": 0
+      },
+      "eventId": "evt-0013-354b67",
+      "orchestrationId": "orch-c6e2f573",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-20f86bf3-replan-1-1",
+      "timestamp": "2026-12-18T11:00:22.911Z",
+      "type": "context_updated"
+    },
+    {
+      "details": {
+        "completedTaskCount": 2,
+        "replanCount": 1,
+        "summary": "Objective satisfied: all 2 planned and dynamically inserted task(s) completed with validated context (v3, evidence=3)."
+      },
+      "eventId": "evt-0014-1d71a4",
+      "orchestrationId": "orch-c6e2f573",
+      "schemaVersion": "1.0.0",
+      "timestamp": "2026-12-18T11:00:23.068Z",
+      "type": "objective_completed"
+    }
+  ],
+  "orchestrationId": "orch-c6e2f573",
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-18T11:00:23.068Z"
+}

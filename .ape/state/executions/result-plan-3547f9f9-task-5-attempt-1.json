@@ -1,0 +1,40 @@
+{
+  "agentId": "journey-blueprint-synthesizer",
+  "blockers": [],
+  "confidence": 0.82,
+  "evidence": [
+    {
+      "capturedAt": "2026-12-18T05:02:38.494Z",
+      "id": "ev-plan-3547f9f9-task-5",
+      "sha256": "ecf5458eea72b7a32e17480c86e4c34367ebc29f8d689f55018980ccd94a831b",
+      "source": "journey-blueprint-synthesizer",
+      "summary": "Persisted Markdown journey document journey-plan-3547f9f9-task-5",
+      "type": "memory_record"
+    }
+  ],
+  "findings": [
+    {
+      "category": "journey_modeling",
+      "details": {
+        "memoryRecordId": "journey-plan-3547f9f9-task-5"
+      },
+      "id": "finding-journey-blueprint",
+      "severity": "info",
+      "summary": "Created Markdown journey blueprint \"journey-plan-3547f9f9-task-5\""
+    }
+  ],
+  "investigationRequests": [],
+  "missingInformation": [],
+  "output": {
+    "memoryRecordId": "journey-plan-3547f9f9-task-5"
+  },
+  "recommendedCapabilities": [],
+  "recommendedNextActions": [],
+  "status": "completed",
+  "taskId": "plan-3547f9f9-task-5",
+  "timestamps": {
+    "completedAt": "2026-12-18T05:02:38.494Z",
+    "durationMs": 76,
+    "startedAt": "2026-12-18T05:02:38.418Z"
+  }
+}

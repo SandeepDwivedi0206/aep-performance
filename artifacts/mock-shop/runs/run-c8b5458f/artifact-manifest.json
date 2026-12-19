@@ -1,0 +1,20 @@
+[
+  {
+    "bytes": 2239,
+    "filePath": "artifacts/mock-shop/scripts/k6/v1/jrn-checkout-flow-f79ce40f.wl-mock-shop-concurrency.js",
+    "name": "script",
+    "sha256": "d0f3a0d4387a892af14c98e86608131c03f395ed1efdfe40ab38601cfaebffbc"
+  },
+  {
+    "bytes": 6785,
+    "filePath": "artifacts/mock-shop/runs/run-c8b5458f/k6-results.ndjson",
+    "name": "raw_results",
+    "sha256": "af15b56cde953886cce8b249405c1d5826ddb88910dd7dc15be340abfbf658da"
+  },
+  {
+    "bytes": 709,
+    "filePath": "artifacts/mock-shop/runs/run-c8b5458f/result-summary.json",
+    "name": "result_summary",
+    "sha256": "623f0b9704e95f8454287514d5cec546115aa7d7f7c1afef17774ca9aa56ebfe"
+  }
+]

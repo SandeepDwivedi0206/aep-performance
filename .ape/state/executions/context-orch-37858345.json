@@ -1,0 +1,27 @@
+{
+  "applicationId": "demo-shop",
+  "createdAt": "2026-12-18T10:58:19.957Z",
+  "evidence": [],
+  "facts": {},
+  "findings": [],
+  "orchestrationId": "orch-37858345",
+  "parentObjective": "Analyze authentication flows and token lifecycles for \"demo-shop\"",
+  "quarantinedEvidence": [],
+  "relevantMemory": [],
+  "revisionHistory": [
+    {
+      "provenance": {
+        "contextVersion": 1,
+        "recordedAt": "2026-12-18T10:58:19.957Z",
+        "sourceAgentId": "orchestrator",
+        "sourceType": "objective"
+      },
+      "summary": "Initialized context for objective with 0 relevant memory summary item(s)",
+      "version": 1
+    }
+  ],
+  "schemaVersion": "1.0.0",
+  "taskOutputs": {},
+  "updatedAt": "2026-12-18T10:58:19.957Z",
+  "version": 1
+}

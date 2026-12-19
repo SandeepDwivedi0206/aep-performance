@@ -1,0 +1,14 @@
+{
+  "correlationCompletenessPassed": true,
+  "engine": "k6",
+  "errors": [],
+  "filePath": "artifacts/mock-shop-fresh/scripts/k6/v1/jrn-browse-and-discover-50152d9b.wl-fresh-spike.js",
+  "schemaVersion": "1.0.0",
+  "scriptId": "scr-k6-50a83981beef",
+  "secretScanPassed": true,
+  "sha256Verified": true,
+  "staticAnalysisPassed": true,
+  "valid": true,
+  "validatedAt": "2026-12-18T18:59:26.436Z",
+  "warnings": []
+}

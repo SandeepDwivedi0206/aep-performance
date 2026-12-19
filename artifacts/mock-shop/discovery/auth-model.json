@@ -1,0 +1,42 @@
+{
+  "applicationId": "mock-shop",
+  "confidence": 0.8,
+  "csrfProtection": {
+    "detected": false
+  },
+  "environment": "local",
+  "evidence": [
+    {
+      "capturedAt": "2026-12-18T18:21:53.270Z",
+      "id": "ev-openapi-c7da8ff4",
+      "source": "examples/mock-ecommerce/openapi.json",
+      "summary": "OpenAPI/Swagger 3.0.3 specification \"MockShop E-Commerce API\" (7 paths)",
+      "type": "artifact_file"
+    }
+  ],
+  "generatedAt": "2026-12-18T18:21:53.280Z",
+  "loginEndpoints": [
+    "POST /api/auth/login"
+  ],
+  "logoutEndpoints": [],
+  "primaryStrategy": "none",
+  "refreshEndpoints": [],
+  "requiredSecretRefs": [],
+  "schemaVersion": "1.0.0",
+  "steps": [
+    {
+      "consumesTokens": [],
+      "description": "Authenticate using configured secret reference credentials",
+      "emitsTokens": [
+        "access_token"
+      ],
+      "method": "POST",
+      "order": 1,
+      "path": "/api/auth/login"
+    }
+  ],
+  "strategies": [
+    "none"
+  ],
+  "tokenLocations": []
+}

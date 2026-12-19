@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": ".",
+    "paths": {
+      "@ape/shared": ["./packages/shared/src/index.ts"],
+      "@ape/policy": ["./packages/policy/src/index.ts"],
+      "@ape/memory": ["./packages/memory/src/index.ts"],
+      "@ape/agents": ["./packages/agents/src/index.ts"],
+      "@ape/orchestrator": ["./packages/orchestrator/index.ts"],
+      "@ape/integrations": ["./packages/integrations/src/index.ts"],
+      "@ape/runtime": ["./packages/runtime/src/index.ts"],
+      "@ape/mcp": ["./packages/mcp/src/index.ts"],
+      "@ape/cli": ["./apps/cli/src/index.ts"]
+    }
+  },
+  "include": ["tests/**/*.ts", "vitest.config.ts"]
+}

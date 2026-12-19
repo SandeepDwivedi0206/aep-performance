@@ -1,0 +1,14 @@
+{
+  "correlationCompletenessPassed": true,
+  "engine": "k6",
+  "errors": [],
+  "filePath": "artifacts/mock-shop-fresh/scripts/k6/v1/jrn-browse-and-discover-50152d9b.wl-fresh-stress.js",
+  "schemaVersion": "1.0.0",
+  "scriptId": "scr-k6-28cf7ccbaba3",
+  "secretScanPassed": true,
+  "sha256Verified": true,
+  "staticAnalysisPassed": true,
+  "valid": true,
+  "validatedAt": "2026-12-18T18:59:25.216Z",
+  "warnings": []
+}

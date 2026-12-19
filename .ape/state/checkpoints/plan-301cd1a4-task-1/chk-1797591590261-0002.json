@@ -1,0 +1,13 @@
+{
+  "agentId": "live-auth-intelligence-agent",
+  "attempt": 1,
+  "createdAt": "2026-12-18T10:59:50.267Z",
+  "id": "chk-1797591590261-0002",
+  "progressPercent": 55,
+  "schemaVersion": "1.0.0",
+  "state": {
+    "observationCount": 0
+  },
+  "stepName": "auth-observed",
+  "taskId": "plan-301cd1a4-task-1"
+}

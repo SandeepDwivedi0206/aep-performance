@@ -1,0 +1,259 @@
+{
+  "applicationId": "demo-shop",
+  "authModel": {
+    "applicationId": "demo-shop",
+    "confidence": 0.72,
+    "csrfProtection": {
+      "detected": false
+    },
+    "environment": "local",
+    "evidence": [
+      {
+        "capturedAt": "2026-12-18T11:00:21.460Z",
+        "id": "ev-htrace-69746fe305",
+        "source": "live-http-explorer",
+        "summary": "LiveHttpExplorer visited 1 pages, sent 1 safe GET requests, discovered 0 forms and 0 endpoints (10 blocked, 1 redacted)",
+        "type": "http_observation"
+      }
+    ],
+    "generatedAt": "2026-12-18T11:00:21.461Z",
+    "loginEndpoints": [],
+    "logoutEndpoints": [],
+    "primaryStrategy": "cookie_session",
+    "refreshEndpoints": [],
+    "requiredSecretRefs": [],
+    "schemaVersion": "1.0.0",
+    "steps": [],
+    "strategies": [
+      "cookie_session"
+    ],
+    "tokenLocations": []
+  },
+  "browserTrace": {
+    "applicationId": "demo-shop",
+    "blockedUrls": [
+      {
+        "reason": "Target host \"www.rethinkbehavioralhealth.com\" is not in the authorized domain allowlist",
+        "url": "https://www.rethinkbehavioralhealth.com/bh/terms-of-use/"
+      },
+      {
+        "reason": "Target host \"www.rethinkbehavioralhealth.com\" is not in the authorized domain allowlist",
+        "url": "https://www.rethinkbehavioralhealth.com/"
+      },
+      {
+        "reason": "Target host \"www.rethinkfirst.com\" is not in the authorized domain allowlist",
+        "url": "https://www.rethinkfirst.com/careers/"
+      },
+      {
+        "reason": "Target host \"www.rethinkbehavioralhealth.com\" is not in the authorized domain allowlist",
+        "url": "https://www.rethinkbehavioralhealth.com/terms/"
+      },
+      {
+        "reason": "Target host \"www.rethinkbehavioralhealth.com\" is not in the authorized domain allowlist",
+        "url": "https://www.rethinkbehavioralhealth.com/privacy-policy/"
+      },
+      {
+        "reason": "Target host \"www.rethinkfirst.com\" is not in the authorized domain allowlist",
+        "url": "https://www.rethinkfirst.com/team/"
+      },
+      {
+        "reason": "Target host \"www.rethinkbehavioralhealth.com\" is not in the authorized domain allowlist",
+        "url": "https://www.rethinkbehavioralhealth.com/team/"
+      },
+      {
+        "reason": "Target host \"www.facebook.com\" is not in the authorized domain allowlist",
+        "url": "https://www.facebook.com/Rethinkbehavioralhealth/"
+      },
+      {
+        "reason": "Target host \"twitter.com\" is not in the authorized domain allowlist",
+        "url": "https://twitter.com/Rethink_BHealth"
+      },
+      {
+        "reason": "Target host \"www.youtube.com\" is not in the authorized domain allowlist",
+        "url": "https://www.youtube.com/channel/UCpVa_958ginl2T39hICARcA"
+      }
+    ],
+    "completedAt": "2026-12-18T11:00:21.460Z",
+    "engine": "deterministic-local",
+    "environment": "local",
+    "evidence": [
+      {
+        "capturedAt": "2026-12-18T11:00:21.460Z",
+        "id": "ev-htrace-69746fe305",
+        "source": "live-http-explorer",
+        "summary": "LiveHttpExplorer visited 1 pages, sent 1 safe GET requests, discovered 0 forms and 0 endpoints (10 blocked, 1 redacted)",
+        "type": "http_observation"
+      }
+    ],
+    "interactions": [],
+    "isDeterministicTestAdapter": false,
+    "networkCalls": [
+      {
+        "contentType": "text/html; charset=utf-8",
+        "durationMs": 1828,
+        "id": "hnet-1",
+        "initiatorPageUrl": "https://qa01-web.rethinkbhbeta.com/Healthcare",
+        "method": "GET",
+        "normalizedPath": "/Healthcare",
+        "redactedFields": [
+          "header:set-cookie"
+        ],
+        "requestHeaders": {
+          "accept": "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8",
+          "user-agent": "APE-LiveHttpExplorer/1.0 (read-only)"
+        },
+        "responseBodyPreview": "\r\n<!DOCTYPE html>\r\n<html>\r\n<head id=\". \">\r\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=9; IE=8; IE=EDGE\" />\r\n    <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0' name='viewport' />\r\n    <title>Rethink</title>\r\n\r\n            \r\n<script src=\"https://rta-bh-qa01-web.azurewebsites.net/logging.service.js?v=3x7hioi3gox9zYoc9CwWyg6fmk2bZuuMJzHmvJTVA-41\"></sc",
+        "responseHeaders": {
+          "accept-ranges": "bytes",
+          "cache-control": "private",
+          "connection": "keep-alive",
+          "content-encoding": "gzip",
+          "content-length": "8883",
+          "content-security-policy": "frame-ancestors 'self'",
+          "content-type": "text/html; charset=utf-8",
+          "date": "Fri, 18 Dec 2026 11:00:21 GMT",
+          "set-cookie": "[REDACTED]",
+          "strict-transport-security": "max-age=31536000",
+          "vary": "Accept-Encoding",
+          "x-azure-ref": "20261218T110020Z-1744bb99cf7g9psghC1MAA5d5800000004tg00000000151x",
+          "x-cache": "CONFIG_NOCACHE",
+          "x-frame-options": "SAMEORIGIN"
+        },
+        "status": 200,
+        "timestamp": "2026-12-18T11:00:21.459Z",
+        "url": "https://qa01-web.rethinkbhbeta.com/Healthcare"
+      }
+    ],
+    "pages": [
+      {
+        "components": [],
+        "id": "hpage-1",
+        "networkCallIds": [
+          "hnet-1"
+        ],
+        "outboundLinks": [],
+        "path": "/Healthcare",
+        "title": "Rethink",
+        "url": "https://qa01-web.rethinkbhbeta.com/Healthcare",
+        "visitedAt": "2026-12-18T11:00:21.460Z"
+      }
+    ],
+    "readOnlyEnforced": true,
+    "redactedCount": 1,
+    "schemaVersion": "1.0.0",
+    "startUrl": "https://qa01-web.rethinkbhbeta.com/Healthcare",
+    "startedAt": "2026-12-18T11:00:19.627Z",
+    "traceId": "htrace-69746fe305"
+  },
+  "endpointInventory": {
+    "applicationId": "demo-shop",
+    "baseUrl": "https://qa01-web.rethinkbhbeta.com/Healthcare",
+    "discoveredFrom": [
+      "live-http-explorer"
+    ],
+    "endpoints": [],
+    "environment": "local",
+    "evidence": [
+      {
+        "capturedAt": "2026-12-18T11:00:21.460Z",
+        "id": "ev-htrace-69746fe305",
+        "source": "live-http-explorer",
+        "summary": "LiveHttpExplorer visited 1 pages, sent 1 safe GET requests, discovered 0 forms and 0 endpoints (10 blocked, 1 redacted)",
+        "type": "http_observation"
+      }
+    ],
+    "generatedAt": "2026-12-18T11:00:21.460Z",
+    "schemaVersion": "1.0.0"
+  },
+  "environment": "local",
+  "evidence": [
+    {
+      "capturedAt": "2026-12-18T11:00:21.460Z",
+      "id": "ev-htrace-69746fe305",
+      "source": "live-http-explorer",
+      "summary": "LiveHttpExplorer visited 1 pages, sent 1 safe GET requests, discovered 0 forms and 0 endpoints (10 blocked, 1 redacted)",
+      "type": "http_observation"
+    }
+  ],
+  "generatedAt": "2026-12-18T11:00:21.461Z",
+  "redactedCount": 1,
+  "schemaVersion": "1.0.0",
+  "topology": {
+    "applicationId": "demo-shop",
+    "edges": [
+      {
+        "evidenceIds": [
+          "ev-htrace-69746fe305"
+        ],
+        "from": "page-24ee31e982",
+        "id": "edge-95353b4657",
+        "relation": "calls_api",
+        "to": "ep-get-healthcare-f215647c5d",
+        "weight": 1
+      }
+    ],
+    "entryPoints": [
+      "page-24ee31e982"
+    ],
+    "environment": "local",
+    "evidence": [
+      {
+        "capturedAt": "2026-12-18T11:00:21.460Z",
+        "id": "ev-htrace-69746fe305",
+        "source": "live-http-explorer",
+        "summary": "LiveHttpExplorer visited 1 pages, sent 1 safe GET requests, discovered 0 forms and 0 endpoints (10 blocked, 1 redacted)",
+        "type": "http_observation"
+      }
+    ],
+    "externalDependencies": [],
+    "generatedAt": "2026-12-18T11:00:21.461Z",
+    "nodes": [
+      {
+        "id": "auth-4e5a337ebc",
+        "kind": "auth_service",
+        "label": "Auth (cookie_session)",
+        "metadata": {
+          "loginEndpoints": [],
+          "strategies": [
+            "cookie_session"
+          ]
+        }
+      },
+      {
+        "id": "page-24ee31e982",
+        "kind": "page",
+        "label": "/Healthcare (Rethink)",
+        "metadata": {
+          "componentCount": 0,
+          "url": "https://qa01-web.rethinkbhbeta.com/Healthcare"
+        }
+      },
+      {
+        "id": "ep-get-healthcare-f215647c5d",
+        "kind": "api_endpoint",
+        "label": "GET /Healthcare",
+        "metadata": {
+          "method": "GET",
+          "normalizedPath": "/Healthcare",
+          "sources": [
+            "browser"
+          ]
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "confidence": 0.9,
+        "evidenceIds": [
+          "ev-htrace-69746fe305"
+        ],
+        "fieldOrHeader": "fetch",
+        "id": "rel-1b4def1ac6",
+        "relationshipType": "page_to_api",
+        "sourceEndpoint": "PAGE /Healthcare",
+        "targetEndpoint": "GET /Healthcare"
+      }
+    ],
+    "schemaVersion": "1.0.0"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "applicationId": "mock-shop-jmeter",
+  "correlationPlanId": "corr-jrn-browse-and-discover-50152d9b-7db50ae3",
+  "correlationVariablesUsed": [
+    "id"
+  ],
+  "deterministicSeed": "4bdef0267ba3",
+  "engine": "jmeter",
+  "evidence": [
+    {
+      "capturedAt": "2026-12-18T19:33:43.142Z",
+      "id": "ev-scr-4bdef0267ba3",
+      "path": "artifacts/mock-shop-jmeter/scripts/jmeter/v1/jrn-browse-and-discover-50152d9b.wl-jmeter-load.jmx",
+      "sha256": "09e3e416167d4d38e5628373a3ff4083fd0ac7180ebf1b3813ca26d38e9988de",
+      "source": "p5-jmeter-compiler",
+      "summary": "Compiled deterministic jmeter script \"jrn-browse-and-discover-50152d9b.wl-jmeter-load.jmx\" (09e3e416167d)",
+      "type": "artifact_file"
+    }
+  ],
+  "fileName": "jrn-browse-and-discover-50152d9b.wl-jmeter-load.jmx",
+  "filePath": "artifacts/mock-shop-jmeter/scripts/jmeter/v1/jrn-browse-and-discover-50152d9b.wl-jmeter-load.jmx",
+  "generatedAt": "2026-12-18T19:33:43.142Z",
+  "id": "scr-jmeter-4bdef0267ba3",
+  "journeyId": "jrn-browse-and-discover-50152d9b",
+  "schemaVersion": "1.0.0",
+  "sha256": "09e3e416167d4d38e5628373a3ff4083fd0ac7180ebf1b3813ca26d38e9988de",
+  "version": "v1",
+  "workloadId": "wl-jmeter-load"
+}

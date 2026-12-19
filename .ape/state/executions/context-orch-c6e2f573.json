@@ -1,0 +1,214 @@
+{
+  "applicationId": "demo-shop",
+  "createdAt": "2026-12-18T11:00:19.263Z",
+  "evidence": [
+    {
+      "capturedAt": "2026-12-18T11:00:21.460Z",
+      "id": "ev-htrace-69746fe305",
+      "source": "live-http-explorer",
+      "sourceAgentId": "live-discovery-agent",
+      "sourceTaskId": "plan-20f86bf3-task-1",
+      "summary": "LiveHttpExplorer visited 1 pages, sent 1 safe GET requests, discovered 0 forms and 0 endpoints (10 blocked, 1 redacted)",
+      "type": "http_observation"
+    },
+    {
+      "capturedAt": "2026-12-18T11:00:22.628Z",
+      "id": "ev-authprof-demo-shop-7dc73feb",
+      "source": "auth-traffic-observer",
+      "sourceAgentId": "live-auth-intelligence-agent",
+      "sourceTaskId": "plan-20f86bf3-replan-1-1",
+      "summary": "Analyzed 2 sanitized auth observation(s): primary=httponly_cookie, tokens=5, protectedEndpoints=0",
+      "type": "analysis_note"
+    },
+    {
+      "capturedAt": "2026-12-18T11:00:22.724Z",
+      "id": "ev-auth-file-plan-20f86bf3-replan-1-1",
+      "path": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\demo-shop\\auth\\auth-profile.json",
+      "source": "live-auth-intelligence-agent",
+      "sourceAgentId": "live-auth-intelligence-agent",
+      "sourceTaskId": "plan-20f86bf3-replan-1-1",
+      "summary": "Persisted sanitized AuthenticationProfile to C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\demo-shop\\auth\\auth-profile.json",
+      "type": "artifact_file"
+    }
+  ],
+  "facts": {
+    "app:demo-shop::endpointCount": {
+      "competingClaims": [],
+      "confidence": 0.92,
+      "evidenceIds": [
+        "ev-htrace-69746fe305"
+      ],
+      "history": [],
+      "key": "app:demo-shop::endpointCount",
+      "provenance": {
+        "attempt": 1,
+        "contextVersion": 2,
+        "recordedAt": "2026-12-18T11:00:21.867Z",
+        "sourceAgentId": "live-discovery-agent",
+        "sourceTaskId": "plan-20f86bf3-task-1",
+        "sourceType": "task_result"
+      },
+      "status": "observed",
+      "value": 0
+    },
+    "app:demo-shop::primaryAuthMechanism": {
+      "competingClaims": [],
+      "confidence": 0.9,
+      "evidenceIds": [
+        "ev-authprof-demo-shop-7dc73feb",
+        "ev-auth-file-plan-20f86bf3-replan-1-1"
+      ],
+      "history": [],
+      "key": "app:demo-shop::primaryAuthMechanism",
+      "provenance": {
+        "attempt": 1,
+        "contextVersion": 3,
+        "recordedAt": "2026-12-18T11:00:22.883Z",
+        "sourceAgentId": "live-auth-intelligence-agent",
+        "sourceTaskId": "plan-20f86bf3-replan-1-1",
+        "sourceType": "task_result"
+      },
+      "status": "observed",
+      "value": "httponly_cookie"
+    }
+  },
+  "findings": [
+    {
+      "confidence": 0.92,
+      "finding": {
+        "attribute": "endpointCount",
+        "category": "application-discovery",
+        "details": {
+          "authSignalsDetected": true,
+          "formsDiscovered": 0,
+          "pagesVisited": 1
+        },
+        "id": "find-disc-plan-20f86bf3-task-1",
+        "severity": "info",
+        "subject": "app:demo-shop",
+        "summary": "Discovered 0 endpoint(s) and 1 page(s) for \"demo-shop\"",
+        "value": 0
+      },
+      "provenance": {
+        "attempt": 1,
+        "contextVersion": 2,
+        "recordedAt": "2026-12-18T11:00:21.867Z",
+        "sourceAgentId": "live-discovery-agent",
+        "sourceTaskId": "plan-20f86bf3-task-1",
+        "sourceType": "task_result"
+      }
+    },
+    {
+      "confidence": 0.9,
+      "finding": {
+        "attribute": "primaryAuthMechanism",
+        "category": "authentication-intelligence",
+        "details": {
+          "credentialProfileAvailable": null,
+          "detectedMechanisms": [
+            "cookie_session",
+            "httponly_cookie"
+          ],
+          "missingCredentialKeys": [],
+          "profileId": "authprof-demo-shop-7dc73feb"
+        },
+        "id": "find-auth-plan-20f86bf3-replan-1-1",
+        "severity": "info",
+        "subject": "app:demo-shop",
+        "summary": "Primary auth mechanism \"httponly_cookie\" (5 token(s), 0 protected endpoint(s))",
+        "value": "httponly_cookie"
+      },
+      "provenance": {
+        "attempt": 1,
+        "contextVersion": 3,
+        "recordedAt": "2026-12-18T11:00:22.883Z",
+        "sourceAgentId": "live-auth-intelligence-agent",
+        "sourceTaskId": "plan-20f86bf3-replan-1-1",
+        "sourceType": "task_result"
+      }
+    }
+  ],
+  "orchestrationId": "orch-c6e2f573",
+  "parentObjective": "Explore application \"demo-shop\" (https://qa01-web.rethinkbhbeta.com/Healthcare) in read-only mode",
+  "quarantinedEvidence": [],
+  "relevantMemory": [
+    {
+      "applicationId": "demo-shop",
+      "category": "applications",
+      "confidence": 0.65,
+      "id": "auth-profile-demo-shop",
+      "tags": [
+        "auth-profile",
+        "none"
+      ],
+      "title": "Authentication Profile (demo-shop)",
+      "updatedAt": "2026-12-18T10:59:50.347Z"
+    }
+  ],
+  "revisionHistory": [
+    {
+      "provenance": {
+        "contextVersion": 1,
+        "recordedAt": "2026-12-18T11:00:19.263Z",
+        "sourceAgentId": "orchestrator",
+        "sourceType": "objective"
+      },
+      "summary": "Initialized context for objective with 1 relevant memory summary item(s)",
+      "version": 1
+    },
+    {
+      "provenance": {
+        "attempt": 1,
+        "contextVersion": 2,
+        "recordedAt": "2026-12-18T11:00:21.867Z",
+        "sourceAgentId": "live-discovery-agent",
+        "sourceTaskId": "plan-20f86bf3-task-1",
+        "sourceType": "task_result"
+      },
+      "summary": "Enriched from task \"plan-20f86bf3-task-1\" (1 finding(s), 1 evidence ref(s))",
+      "version": 2
+    },
+    {
+      "provenance": {
+        "attempt": 1,
+        "contextVersion": 3,
+        "recordedAt": "2026-12-18T11:00:22.883Z",
+        "sourceAgentId": "live-auth-intelligence-agent",
+        "sourceTaskId": "plan-20f86bf3-replan-1-1",
+        "sourceType": "task_result"
+      },
+      "summary": "Enriched from task \"plan-20f86bf3-replan-1-1\" (1 finding(s), 2 evidence ref(s))",
+      "version": 3
+    }
+  ],
+  "schemaVersion": "1.0.0",
+  "taskOutputs": {
+    "plan-20f86bf3-replan-1-1": {
+      "applicationId": "demo-shop",
+      "authEndpoints": {},
+      "credentialAvailability": null,
+      "detectedMechanisms": [
+        "cookie_session",
+        "httponly_cookie"
+      ],
+      "memoryRecordId": "auth-profile-demo-shop",
+      "primaryMechanism": "httponly_cookie",
+      "profileFilePath": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\demo-shop\\auth\\auth-profile.json",
+      "profileId": "authprof-demo-shop-7dc73feb",
+      "protectedEndpointCount": 0,
+      "tokenCount": "[REDACTED]"
+    },
+    "plan-20f86bf3-task-1": {
+      "applicationId": "demo-shop",
+      "authObservationsCount": 1,
+      "authSignalsDetected": true,
+      "bundleFile": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\demo-shop\\discovery\\discovery-bundle.json",
+      "endpointsCount": 0,
+      "endpointsFile": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\demo-shop\\discovery\\endpoint-inventory.json",
+      "formsDiscovered": 0,
+      "pagesVisited": 1
+    }
+  },
+  "updatedAt": "2026-12-18T11:00:22.883Z",
+  "version": 3
+}

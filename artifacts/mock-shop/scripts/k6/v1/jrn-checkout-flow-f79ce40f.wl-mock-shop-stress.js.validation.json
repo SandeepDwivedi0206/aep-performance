@@ -1,0 +1,14 @@
+{
+  "correlationCompletenessPassed": true,
+  "engine": "k6",
+  "errors": [],
+  "filePath": "artifacts/mock-shop/scripts/k6/v1/jrn-checkout-flow-f79ce40f.wl-mock-shop-stress.js",
+  "schemaVersion": "1.0.0",
+  "scriptId": "scr-k6-5f9fe6a36ce9",
+  "secretScanPassed": true,
+  "sha256Verified": true,
+  "staticAnalysisPassed": true,
+  "valid": true,
+  "validatedAt": "2026-12-18T18:33:32.671Z",
+  "warnings": []
+}

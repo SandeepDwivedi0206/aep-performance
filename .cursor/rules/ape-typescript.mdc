@@ -1,0 +1,24 @@
+---
+description: Strict TypeScript, Zod validation, structured logging, and testing standards
+globs: "**/*.ts"
+alwaysApply: false
+---
+
+# APE TypeScript & Engineering Standards
+
+1. **Strict TypeScript**
+   - Maintain `strict: true`, `noUncheckedIndexedAccess: true`, and `noImplicitOverride: true`.
+   - Never use `any` or unsafe type assertions (`as unknown as T`) to bypass validation.
+   - Use explicit ESM `.js` extensions on relative imports (`NodeNext` module resolution).
+
+2. **Mandatory Zod Validation at Boundaries**
+   - Every persisted file (`.ape/memory/`, `.ape/state/`, `.ape/config.json`, `config/`) and external input must be validated with Zod both **before** writing and **after** reading.
+   - Include `schemaVersion` on all persisted records.
+
+3. **Structured Error Handling & Logging**
+   - Throw typed subclasses of `ApeError` (`ValidationError`, `StorageCorruptionError`, `InvalidStateTransitionError`, `PolicyViolationError`, `LockAcquisitionError`, `EntityNotFoundError`).
+   - Use `StructuredLogger` rather than `console.log` inside library packages (`packages/*`).
+
+4. **Test-First Discipline**
+   - Write unit and integration tests in `tests/` using Vitest before or alongside implementation.
+   - Verify edge cases: invalid state transitions, corrupted JSON, concurrent writes, and policy rejections.

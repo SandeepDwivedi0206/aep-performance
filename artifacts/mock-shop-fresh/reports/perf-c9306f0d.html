@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>APE Performance Report — mock-shop-fresh (run-68339d2d)</title>
+  <style>
+    :root { --bg:#f5f7fb; --card:#fff; --text:#0f172a; --muted:#526074; --border:#dfe5ee; --accent:#2563eb; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .wrap { max-width:1040px; margin:0 auto; padding:28px 20px 64px; }
+    header { background:#0f172a; color:#f8fafc; border-radius:16px; padding:32px; margin-bottom:24px; }
+    header h1 { margin:0 0 8px; font-size:1.75rem; }
+    header p { margin:0; color:#cbd5e1; }
+    .pills { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; font-size:.84rem; }
+    .pills span { background:rgba(255,255,255,.12); padding:4px 12px; border-radius:999px; }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-bottom:22px; }
+    .kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; }
+    .kpi .lbl { font-size:.78rem; text-transform:uppercase; color:var(--muted); letter-spacing:.04em; }
+    .kpi .val { font-size:1.55rem; font-weight:700; margin:4px 0; }
+    .kpi .sub { font-size:.84rem; color:var(--muted); }
+    section.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px 26px; margin-bottom:20px; }
+    section.card h2 { margin:0 0 6px; font-size:1.25rem; }
+    .lead { margin:0 0 14px; color:var(--muted); font-size:.94rem; }
+    .muted { color:var(--muted); font-size:.9rem; }
+    .tag { display:inline-block; padding:2px 9px; border-radius:999px; font-size:.76rem; font-weight:600; }
+    .tag.pass { background:#dcfce7; color:#166534; }
+    .tag.fail { background:#fee2e2; color:#991b1b; }
+    .tag.warn { background:#fef3c7; color:#92400e; }
+    .tag.info { background:#e0e7ff; color:#3730a3; }
+    .bar-row { display:grid; grid-template-columns:140px 1fr 90px; align-items:center; gap:12px; margin-bottom:10px; font-size:.9rem; }
+    .bar-track { height:14px; background:#e6ebf2; border-radius:7px; overflow:hidden; }
+    .bar-fill { height:100%; border-radius:7px; }
+    .bar-val { text-align:right; font-weight:600; font-variant-numeric:tabular-nums; }
+    .callout { border-left:4px solid var(--accent); background:#eff6ff; border-radius:8px; padding:12px 16px; margin:12px 0; font-size:.92rem; }
+    .mermaid-box { background:#fbfcfe; border:1px solid var(--border); border-radius:10px; padding:16px; overflow-x:auto; }
+    code { background:#eef2f7; padding:1px 6px; border-radius:4px; font-size:.86em; }
+    ul { margin:8px 0 0; padding-left:20px; }
+    li { margin-bottom:8px; }
+    footer { text-align:center; color:var(--muted); font-size:.84rem; margin-top:28px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Performance Engineering Report — mock-shop-fresh</h1>
+    <p>Plain-English, evidence-backed summary for execution <code>run-68339d2d</code> generated automatically by APE.</p>
+    <div class="pills">
+      <span>Report ID: perf-c9306f0d</span>
+      <span>Generated: 2026-12-18T19:00:16.981Z</span>
+      <span>SLA Verdict: PASS</span>
+      <span>Saturation: NO</span>
+    </div>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="lbl">SLA Verdict</div>
+      <div class="val"><span class="tag pass">PASS</span></div>
+      <div class="sub">Bottlenecks flagged: 1</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Median Latency (p50)</div>
+      <div class="val">282.51 ms</div>
+      <div class="sub">Half of all requests finished faster</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Tail Latency (p95)</div>
+      <div class="val">493.31 ms</div>
+      <div class="sub">95 of 100 requests finished within this time</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Observed Throughput</div>
+      <div class="val">6.78 rps</div>
+      <div class="sub">Est. max: 13.74 rps (50.66% headroom)</div>
+    </div>
+  </div>
+
+  <section class="card">
+    <h2>1. Latency Breakdown (How Fast It Felt)</h2>
+    <p class="lead">Percentiles show what typical shoppers (p50) and the slowest 5% or 1% of shoppers (p95/p99) experienced.</p>
+    <div class="bar-row"><div>p50 (Median)</div><div class="bar-track"><div class="bar-fill" style="width:54.9%;background:#3b82f6"></div></div><div class="bar-val">282.51 ms</div></div>
+    <div class="bar-row"><div>p90</div><div class="bar-track"><div class="bar-fill" style="width:90.2%;background:#0d9488"></div></div><div class="bar-val">464.1 ms</div></div>
+    <div class="bar-row"><div>p95</div><div class="bar-track"><div class="bar-fill" style="width:95.9%;background:#f59e0b"></div></div><div class="bar-val">493.31 ms</div></div>
+    <div class="bar-row"><div>p99</div><div class="bar-track"><div class="bar-fill" style="width:99.4%;background:#ef4444"></div></div><div class="bar-val">511.39 ms</div></div>
+    <div class="bar-row"><div>Max</div><div class="bar-track"><div class="bar-fill" style="width:100.0%;background:#7c3aed"></div></div><div class="bar-val">514.65 ms</div></div>
+  </section>
+
+  <section class="card">
+    <h2>2. Capacity &amp; Headroom</h2>
+    <p class="lead">Observed throughput compared with APE's extrapolated knee-of-curve and maximum sustainable throughput.</p>
+    <div class="bar-row"><div>Observed RPS</div><div class="bar-track"><div class="bar-fill" style="width:49.3%;background:#2563eb"></div></div><div class="bar-val">6.78 rps</div></div>
+    <div class="bar-row"><div>Knee of Curve</div><div class="bar-track"><div class="bar-fill" style="width:75.0%;background:#f59e0b"></div></div><div class="bar-val">10.31 rps</div></div>
+    <div class="bar-row"><div>Est. Max RPS</div><div class="bar-track"><div class="bar-fill" style="width:100.0%;background:#16a34a"></div></div><div class="bar-val">13.74 rps</div></div>
+    <p class="muted">Forecast (+3 runs): p95 493.31 ms, error rate 0%, throughput 6.78 rps.</p>
+  </section>
+
+  <section class="card">
+    <h2>3. Measured Facts &amp; Statistical Inferences</h2>
+    <p class="lead">APE separates directly observed facts from calculated inferences.</p>
+    <ul>
+        <li><strong>fact-p95:</strong> Observed p95 response latency was 493.31ms across 106 requests. <code>ev-run-run-68339d2d</code></li>
+        <li><strong>fact-err:</strong> Observed HTTP error rate was 0% (0 failed requests). <code>ev-run-run-68339d2d</code></li>
+        <li><strong>fact-rps:</strong> Observed aggregate throughput was 6.78 requests/sec. <code>ev-run-run-68339d2d</code></li>
+    </ul>
+    <h3 style="margin:18px 0 6px;font-size:1rem;">Statistical Inferences</h3>
+    <ul>
+        <li><strong>inf-capacity:</strong> Estimated maximum sustainable throughput is ~13.74 rps with knee-of-curve near 10.31 rps (50.66% headroom). <span class="muted">(method: utilization-headroom-extrapolation, confidence: 0.65)</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>4. Bottleneck Hypotheses &amp; Recommendations</h2>
+    <div class="callout">Hypotheses are inferred from observed telemetry and are NOT confirmed root causes until verified via controlled profiling or instrumentation.</div>
+    <ul>
+        <li><strong>hyp-bn-ep-1</strong> <span class="tag warn">unverified_hypothesis · conf 0.62</span><br/>Observed endpoint_latency_tail on step-1 may indicate upstream contention, throttling, or inefficient request handling.<br/><span class="muted">Verification required: Correlate application traces and error logs for step-1 during run run-68339d2d.</span></li>
+    </ul>
+    <h3 style="margin:18px 0 6px;font-size:1rem;">Evidence-Backed Recommendations</h3>
+    <ul>
+        <li><span class="tag info">MEDIUM</span> <strong>Investigate endpoint_latency_tail on step-1:</strong> Inspect traces, upstream timeouts, and resource limits for step-1. <span class="muted">(Expected impact: Stabilize error rate and reduce tail response times.)</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>5. Execution &amp; Analysis Workflow</h2>
+    <div class="mermaid-box">
+      <div class="mermaid">
+flowchart LR
+    A["Target: mock-shop-fresh"] --> B["Run: run-68339d2d"]
+    B --> C["Metrics Parsed<br/>p95=493.31ms · 6.78 rps"]
+    C --> D["APE Intelligence<br/>SLA: PASS · Bottlenecks: 1"]
+    D --> E["Artifacts Saved<br/>JSON + Markdown + HTML"]
+      </div>
+    </div>
+  </section>
+  
+
+  <footer>Generated automatically by APE (Agentic Performance Engineering Framework) &bull; Local-First Report</footer>
+</div>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true, theme: 'neutral', securityLevel: 'loose' });
+</script>
+</body>
+</html>

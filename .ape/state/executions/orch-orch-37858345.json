@@ -1,0 +1,21 @@
+{
+  "applicationId": "demo-shop",
+  "completedAt": "2026-12-18T10:58:20.175Z",
+  "completionSummary": "Orchestration failed: 1 task(s) failed (plan-eda17e2b-task-1).",
+  "conflictIds": [],
+  "contextVersion": 1,
+  "environment": "local",
+  "extraAllowedDomains": [
+    "qa01-web.rethinkbhbeta.com"
+  ],
+  "id": "orch-37858345",
+  "objective": "Analyze authentication flows and token lifecycles for \"demo-shop\"",
+  "pendingApprovalTaskIds": [],
+  "planId": "plan-eda17e2b",
+  "replanCount": 0,
+  "schemaVersion": "1.0.0",
+  "startedAt": "2026-12-18T10:58:19.871Z",
+  "status": "failed",
+  "targetUrl": "https://qa01-web.rethinkbhbeta.com/Healthcare#/Login",
+  "updatedAt": "2026-12-18T10:58:20.175Z"
+}

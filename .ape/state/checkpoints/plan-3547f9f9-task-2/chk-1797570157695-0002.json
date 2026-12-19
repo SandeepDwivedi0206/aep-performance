@@ -1,0 +1,13 @@
+{
+  "agentId": "app-surface-inspector",
+  "attempt": 1,
+  "createdAt": "2026-12-18T05:02:37.707Z",
+  "id": "chk-1797570157695-0002",
+  "progressPercent": 100,
+  "schemaVersion": "1.0.0",
+  "state": {
+    "memoryRecordId": "surface-plan-3547f9f9-task-2"
+  },
+  "stepName": "persisted-surface-memory",
+  "taskId": "plan-3547f9f9-task-2"
+}

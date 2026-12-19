@@ -1,0 +1,20 @@
+{
+  "applicationId": "qa01",
+  "baseUrl": "https://qa01-web.rethinkbhbeta.com/Healthcare#/Login",
+  "discoveredFrom": [
+    "live-http-explorer"
+  ],
+  "endpoints": [],
+  "environment": "local",
+  "evidence": [
+    {
+      "capturedAt": "2026-12-18T11:11:54.115Z",
+      "id": "ev-htrace-851d670e17",
+      "source": "live-http-explorer",
+      "summary": "LiveHttpExplorer visited 1 pages, sent 1 safe GET requests, discovered 0 forms and 0 endpoints (10 blocked, 1 redacted)",
+      "type": "http_observation"
+    }
+  ],
+  "generatedAt": "2026-12-18T11:11:54.118Z",
+  "schemaVersion": "1.0.0"
+}

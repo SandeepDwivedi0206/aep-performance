@@ -1,0 +1,18 @@
+{
+  "applicationId": "qa01",
+  "blockedTaskIds": [],
+  "completedAt": "2026-12-18T11:11:40.530Z",
+  "completedTaskIds": [
+    "plan-d34f04ad-task-1",
+    "plan-d34f04ad-replan-1-1"
+  ],
+  "failedTaskIds": [],
+  "id": "exec-plan-d34f04ad-156daa",
+  "objective": "Explore application \"qa01\" (https://qa01-web.rethinkbhbeta.com/Healthcare#/Login) in read-only mode",
+  "orchestrationId": "orch-7b1118fc",
+  "planId": "plan-d34f04ad",
+  "replanCount": 1,
+  "schemaVersion": "1.0.0",
+  "startedAt": "2026-12-18T11:11:37.749Z",
+  "status": "completed"
+}

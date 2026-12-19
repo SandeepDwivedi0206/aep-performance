@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MockShop Performance Test Report: Detailed Walkthrough</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #526074;
+      --border: #dfe5ee;
+      --accent: #2563eb;
+      --pass-bg: #dcfce7;
+      --pass-text: #166534;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --fail-bg: #fee2e2;
+      --fail-text: #991b1b;
+      --c-perf: #2563eb;
+      --c-load: #0d9488;
+      --c-stress: #d97706;
+      --c-spike: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.62;
+      font-size: 16px;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 72px; }
+    header.hero {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 16px;
+      padding: 34px 32px;
+    }
+    header.hero h1 { margin: 0 0 10px; font-size: 1.9rem; letter-spacing: -0.02em; }
+    header.hero p { margin: 0; color: #cbd5e1; max-width: 820px; }
+    .facts {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px;
+    }
+    .facts span {
+      background: rgba(255,255,255,0.1); border-radius: 999px;
+      padding: 5px 12px; font-size: 0.85rem; color: #e2e8f0;
+    }
+    nav.toc {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px 24px; margin: 22px 0;
+    }
+    nav.toc h2 { margin: 0 0 10px; font-size: 1rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    nav.toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 32px; }
+    nav.toc li { margin-bottom: 4px; }
+    nav.toc a { color: var(--accent); text-decoration: none; }
+    nav.toc a:hover { text-decoration: underline; }
+    section.card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 26px 28px; margin-bottom: 22px;
+    }
+    section.card h2 { margin: 0 0 6px; font-size: 1.36rem; letter-spacing: -0.01em; }
+    section.card h3 { margin: 26px 0 8px; font-size: 1.05rem; }
+    .lead { margin: 0 0 16px; color: var(--muted); }
+    p { margin: 0 0 12px; }
+    ul.plain, ol.plain { margin: 6px 0 12px; padding-left: 22px; }
+    ul.plain li, ol.plain li { margin-bottom: 6px; }
+    code {
+      background: #eef2f7; padding: 1px 6px; border-radius: 5px;
+      font-size: 0.86em; font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    .callout {
+      border-left: 4px solid var(--accent); background: #eff6ff;
+      border-radius: 8px; padding: 14px 18px; margin: 14px 0;
+    }
+    .callout.warn { border-left-color: #d97706; background: #fffbeb; }
+    .callout.good { border-left-color: #16a34a; background: #f0fdf4; }
+    .callout strong:first-child { display: block; margin-bottom: 4px; }
+    .kpis {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px; margin: 16px 0 6px;
+    }
+    .kpi {
+      border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; background: #fbfcfe;
+    }
+    .kpi .label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .value { font-size: 1.6rem; font-weight: 700; margin: 4px 0 2px; }
+    .kpi .note { font-size: 0.86rem; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 10px 0 6px; }
+    th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; font-weight: 600; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    .tag {
+      display: inline-block; font-size: 0.76rem; font-weight: 600;
+      padding: 2px 9px; border-radius: 999px; white-space: nowrap;
+    }
+    .tag.pass { background: var(--pass-bg); color: var(--pass-text); }
+    .tag.warn { background: var(--warn-bg); color: var(--warn-text); }
+    .tag.fail { background: var(--fail-bg); color: var(--fail-text); }
+    .tag.info { background: #e0e7ff; color: #3730a3; }
+    .glossary dt { font-weight: 600; margin-top: 12px; }
+    .glossary dd { margin: 3px 0 0 0; color: #334155; }
+    .suite-head {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px;
+    }
+    .swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+    .bar-row { display: grid; grid-template-columns: 170px 1fr 92px; align-items: center; gap: 12px; margin-bottom: 9px; font-size: 0.9rem; }
+    .bar-row .lbl { color: var(--muted); }
+    .bar-track { height: 14px; background: #e6ebf2; border-radius: 7px; overflow: hidden; position: relative; }
+    .bar-fill { height: 100%; border-radius: 7px; }
+    .bar-val { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .figure { margin: 14px 0 4px; }
+    .figure svg { width: 100%; height: auto; display: block; background: #fbfcfe; border: 1px solid var(--border); border-radius: 10px; }
+    .figure figcaption { font-size: 0.84rem; color: var(--muted); margin-top: 6px; }
+    .flow {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 14px 0;
+    }
+    .flow .step {
+      border: 1px solid var(--border); border-radius: 10px; padding: 12px; background: #fbfcfe; font-size: 0.9rem;
+    }
+    .flow .step b { display: block; margin-bottom: 2px; }
+    .flow .step .sub { color: var(--muted); font-size: 0.82rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .mini {
+      border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; background: #fbfcfe;
+    }
+    .mini h4 { margin: 0 0 6px; font-size: 0.98rem; }
+    .mini p { margin: 0; font-size: 0.92rem; color: #334155; }
+    .mermaid-box {
+      background: #fbfcfe; border: 1px solid var(--border); border-radius: 10px;
+      padding: 18px; margin: 14px 0; overflow-x: auto;
+    }
+    .mermaid { text-align: center; }
+    .chart-legend {
+      display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.84rem; color: var(--muted);
+      margin: 8px 0 4px;
+    }
+    .chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    footer { text-align: center; color: var(--muted); font-size: 0.84rem; margin-top: 30px; }
+    @media (max-width: 640px) {
+      nav.toc ol { columns: 1; }
+      .bar-row { grid-template-columns: 110px 1fr 74px; }
+      section.card { padding: 20px 18px; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>MockShop Performance Test Report: Detailed Walkthrough</h1>
+    <p>
+      This report explains, in plain language, what we tested on the MockShop website, how each test was built,
+      what every number means, what the results do and do not prove, and what to do next.
+      Every number comes from real <strong>k6 v2.4.0</strong> runs executed by APE against a local mock site.
+    </p>
+    <div class="facts">
+      <span>Target: http://127.0.0.1:4100</span>
+      <span>Load generator: k6 v2.4.0 (real binary)</span>
+      <span>Journey: Browse &amp; Discover</span>
+      <span>Four suites: Performance, Load, Stress, Spike</span>
+      <span>Simulated backend latency: 20&times; baseline</span>
+      <span>Overall verdict: all SLAs passed</span>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Table of contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#summary">The short version</a></li>
+      <li><a href="#glossary">Glossary: what the terms mean</a></li>
+      <li><a href="#system">The system under test</a></li>
+      <li><a href="#how">How the load is generated</a></li>
+      <li><a href="#suites">The four test suites in detail</a></li>
+      <li><a href="#compare">Side-by-side comparison</a></li>
+      <li><a href="#latency">Reading the latency numbers</a></li>
+      <li><a href="#capacity">Throughput and capacity</a></li>
+      <li><a href="#findings">Findings and the one flagged hypothesis</a></li>
+      <li><a href="#history">Run history and problems we hit</a></li>
+      <li><a href="#limits">What this does NOT prove</a></li>
+      <li><a href="#next">Recommended next steps</a></li>
+      <li><a href="#evidence">Evidence and file locations</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1 -->
+  <section class="card" id="summary">
+    <h2>1. The short version</h2>
+    <p class="lead">If you read nothing else, read this section.</p>
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="label">Requests sent</div>
+        <div class="value">1,658</div>
+        <div class="note">52 + 250 + 716 + 640 across the four suites</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Failed requests</div>
+        <div class="value">0</div>
+        <div class="note">Every request returned the expected HTTP status</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Peak throughput</div>
+        <div class="value">42.71 /s</div>
+        <div class="note">Requests per second during the spike suite</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Slowest p95</div>
+        <div class="value">488 ms</div>
+        <div class="note">95 of every 100 requests finished within this time (stress suite)</div>
+      </div>
+    </div>
+
+    <h3>What we did</h3>
+    <p>
+      We ran a simulated shopper (a "virtual user") through a two-step browsing journey on MockShop:
+      load the product catalog, then open one product's detail page. We repeated that journey with
+      increasing numbers of virtual users in four different patterns, so we could see how the site behaves
+      on a quiet afternoon, during busy hours, under heavy sustained traffic, and during a sudden surge.
+    </p>
+
+    <h3>What we found</h3>
+    <ul class="plain">
+      <li>Every suite passed its response-time targets and none of the 1,658 requests failed.</li>
+      <li>Response times stayed almost flat as traffic grew from 5 to 60 virtual users. Median (p50) stayed between about 260 and 300 ms, and the 95th percentile (p95) between about 460 and 490 ms.</li>
+      <li>Throughput grew roughly in proportion to the number of virtual users, from 3.6 to 42.7 requests per second.</li>
+      <li>APE raised one low-confidence concern: the catalog request (step 1) showed a slightly wider spread of response times under the stress suite. It did not breach any target.</li>
+    </ul>
+
+    <div class="callout warn">
+      <strong>Important caveat</strong>
+      The backend is a deliberately simple mock. Its delays are simulated with timers, and no real database, cache, or payment system sits behind it.
+      These results prove that our test pipeline works end to end and give a sensible reference point. They do not tell you how a production MockShop would perform.
+      See <a href="#limits">section 11</a>.
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="card" id="glossary">
+    <h2>2. Glossary: what the terms mean</h2>
+    <p class="lead">Performance reports are full of jargon. Here is every term used in this document.</p>
+    <dl class="glossary">
+      <dt>Virtual user (VU)</dt>
+      <dd>One simulated shopper that runs the journey again and again. Ten VUs means ten shoppers acting at the same time.</dd>
+      <dt>Iteration</dt>
+      <dd>One full pass of the journey by one virtual user: load the catalog, pause, open a product, pause.</dd>
+      <dt>Request</dt>
+      <dd>One HTTP call from a virtual user to the website, such as "give me the product list".</dd>
+      <dt>Ramp-up / ramp-down</dt>
+      <dd>The period where the number of virtual users climbs from zero to the target, and later falls back to zero. This avoids an unrealistic instant crowd.</dd>
+      <dt>Hold (steady state)</dt>
+      <dd>The period where the number of virtual users stays at the target. This is where most measurements are taken.</dd>
+      <dt>Think time</dt>
+      <dd>The pause a real shopper would take between clicks. Our journey pauses for one second after each step.</dd>
+      <dt>Latency (response time)</dt>
+      <dd>How long a single request takes from send to fully received. Lower is better.</dd>
+      <dt>p50 (median)</dt>
+      <dd>Half of requests were faster than this value, and half were slower. It describes a typical experience.</dd>
+      <dt>p95</dt>
+      <dd>95 out of every 100 requests were faster than this value. It captures the slower experience that some users will have.</dd>
+      <dt>p99</dt>
+      <dd>99 out of every 100 requests were faster than this value. It shows the worst occasional delays.</dd>
+      <dt>Max</dt>
+      <dd>The single slowest request in the run. It is useful but noisy, because one outlier sets it.</dd>
+      <dt>Throughput (requests per second, RPS)</dt>
+      <dd>How many requests the site handled each second on average during the run.</dd>
+      <dt>Error rate</dt>
+      <dd>The share of requests that failed, either with an unexpected HTTP status or a timeout. Here, "failed" means the check did not pass.</dd>
+      <dt>Threshold / SLA target</dt>
+      <dd>A pass-or-fail rule such as "p95 must stay under 500 ms". A suite passes only if every rule holds.</dd>
+      <dt>Verdict</dt>
+      <dd><span class="tag pass">PASS</span> means all thresholds held. <span class="tag warn">PASS with bottleneck</span> means the thresholds held but APE flagged something worth investigating.</dd>
+      <dt>Bottleneck hypothesis</dt>
+      <dd>APE's suggested explanation for an unusual pattern. It is a hypothesis, not a confirmed cause, until someone verifies it with traces or logs.</dd>
+      <dt>Confidence</dt>
+      <dd>How strongly APE believes a hypothesis or estimate, on a scale from 0 to 1. A value of 0.62 means "plausible, needs checking".</dd>
+      <dt>Knee of the curve</dt>
+      <dd>The traffic level where response times start to rise noticeably faster than throughput grows. Beyond it, the site is working harder for each extra request.</dd>
+      <dt>Headroom</dt>
+      <dd>How much more traffic the site could take before reaching the estimated maximum, expressed as a percentage of that maximum.</dd>
+      <dt>Artifact</dt>
+      <dd>A file APE writes and never edits, such as a run record, a report, or a script. Every claim in this report points to one.</dd>
+    </dl>
+  </section>
+
+  <!-- 3 -->
+  <section class="card" id="system">
+    <h2>3. The system under test</h2>
+    <p class="lead">MockShop is a small Node.js web server that imitates an online store. It runs on your own machine at <code>http://127.0.0.1:4100</code>.</p>
+
+    <h3>What the server exposes</h3>
+    <table>
+      <thead>
+        <tr><th>Endpoint</th><th>What a shopper does with it</th><th>Used in this report?</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>GET /</code></td><td>Loads the storefront page (HTML with catalog, search, sign-in, and cart buttons).</td><td>No, not in the load scripts</td></tr>
+        <tr><td><code>GET /api/products</code></td><td>Returns the product catalog as JSON. Supports <code>?q=</code> search and <code>?category=</code> filters.</td><td><strong>Yes: step 1</strong></td></tr>
+        <tr><td><code>GET /api/products/{id}</code></td><td>Returns one product's details (name, category, price, stock).</td><td><strong>Yes: step 2</strong></td></tr>
+        <tr><td><code>POST /api/auth/login</code></td><td>Issues a session token for the demo shopper.</td><td>No, not in these suites</td></tr>
+        <tr><td><code>GET /api/cart</code>, <code>POST /api/cart/items</code></td><td>Reads and adds to the shopping cart (requires login).</td><td>No, only in the first checkout script, which did not run successfully</td></tr>
+        <tr><td><code>POST /api/checkout</code></td><td>Turns the cart into an order.</td><td>No, only in the first checkout script, which did not run successfully</td></tr>
+        <tr><td><code>GET /health</code></td><td>Liveness check that reports whether the server is running.</td><td>No</td></tr>
+      </tbody>
+    </table>
+
+    <h3>The 20&times; latency setting</h3>
+    <p>
+      Each MockShop endpoint waits for a random simulated delay before replying. For example, the product list waits 5 to 25 ms at the default setting.
+      For this round we set <code>MOCK_LATENCY_FACTOR=20</code>, which multiplies those delays by 20 so the product list takes roughly 100 to 500 ms.
+      The purpose is to make the site feel like a real, moderately slow backend, so the thresholds and percentiles mean something.
+      The health check is not slowed, so monitoring still sees a healthy server.
+    </p>
+
+    <h3>The journey being tested: "Browse and Discover"</h3>
+    <p>APE built this journey automatically from the site's OpenAPI description and discovery data. Each virtual user does the following, once per iteration:</p>
+    <div class="mermaid-box">
+      <div class="mermaid">
+sequenceDiagram
+    autonumber
+    participant VU as Virtual User (k6)
+    participant API as MockShop (127.0.0.1:4100)
+    VU->>API: GET /api/products (step-1)
+    API-->>VU: 200 OK { items: [{ id: "prod-101", ... }] }
+    Note over VU: Extract vars.id = items[0].id<br/>Check status == 200 &amp; id present<br/>Think time: sleep(1s)
+    VU->>API: GET /api/products/prod-101 (step-2)
+    API-->>VU: 200 OK { id: "prod-101", price: 149.99, ... }
+    Note over VU: Check status == 200<br/>Think time: sleep(1s)
+      </div>
+    </div>
+    <div class="flow" role="list">
+      <div class="step" role="listitem"><b>Step 1: Browse catalog</b><span class="sub">GET /api/products. Reads the first product's ID from the reply.</span></div>
+      <div class="step" role="listitem"><b>Think time</b><span class="sub">Pauses 1 second, like a shopper reading the list.</span></div>
+      <div class="step" role="listitem"><b>Step 2: View detail</b><span class="sub">GET /api/products/{id} using the ID captured in step 1.</span></div>
+      <div class="step" role="listitem"><b>Think time</b><span class="sub">Pauses 1 second, then the iteration starts again.</span></div>
+    </div>
+    <p>
+      Step 2 depends on step 1. The script takes the first product ID from the catalog reply and uses it in the detail request.
+      This is called <em>correlation</em>, and it means the test follows the same path a real shopper would, rather than hitting a fixed URL.
+      The scripts also check that each reply has the expected status code (200) and that an ID was actually extracted.
+    </p>
+  </section>
+
+  <!-- 4 -->
+  <section class="card" id="how">
+    <h2>4. How the load is generated</h2>
+    <p class="lead">Understanding this section makes the throughput numbers easy to read.</p>
+
+    <h3>Closed-loop virtual users</h3>
+    <p>
+      Every virtual user waits for a reply before sending the next request. Each user also pauses between steps.
+      That makes the test a <em>closed-loop</em> model: more users generate more requests, but each user can only go as fast as its own cycle allows.
+    </p>
+    <p>A useful rule of thumb follows directly from that design:</p>
+    <div class="callout">
+      <strong>Rule of thumb</strong>
+      Requests per second ≈ (number of virtual users × requests per iteration) ÷ (think time + response time per iteration)
+    </div>
+    <p>
+      The journey makes 2 requests per iteration and has 2 seconds of deliberate pauses. Response times add roughly half a second to each cycle.
+      So a single user completes about one iteration every 2.5 to 3 seconds, which is about 0.35 iterations per second.
+      That explains why throughput is close to 0.65 to 0.7 requests per second per user in every suite, and why throughput scales with the number of users.
+    </p>
+
+    <h3>Why this matters</h3>
+    <ul class="plain">
+      <li>The pauses mean the test does not hammer the server as fast as possible. It imitates shoppers who read and click.</li>
+      <li>If response times rose sharply, the throughput per user would drop. In our runs it stayed steady, which tells us the server did not get noticeably slower as load grew.</li>
+      <li>In the stress suite the cycle was a bit longer than the simple math predicts. A likely reason is that k6 and MockShop share the same computer, so they compete for CPU. APE did not measure this directly.</li>
+    </ul>
+  </section>
+
+  <!-- 5 -->
+  <section class="card" id="suites">
+    <h2>5. The four test suites in detail</h2>
+    <p class="lead">
+      Each suite answers a different business question. The charts below show the number of active virtual users over time
+      on the same vertical scale (0 to 60 users), so the four suites can be compared visually.
+    </p>
+
+    <!-- Performance -->
+    <div id="perf">
+      <div class="suite-head">
+        <h3 style="margin:0;"><span class="swatch" style="background:var(--c-perf)"></span> Performance baseline</h3>
+        <span class="tag pass">PASS</span>
+      </div>
+      <p><strong>Question it answers:</strong> How does the site feel to a handful of ordinary shoppers?</p>
+      <p><strong>Run:</strong> <code>run-64e33940</code> &bull; <strong>Workload:</strong> <code>wl-mock-shop-performance</code></p>
+      <p><strong>Shape:</strong> ramp to 5 users over 3 s, hold for 10 s, ramp down over 2 s (15 s total).</p>
+      <figure class="figure">
+        <svg viewBox="0 0 600 170" role="img" aria-label="Performance suite: users ramp from 0 to 5 over 3 seconds, hold for 10 seconds, then ramp down over 2 seconds.">
+          <line x1="40" y1="140" x2="570" y2="140" stroke="#94a3b8" stroke-width="1"/>
+          <line x1="40" y1="20" x2="40" y2="140" stroke="#94a3b8" stroke-width="1"/>
+          <line x1="40" y1="20" x2="570" y2="20" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+          <text x="32" y="24" font-size="11" fill="#526074" text-anchor="end">60</text>
+          <text x="32" y="144" font-size="11" fill="#526074" text-anchor="end">0</text>
+          <polygon points="40,140 144,130 491,130 560,140 560,140 40,140" fill="#dbeafe" opacity="0.8"/>
+          <polyline points="40,140 144,130 491,130 560,140" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+          <text x="144" y="122" font-size="11" fill="#1e3a8a" text-anchor="middle">5 users</text>
+          <text x="40" y="158" font-size="11" fill="#526074">0 s</text>
+          <text x="560" y="158" font-size="11" fill="#526074" text-anchor="end">15 s</text>
+          <text x="300" y="158" font-size="11" fill="#526074" text-anchor="middle">Time</text>
+        </svg>
+        <figcaption>Virtual users over time (shared scale: 0 to 60 users).</figcaption>
+      </figure>
+      <table>
+        <thead><tr><th>Requests</th><th class="num">Errors</th><th class="num">Throughput</th><th class="num">p50</th><th class="num">p95</th><th class="num">p99</th><th class="num">Max</th></tr></thead>
+        <tbody><tr><td>52</td><td class="num">0 (0%)</td><td class="num">3.57 req/s</td><td class="num">301.9 ms</td><td class="num">462.1 ms</td><td class="num">503.5 ms</td><td class="num">503.5 ms</td></tr></tbody>
+      </table>
+      <p><strong>What it means:</strong> With five shoppers, a typical request took about 0.3 seconds and nearly every request finished within half a second. The site was comfortably within its targets. This is the reference point for the other suites.</p>
+      <p><strong>Targets:</strong> p95 under 500 ms and p99 under 1,000 ms. Observed p95 was 462 ms and p99 was 504 ms, so both held.</p>
+      <p class="muted" style="color:var(--muted)">Reports: <code>perf-ade95e7f</code> (analysis and report), both in <code>artifacts/mock-shop/reports/</code>.</p>
+    </div>
+
+    <!-- Load -->
+    <div id="load" style="margin-top:26px;">
+      <div class="suite-head">
+        <h3 style="margin:0;"><span class="swatch" style="background:var(--c-load)"></span> Load test</h3>
+        <span class="tag pass">PASS</span>
+      </div>
+      <p><strong>Question it answers:</strong> Can the site handle a realistic busy period, with a steady crowd for a sustained time?</p>
+      <p><strong>Run:</strong> <code>run-9930bd1c</code> &bull; <strong>Workload:</strong> <code>wl-mock-shop-load</code></p>
+      <p><strong>Shape:</strong> ramp to 15 users over 5 s, hold for 15 s, ramp down over 5 s (25 s total).</p>
+      <figure class="figure">
+        <svg viewBox="0 0 600 170" role="img" aria-label="Load suite: users ramp from 0 to 15 over 5 seconds, hold for 15 seconds, then ramp down over 5 seconds.">
+          <line x1="40" y1="140" x2="570" y2="140" stroke="#94a3b8" stroke-width="1"/>
+          <line x1="40" y1="20" x2="40" y2="140" stroke="#94a3b8" stroke-width="1"/>
+          <line x1="40" y1="20" x2="570" y2="20" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+          <text x="32" y="24" font-size="11" fill="#526074" text-anchor="end">60</text>
+          <text x="32" y="144" font-size="11" fill="#526074" text-anchor="end">0</text>
+          <polygon points="40,140 144,110 456,110 560,140" fill="#ccfbf1" opacity="0.8"/>
+          <polyline points="40,140 144,110 456,110 560,140" fill="none" stroke="#0d9488" stroke-width="2.5"/>
+          <text x="300" y="102" font-size="11" fill="#115e59" text-anchor="middle">15 users</text>
+          <text x="40" y="158" font-size="11" fill="#526074">0 s</text>
+          <text x="560" y="158" font-size="11" fill="#526074" text-anchor="end">25 s</text>
+          <text x="300" y="158" font-size="11" fill="#526074" text-anchor="middle">Time</text>
+        </svg>
+        <figcaption>Virtual users over time (shared scale: 0 to 60 users).</figcaption>
+      </figure>
+      <table>
+        <thead><tr><th>Requests</th><th class="num">Errors</th><th class="num">Throughput</th><th class="num">p50</th><th class="num">p95</th><th class="num">p99</th><th class="num">Max</th></tr></thead>
+        <tbody><tr><td>250</td><td class="num">0 (0%)</td><td class="num">9.94 req/s</td><td class="num">282.6 ms</td><td class="num">473.8 ms</td><td class="num">507.9 ms</td><td class="num">513.3 ms</td></tr></tbody>
+      </table>
+      <p><strong>What it means:</strong> Tripling the crowd from five to fifteen users nearly tripled throughput (3.57 to 9.94 req/s), and typical response times were essentially unchanged. The site stayed steady over a sustained 15-second busy window with no errors.</p>
+      <p><strong>Targets:</strong> p95 under 800 ms and p99 under 1,500 ms. Observed p95 was 474 ms and p99 was 508 ms, so both held with room to spare.</p>
+      <p style="color:var(--muted)">Reports: <code>perf-40ee31cb</code> (analysis <code>perf-a21a6768</code>).</p>
+    </div>
+
+    <!-- Stress -->
+    <div id="stress" style="margin-top:26px;">
+      <div class="suite-head">
+        <h3 style="margin:0;"><span class="swatch" style="background:var(--c-stress)"></span> Stress test</h3>
+        <span class="tag warn">PASS with 1 bottleneck flag</span>
+      </div>
+      <p><strong>Question it answers:</strong> Where does the site start to strain when pushed hard and held there?</p>
+      <p><strong>Run:</strong> <code>run-cd42d1eb</code> &bull; <strong>Workload:</strong> <code>wl-mock-shop-stress</code></p>
+      <p><strong>Shape:</strong> ramp to 40 users over 8 s, hold for 15 s, ramp down over 5 s (28 s total).</p>
+      <figure class="figure">
+        <svg viewBox="0 0 600 170" role="img" aria-label="Stress suite: users ramp from 0 to 40 over 8 seconds, hold for 15 seconds, then ramp down over 5 seconds.">
+          <line x1="40" y1="140" x2="570" y2="140" stroke="#94a3b8" stroke-width="1"/>
+          <line x1="40" y1="20" x2="40" y2="140" stroke="#94a3b8" stroke-width="1"/>
+          <line x1="40" y1="20" x2="570" y2="20" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+          <text x="32" y="24" font-size="11" fill="#526074" text-anchor="end">60</text>
+          <text x="32" y="144" font-size="11" fill="#526074" text-anchor="end">0</text>
+          <polygon points="40,140 189,60 467,60 560,140" fill="#fef3c7" opacity="0.9"/>
+          <polyline points="40,140 189,60 467,60 560,140" fill="none" stroke="#d97706" stroke-width="2.5"/>
+          <text x="328" y="52" font-size="11" fill="#92400e" text-anchor="middle">40 users</text>
+          <text x="40" y="158" font-size="11" fill="#526074">0 s</text>
+          <text x="560" y="158" font-size="11" fill="#526074" text-anchor="end">28 s</text>
+          <text x="300" y="158" font-size="11" fill="#526074" text-anchor="middle">Time</text>
+        </svg>
+        <figcaption>Virtual users over time (shared scale: 0 to 60 users).</figcaption>
+      </figure>
+      <table>
+        <thead><tr><th>Requests</th><th class="num">Errors</th><th class="num">Throughput</th><th class="num">p50</th><th class="num">p95</th><th class="num">p99</th><th class="num">Max</th></tr></thead>
+        <tbody><tr><td>716</td><td class="num">0 (0%)</td><td class="num">25.91 req/s</td><td class="num">261.0 ms</td><td class="num">488.0 ms</td><td class="num">510.4 ms</td><td class="num">517.6 ms</td></tr></tbody>
+      </table>
+      <p><strong>What it means:</strong> At forty concurrent shoppers, the site served about 26 requests per second with no failures. Median response time was actually slightly lower than in the baseline, so nothing slowed down under this load. The only thing APE flagged was step 1 (the catalog request), whose p95 (488 ms) sat well above its median (261 ms). APE raised a low-confidence hypothesis about that gap (section 9).</p>
+      <p><strong>Targets:</strong> p95 under 1,500 ms and p99 under 3,000 ms. Observed p95 was 488 ms and p99 was 510 ms, far inside the limits.</p>
+      <p style="color:var(--muted)">Reports: <code>perf-b834cef9</code>, analysis <code>perf-6f881b49</code> (contains the bottleneck flag).</p>
+    </div>
+
+    <!-- Spike -->
+    <div id="spike" style="margin-top:26px;">
+      <div class="suite-head">
+        <h3 style="margin:0;"><span class="swatch" style="background:var(--c-spike)"></span> Spike test</h3>
+        <span class="tag pass">PASS</span>
+      </div>
+      <p><strong>Question it answers:</strong> What happens when traffic jumps suddenly, like a flash sale or a link shared on social media?</p>
+      <p><strong>Run:</strong> <code>run-f3177aee</code> &bull; <strong>Workload:</strong> <code>wl-mock-shop-spike</code></p>
+      <p><strong>Shape:</strong> jump to 60 users within 2 s, hold for 10 s, ramp down over 2 s (14 s total).</p>
+      <figure class="figure">
+        <svg viewBox="0 0 600 170" role="img" aria-label="Spike suite: users jump from 0 to 60 within 2 seconds, hold for 10 seconds, then ramp down over 2 seconds.">
+          <line x1="40" y1="140" x2="570" y2="140" stroke="#94a3b8" stroke-width="1"/>
+          <line x1="40" y1="20" x2="40" y2="140" stroke="#94a3b8" stroke-width="1"/>
+          <line x1="40" y1="20" x2="570" y2="20" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+          <text x="32" y="24" font-size="11" fill="#526074" text-anchor="end">60</text>
+          <text x="32" y="144" font-size="11" fill="#526074" text-anchor="end">0</text>
+          <polygon points="40,140 114,20 486,20 560,140" fill="#fee2e2" opacity="0.9"/>
+          <polyline points="40,140 114,20 486,20 560,140" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+          <text x="300" y="14" font-size="11" fill="#991b1b" text-anchor="middle">60 users</text>
+          <text x="40" y="158" font-size="11" fill="#526074">0 s</text>
+          <text x="560" y="158" font-size="11" fill="#526074" text-anchor="end">14 s</text>
+          <text x="300" y="158" font-size="11" fill="#526074" text-anchor="middle">Time</text>
+        </svg>
+        <figcaption>Virtual users over time (shared scale: 0 to 60 users).</figcaption>
+      </figure>
+      <table>
+        <thead><tr><th>Requests</th><th class="num">Errors</th><th class="num">Throughput</th><th class="num">p50</th><th class="num">p95</th><th class="num">p99</th><th class="num">Max</th></tr></thead>
+        <tbody><tr><td>640</td><td class="num">0 (0%)</td><td class="num">42.71 req/s</td><td class="num">264.6 ms</td><td class="num">466.0 ms</td><td class="num">508.8 ms</td><td class="num">512.7 ms</td></tr></tbody>
+      </table>
+      <p><strong>What it means:</strong> The sudden jump from zero to sixty users caused no failures and no visible slowdown. The site reached its highest throughput of the day here, roughly 43 requests per second. Note the test is short (14 seconds), so it shows how the site copes with an abrupt surge, not how it behaves over a long event.</p>
+      <p><strong>Targets:</strong> p95 under 2,000 ms and p99 under 4,000 ms. Observed p95 was 466 ms and p99 was 509 ms.</p>
+      <p style="color:var(--muted)">Reports: <code>perf-697b0314</code> (analysis <code>perf-b61e9622</code>).</p>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="card" id="compare">
+    <h2>6. Side-by-side comparison</h2>
+    <p class="lead">All values measured by real k6 v2.4.0 runs against <code>http://127.0.0.1:4100</code>.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Suite</th><th>Run</th><th class="num">Users</th><th class="num">Duration</th><th class="num">Requests</th>
+          <th class="num">Errors</th><th class="num">Req/s</th><th class="num">p50</th><th class="num">p95</th><th class="num">p99</th><th>Verdict</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Performance</strong></td><td><code>run-64e33940</code></td><td class="num">5</td><td class="num">15 s</td><td class="num">52</td><td class="num">0</td><td class="num">3.57</td><td class="num">301.9</td><td class="num">462.1</td><td class="num">503.5</td><td><span class="tag pass">PASS</span></td></tr>
+        <tr><td><strong>Load</strong></td><td><code>run-9930bd1c</code></td><td class="num">15</td><td class="num">25 s</td><td class="num">250</td><td class="num">0</td><td class="num">9.94</td><td class="num">282.6</td><td class="num">473.8</td><td class="num">507.9</td><td><span class="tag pass">PASS</span></td></tr>
+        <tr><td><strong>Stress</strong></td><td><code>run-cd42d1eb</code></td><td class="num">40</td><td class="num">28 s</td><td class="num">716</td><td class="num">0</td><td class="num">25.91</td><td class="num">261.0</td><td class="num">488.0</td><td class="num">510.4</td><td><span class="tag warn">PASS, 1 flag</span></td></tr>
+        <tr><td><strong>Spike</strong></td><td><code>run-f3177aee</code></td><td class="num">60</td><td class="num">14 s</td><td class="num">640</td><td class="num">0</td><td class="num">42.71</td><td class="num">264.6</td><td class="num">466.0</td><td class="num">508.8</td><td><span class="tag pass">PASS</span></td></tr>
+      </tbody>
+    </table>
+    <p style="color:var(--muted)">All latency values are in milliseconds.</p>
+  </section>
+
+  <!-- 7 -->
+  <section class="card" id="latency">
+    <h2>7. Reading the latency numbers</h2>
+    <p class="lead">Averages hide problems. Percentiles show what real shoppers experience.</p>
+
+    <div class="grid-2">
+      <div class="mini">
+        <h4>Why not just use the average?</h4>
+        <p>
+          If nine requests take 100 ms and one takes 5 seconds, the average is about 590 ms. That number describes nobody's experience.
+          The median (100 ms) describes most shoppers, and the p95 or p99 describes the unlucky few. Percentiles are the standard for this reason.
+        </p>
+      </div>
+      <div class="mini">
+        <h4>Why is p99 close to the max?</h4>
+        <p>
+          The p99 and max values are within about 10 ms of each other in every suite. That suggests the slowest requests cluster around the same
+          range (roughly 500 ms), rather than one freak outlier. The mock's simulated delay for the product list is capped at about 500 ms by design (25 ms × 20), so the tail is bounded.
+        </p>
+      </div>
+    </div>
+
+    <h3>Median (p50): a typical shopper</h3>
+    <div class="bar-row"><div class="lbl">Performance (5 users)</div><div class="bar-track"><div class="bar-fill" style="width:50.3%;background:#3b82f6"></div></div><div class="bar-val">301.9 ms</div></div>
+    <div class="bar-row"><div class="lbl">Load (15 users)</div><div class="bar-track"><div class="bar-fill" style="width:47.1%;background:#3b82f6"></div></div><div class="bar-val">282.6 ms</div></div>
+    <div class="bar-row"><div class="lbl">Stress (40 users)</div><div class="bar-track"><div class="bar-fill" style="width:43.5%;background:#3b82f6"></div></div><div class="bar-val">261.0 ms</div></div>
+    <div class="bar-row"><div class="lbl">Spike (60 users)</div><div class="bar-track"><div class="bar-fill" style="width:44.1%;background:#3b82f6"></div></div><div class="bar-val">264.6 ms</div></div>
+    <p class="lead" style="margin-top:6px;">Scale: 0 to 600 ms. Median times were flat or slightly lower at higher user counts.</p>
+
+    <h3>95th percentile (p95): the slower experience</h3>
+    <div class="bar-row"><div class="lbl">Performance</div><div class="bar-track"><div class="bar-fill" style="width:77.0%;background:#f59e0b"></div></div><div class="bar-val">462.1 ms</div></div>
+    <div class="bar-row"><div class="lbl">Load</div><div class="bar-track"><div class="bar-fill" style="width:79.0%;background:#f59e0b"></div></div><div class="bar-val">473.8 ms</div></div>
+    <div class="bar-row"><div class="lbl">Stress</div><div class="bar-track"><div class="bar-fill" style="width:81.3%;background:#f59e0b"></div></div><div class="bar-val">488.0 ms</div></div>
+    <div class="bar-row"><div class="lbl">Spike</div><div class="bar-track"><div class="bar-fill" style="width:77.7%;background:#f59e0b"></div></div><div class="bar-val">466.0 ms</div></div>
+    <p class="lead" style="margin-top:6px;">Scale: 0 to 600 ms. Stress was the highest p95, by about 25 ms over the baseline. That is a small difference.</p>
+
+    <h3>Targets versus results</h3>
+    <table>
+      <thead><tr><th>Suite</th><th>p95 target</th><th class="num">p95 observed</th><th>p99 target</th><th class="num">p99 observed</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>Performance</td><td>&lt; 500 ms</td><td class="num">462.1 ms</td><td>&lt; 1,000 ms</td><td class="num">503.5 ms</td><td><span class="tag pass">Met</span></td></tr>
+        <tr><td>Load</td><td>&lt; 800 ms</td><td class="num">473.8 ms</td><td>&lt; 1,500 ms</td><td class="num">507.9 ms</td><td><span class="tag pass">Met</span></td></tr>
+        <tr><td>Stress</td><td>&lt; 1,500 ms</td><td class="num">488.0 ms</td><td>&lt; 3,000 ms</td><td class="num">510.4 ms</td><td><span class="tag pass">Met</span></td></tr>
+        <tr><td>Spike</td><td>&lt; 2,000 ms</td><td class="num">466.0 ms</td><td>&lt; 4,000 ms</td><td class="num">508.8 ms</td><td><span class="tag pass">Met</span></td></tr>
+      </tbody>
+    </table>
+    <p style="color:var(--muted)">The targets are the limits written into each workload model when it was created. They were chosen by hand for this exercise, not taken from a business requirement.</p>
+
+    <h3>Grouped Percentile Comparison (p50 vs. p95 vs. p99 vs. Max)</h3>
+    <div class="chart-legend">
+      <span><i class="swatch" style="background:#3b82f6"></i> p50 (Median)</span>
+      <span><i class="swatch" style="background:#f59e0b"></i> p95</span>
+      <span><i class="swatch" style="background:#ef4444"></i> p99</span>
+      <span><i class="swatch" style="background:#7c3aed"></i> Max</span>
+    </div>
+    <figure class="figure">
+      <svg viewBox="0 0 680 260" role="img" aria-label="Grouped bar chart comparing p50, p95, p99, and Max latency across Performance, Load, Stress, and Spike suites.">
+        <line x1="56" y1="215" x2="650" y2="215" stroke="#94a3b8" stroke-width="1"/>
+        <line x1="56" y1="25" x2="56" y2="215" stroke="#94a3b8" stroke-width="1"/>
+        <!-- Horizontal grid lines (0 to 600ms, height=190px => 0.3167px/ms) -->
+        <line x1="56" y1="152" x2="650" y2="152" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+        <line x1="56" y1="88" x2="650" y2="88" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+        <line x1="56" y1="25" x2="650" y2="25" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+        <text x="48" y="219" font-size="11" fill="#526074" text-anchor="end">0 ms</text>
+        <text x="48" y="156" font-size="11" fill="#526074" text-anchor="end">200 ms</text>
+        <text x="48" y="92" font-size="11" fill="#526074" text-anchor="end">400 ms</text>
+        <text x="48" y="29" font-size="11" fill="#526074" text-anchor="end">600 ms</text>
+
+        <!-- Performance: 301.9, 462.1, 503.5, 503.5 -->
+        <rect x="86" y="119" width="22" height="96" rx="3" fill="#3b82f6"/>
+        <rect x="112" y="69" width="22" height="146" rx="3" fill="#f59e0b"/>
+        <rect x="138" y="56" width="22" height="159" rx="3" fill="#ef4444"/>
+        <rect x="164" y="56" width="22" height="159" rx="3" fill="#7c3aed"/>
+        <text x="136" y="236" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">Performance</text>
+
+        <!-- Load: 282.6, 473.8, 507.9, 513.3 -->
+        <rect x="232" y="126" width="22" height="89" rx="3" fill="#3b82f6"/>
+        <rect x="258" y="65" width="22" height="150" rx="3" fill="#f59e0b"/>
+        <rect x="284" y="54" width="22" height="161" rx="3" fill="#ef4444"/>
+        <rect x="310" y="52" width="22" height="163" rx="3" fill="#7c3aed"/>
+        <text x="282" y="236" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">Load</text>
+
+        <!-- Stress: 261.0, 488.0, 510.4, 517.6 -->
+        <rect x="378" y="132" width="22" height="83" rx="3" fill="#3b82f6"/>
+        <rect x="404" y="60" width="22" height="155" rx="3" fill="#f59e0b"/>
+        <rect x="430" y="53" width="22" height="162" rx="3" fill="#ef4444"/>
+        <rect x="456" y="51" width="22" height="164" rx="3" fill="#7c3aed"/>
+        <text x="428" y="236" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">Stress</text>
+
+        <!-- Spike: 264.6, 466.0, 508.8, 512.7 -->
+        <rect x="524" y="131" width="22" height="84" rx="3" fill="#3b82f6"/>
+        <rect x="550" y="67" width="22" height="148" rx="3" fill="#f59e0b"/>
+        <rect x="576" y="54" width="22" height="161" rx="3" fill="#ef4444"/>
+        <rect x="602" y="53" width="22" height="162" rx="3" fill="#7c3aed"/>
+        <text x="574" y="236" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="600">Spike</text>
+      </svg>
+      <figcaption>All four suites show nearly identical percentile profiles: p50 around ~260–302 ms and p95/p99/max tightly bounded around 462–518 ms.</figcaption>
+    </figure>
+  </section>
+
+  <!-- 8 -->
+  <section class="card" id="capacity">
+    <h2>8. Throughput and capacity</h2>
+    <p class="lead">How much traffic could the site take, and how close were we to its limit?</p>
+
+    <h3>Observed throughput by suite (requests per second)</h3>
+    <div class="bar-row"><div class="lbl">Performance (5 users)</div><div class="bar-track"><div class="bar-fill" style="width:7.1%;background:#2563eb"></div></div><div class="bar-val">3.57</div></div>
+    <div class="bar-row"><div class="lbl">Load (15 users)</div><div class="bar-track"><div class="bar-fill" style="width:19.9%;background:#0d9488"></div></div><div class="bar-val">9.94</div></div>
+    <div class="bar-row"><div class="lbl">Stress (40 users)</div><div class="bar-track"><div class="bar-fill" style="width:51.8%;background:#d97706"></div></div><div class="bar-val">25.91</div></div>
+    <div class="bar-row"><div class="lbl">Spike (60 users)</div><div class="bar-track"><div class="bar-fill" style="width:85.4%;background:#dc2626"></div></div><div class="bar-val">42.71</div></div>
+    <p class="lead" style="margin-top:6px;">Scale: 0 to 50 requests per second.</p>
+
+    <h3>Scaling Curve: Virtual Users vs. Throughput (RPS)</h3>
+    <figure class="figure">
+      <svg viewBox="0 0 680 240" role="img" aria-label="Line chart showing linear scaling from 5 VUs (3.57 RPS) to 60 VUs (42.71 RPS).">
+        <line x1="60" y1="195" x2="640" y2="195" stroke="#94a3b8" stroke-width="1"/>
+        <line x1="60" y1="25" x2="60" y2="195" stroke="#94a3b8" stroke-width="1"/>
+        <!-- Y grid (0..50 RPS, 3.4px/RPS) -->
+        <line x1="60" y1="127" x2="640" y2="127" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+        <line x1="60" y1="59" x2="640" y2="59" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+        <line x1="60" y1="25" x2="640" y2="25" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+        <text x="52" y="199" font-size="11" fill="#526074" text-anchor="end">0</text>
+        <text x="52" y="131" font-size="11" fill="#526074" text-anchor="end">20</text>
+        <text x="52" y="63" font-size="11" fill="#526074" text-anchor="end">40</text>
+        <text x="52" y="29" font-size="11" fill="#526074" text-anchor="end">50 RPS</text>
+
+        <!-- X axis (0..65 VUs, 8.92px/VU) -->
+        <!-- Points: (5, 3.57) -> (105, 183); (15, 9.94) -> (194, 161); (40, 25.91) -> (417, 107); (60, 42.71) -> (595, 50) -->
+        <polyline points="105,183 194,161 417,107 595,50" fill="none" stroke="#2563eb" stroke-width="3"/>
+        <circle cx="105" cy="183" r="5.5" fill="#2563eb"/>
+        <circle cx="194" cy="161" r="5.5" fill="#0d9488"/>
+        <circle cx="417" cy="107" r="5.5" fill="#d97706"/>
+        <circle cx="595" cy="50" r="5.5" fill="#dc2626"/>
+
+        <text x="105" y="172" font-size="11" fill="#0f172a" text-anchor="middle">3.57</text>
+        <text x="194" y="150" font-size="11" fill="#0f172a" text-anchor="middle">9.94</text>
+        <text x="417" y="96" font-size="11" fill="#0f172a" text-anchor="middle">25.91</text>
+        <text x="595" y="39" font-size="11" fill="#0f172a" text-anchor="middle">42.71</text>
+
+        <text x="105" y="214" font-size="11" fill="#526074" text-anchor="middle">5 VUs</text>
+        <text x="194" y="214" font-size="11" fill="#526074" text-anchor="middle">15 VUs</text>
+        <text x="417" y="214" font-size="11" fill="#526074" text-anchor="middle">40 VUs</text>
+        <text x="595" y="214" font-size="11" fill="#526074" text-anchor="middle">60 VUs</text>
+      </svg>
+      <figcaption>Throughput scaled nearly linearly with virtual users — no plateau or collapse appeared up to 60 VUs.</figcaption>
+    </figure>
+
+    <h3>What APE estimated</h3>
+    <table>
+      <thead><tr><th>Suite</th><th class="num">Observed</th><th class="num">Knee of curve</th><th class="num">Estimated max</th><th class="num">Headroom</th><th class="num">Confidence</th></tr></thead>
+      <tbody>
+        <tr><td>Performance</td><td class="num">3.57 /s</td><td class="num">5.79 /s</td><td class="num">7.72 /s</td><td class="num">53.7%</td><td class="num">n/a in report</td></tr>
+        <tr><td>Load</td><td class="num">9.94 /s</td><td class="num">15.73 /s</td><td class="num">20.97 /s</td><td class="num">52.6%</td><td class="num">n/a in report</td></tr>
+        <tr><td>Stress</td><td class="num">25.91 /s</td><td class="num">39.83 /s</td><td class="num">53.10 /s</td><td class="num">51.2%</td><td class="num">0.65</td></tr>
+        <tr><td>Spike</td><td class="num">42.71 /s</td><td class="num">68.74 /s</td><td class="num">91.65 /s</td><td class="num">53.4%</td><td class="num">0.65</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout warn">
+      <strong>Read the capacity numbers with care</strong>
+      APE's "estimated maximum" is an extrapolation from the observed throughput and latency. It is not a measured ceiling.
+      The mock never ran out of capacity during these runs (latency did not climb as users rose), so the true limit is unknown.
+      Treat the figures as "the site had at least this much headroom in these tests", not as a promise about production.
+    </div>
+
+    <p><strong>Headroom</strong> is the share of the estimated maximum that is still unused. Stress at 51% means the site could theoretically absorb about twice the stress load before reaching the estimate. The exact wording matters: this is headroom under a simulated model, not measured saturation.</p>
+  </section>
+
+  <!-- 9 -->
+  <section class="card" id="findings">
+    <h2>9. Findings and the one flagged hypothesis</h2>
+    <p class="lead">APE separates three kinds of statements. Keep them apart when you read this section.</p>
+    <ul class="plain">
+      <li><strong>Measured facts</strong>: directly observed numbers, such as "p95 was 487.98 ms across 716 requests".</li>
+      <li><strong>Inferences</strong>: calculated conclusions, such as capacity estimates, with a stated method and confidence.</li>
+      <li><strong>Hypotheses</strong>: possible explanations that still need proof.</li>
+    </ul>
+
+    <h3>Measured facts (all four suites)</h3>
+    <ul class="plain">
+      <li>Zero failed requests in 1,658 calls.</li>
+      <li>Throughput increased from 3.57 to 42.71 requests per second as users rose from 5 to 60.</li>
+      <li>p95 stayed between 462 and 488 ms in all four suites.</li>
+    </ul>
+
+    <h3>The flagged hypothesis: <code>hyp-bn-ep-1</code></h3>
+    <div class="callout">
+      <strong>What APE said</strong>
+      "Observed endpoint_latency_tail on step-1 may indicate upstream contention, throttling, or inefficient request handling." Status: <em>unverified hypothesis</em>, confidence 0.62.
+    </div>
+    <p><strong>Where it came from:</strong> In the stress run, step 1 (<code>GET /api/products</code>) had a p95 of 488 ms while the median was 261 ms. APE treats a wide gap like that as a "tail latency" signal and suggests looking for a cause.</p>
+    <p><strong>How to read it:</strong> The gap is real, but the absolute values are small compared with the 1,500 ms target. The hypothesis is not a breach or an error. It is a prompt to check, not a diagnosis. Possible causes include the mock's random delay range, the Node.js timer scheduling, or k6 competing with the server for CPU on the same machine.</p>
+    <p><strong>How to confirm or rule it out:</strong> Run the stress suite again with the server on a separate machine, or capture server-side timings for <code>/api/products</code>. If the gap disappears, the cause was local contention rather than the application.</p>
+
+    <h3>Recommendation from APE</h3>
+    <p>APE recommended investigating step 1 with traces, upstream timeouts, and resource limits (medium priority, human approval required). Because this is a mock, that investigation would mainly tell us about the mock's design. Its real value comes when the same pipeline is pointed at a production-like service.</p>
+  </section>
+
+  <!-- 10 -->
+  <section class="card" id="history">
+    <h2>10. Run history and problems we hit</h2>
+    <p class="lead">A complete report also records what went wrong. Here is every run that matters, including the failures.</p>
+    <table>
+      <thead><tr><th>Run</th><th>What happened</th><th>Outcome</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><code>run-dfb214f6</code></td>
+          <td>First attempt at the performance suite using the v1 checkout script. k6 rejected the script because its group names contained <code>::</code>, which k6 v2 does not allow.</td>
+          <td><span class="tag fail">Failed</span></td>
+        </tr>
+        <tr>
+          <td>Fix</td>
+          <td>Changed the script generator in <code>packages/integrations/src/script-generation.ts</code> to use <code>/</code> instead of <code>::</code> in group names. Rebuilt the package and regenerated scripts as <code>v2</code>.</td>
+          <td><span class="tag info">Fixed</span></td>
+        </tr>
+        <tr>
+          <td><code>run-678a55e3</code></td>
+          <td>Stress suite with the default 30-second execution timeout. The suite needs 28 seconds plus shutdown time, so APE stopped it early.</td>
+          <td><span class="tag fail">Timed out</span></td>
+        </tr>
+        <tr>
+          <td><code>run-cd42d1eb</code></td>
+          <td>Same stress suite re-run with <code>--timeout-ms 60000</code>.</td>
+          <td><span class="tag pass">Completed</span></td>
+        </tr>
+        <tr>
+          <td><code>run-00f15ce2</code>, <code>run-c8b5458f</code>, <code>run-8a09f75d</code></td>
+          <td>Earlier runs that used APE's built-in local adapter instead of the k6 binary. Those results were identical across runs, so they probably did not reach the server at all.</td>
+          <td><span class="tag warn">Not comparable</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="callout good">
+      <strong>Why this matters</strong>
+      The four suites in section 5 are the only ones executed by the real k6 binary, so they are the only numbers in this report that should be compared with each other. The earlier runs should be ignored for performance conclusions.
+    </div>
+  </section>
+
+  <!-- 11 -->
+  <section class="card" id="limits">
+    <h2>11. What this does NOT prove</h2>
+    <p class="lead">Honesty about limits is what makes a performance report trustworthy.</p>
+    <ol class="plain">
+      <li><strong>The backend is a mock.</strong> Its latency comes from timers, not real work. A real catalog query, a database, a cache, or a payment gateway would change the picture entirely.</li>
+      <li><strong>No failure was injected.</strong> Zero errors reflects a healthy mock, not a resilient production system. We did not test timeouts, crashes, or dependency outages.</li>
+      <li><strong>The site never saturated.</strong> Latency stayed flat as users rose, so we did not find the real breaking point. The "estimated max" values are extrapolations.</li>
+      <li><strong>Only the browsing journey was tested under load.</strong> Login, cart, and checkout have not yet been exercised by a successful real k6 run. The first checkout script failed on a k6 naming rule (section 10).</li>
+      <li><strong>One run per suite.</strong> We have no repeat runs, so we cannot yet say how much results vary from one run to the next.</li>
+      <li><strong>Shared machine.</strong> The load generator and the server ran on the same computer. Under the stress and spike suites they competed for CPU, which can add noise.</li>
+      <li><strong>Short durations.</strong> The longest suite ran 28 seconds. Soak behaviour, such as memory growth over an hour, was not measured.</li>
+    </ol>
+  </section>
+
+  <!-- 12 -->
+  <section class="card" id="next">
+    <h2>12. Recommended next steps</h2>
+    <ol class="plain">
+      <li><strong>Save a baseline.</strong> Mark the performance suite (<code>run-64e33940</code>) as the reference. Future runs can then be compared against it with <code>ape baseline set</code> and <code>ape compare</code>.</li>
+      <li><strong>Check the step 1 tail.</strong> Repeat the stress suite on a separate machine or with server-side timing. Confirm or rule out the hypothesis.</li>
+      <li><strong>Test the full checkout journey under load.</strong> Add a login step and cart/checkout to the load script, so the write path is exercised, not just reads.</li>
+      <li><strong>Run longer and repeat.</strong> Use a soak test (for example 10 to 30 minutes) and at least three repeats per suite to measure variance.</li>
+      <li><strong>Add a failure test.</strong> Inject a slow or failing dependency to see whether the site degrades gracefully.</li>
+      <li><strong>Re-run with the fast setting.</strong> Set <code>MOCK_LATENCY_FACTOR=1</code> to see how the pipeline reports a much faster site, which is a useful sanity check.</li>
+    </ol>
+  </section>
+
+  <!-- 13 -->
+  <section class="card" id="evidence">
+    <h2>13. End-to-End APE Workflow &amp; Evidence Locations</h2>
+    <p class="lead">How APE orchestrated discovery, script generation, approval, execution, and reporting — plus every artifact path.</p>
+    <div class="mermaid-box">
+      <div class="mermaid">
+flowchart LR
+    A["MockShop Server<br/>127.0.0.1:4100<br/>(20x Latency)"] --> B["Discover &amp; Explore<br/>OpenAPI + ego-lite"]
+    B --> C["Journey IR<br/>Browse &amp; Discover"]
+    C --> D["4 Workloads<br/>Perf / Load / Stress / Spike"]
+    D --> E["k6 v2 Scripts<br/>Validated (SHA-256)"]
+    E --> F{"Policy Approval<br/>--approved-by operator"}
+    F -->|Approved| G["Local k6 v2.4.0<br/>1,658 Requests, 0% Err"]
+    G --> H["Analyze &amp; Report<br/>SLA PASS (4/4)"]
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>Item</th><th>Location</th></tr></thead>
+      <tbody>
+        <tr><td>Performance report</td><td><code>artifacts/mock-shop/reports/perf-ade95e7f.md</code> and <code>.json</code></td></tr>
+        <tr><td>Load report</td><td><code>artifacts/mock-shop/reports/perf-40ee31cb.md</code> and <code>.json</code></td></tr>
+        <tr><td>Stress report and analysis</td><td><code>artifacts/mock-shop/reports/perf-b834cef9.md</code>, analysis <code>perf-6f881b49.md</code></td></tr>
+        <tr><td>Spike report and analysis</td><td><code>artifacts/mock-shop/reports/perf-697b0314.md</code>, analysis <code>perf-b61e9622.md</code></td></tr>
+        <tr><td>Validated k6 scripts (v2)</td><td><code>artifacts/mock-shop/scripts/k6/v2/jrn-browse-and-discover-50152d9b.wl-mock-shop-*.js</code></td></tr>
+        <tr><td>Workload models</td><td><code>artifacts/mock-shop/workloads/wl-mock-shop-*.workload.json</code></td></tr>
+        <tr><td>Run records</td><td><code>artifacts/mock-shop/runs/&lt;run-id&gt;/</code></td></tr>
+        <tr><td>Executive summary</td><td><code>artifacts/mock-shop/reports/mock-shop-executive-report.html</code></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    Generated by APE (Agentic Performance Engineering Framework). Measurements from local k6 v2.4.0 against a simulated MockShop backend.
+  </footer>
+</div>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true, theme: 'neutral', securityLevel: 'loose' });
+</script>
+</body>
+</html>

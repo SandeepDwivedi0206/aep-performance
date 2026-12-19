@@ -1,0 +1,32 @@
+{
+  "applicationId": "demo-shop",
+  "category": "applications",
+  "checksum": "c8c9fd4c4c8ceb8eb4a94ec587ed5a25b74d7104e5cf60905384c691e419acac",
+  "confidence": 0.92,
+  "content": {
+    "applicationId": "demo-shop",
+    "baseUrl": "https://qa01-web.rethinkbhbeta.com/Healthcare",
+    "bundleFile": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\demo-shop\\discovery\\discovery-bundle.json",
+    "endpointsCount": 0,
+    "environment": "local",
+    "formsDiscovered": 0,
+    "pagesVisited": 1,
+    "primaryAuthStrategy": "cookie_session",
+    "sources": [
+      "live-http-explorer"
+    ]
+  },
+  "createdAt": "2026-12-18T11:00:21.582Z",
+  "format": "json",
+  "id": "live-discovery-demo-shop",
+  "schemaVersion": "1.0.0",
+  "sourceAgentId": "live-discovery-agent",
+  "sourceTaskId": "plan-20f86bf3-task-1",
+  "tags": [
+    "discovery",
+    "live-exploration",
+    "p10"
+  ],
+  "title": "Live Discovery Summary (demo-shop)",
+  "updatedAt": "2026-12-18T11:00:21.582Z"
+}

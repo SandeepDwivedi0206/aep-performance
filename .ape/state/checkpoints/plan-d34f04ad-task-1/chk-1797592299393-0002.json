@@ -1,0 +1,15 @@
+{
+  "agentId": "live-discovery-agent",
+  "attempt": 1,
+  "createdAt": "2026-12-18T11:11:39.399Z",
+  "id": "chk-1797592299393-0002",
+  "progressPercent": 85,
+  "schemaVersion": "1.0.0",
+  "state": {
+    "applicationId": "qa01",
+    "endpointsCount": 0,
+    "pagesVisited": 1
+  },
+  "stepName": "discovery-complete",
+  "taskId": "plan-d34f04ad-task-1"
+}

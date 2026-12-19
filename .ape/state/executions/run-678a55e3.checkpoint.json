@@ -1,0 +1,10 @@
+{
+  "note": "Local execution timed out after 30000ms",
+  "progressPct": 0,
+  "recordedAt": "2026-12-18T18:36:51.896Z",
+  "runId": "run-678a55e3",
+  "samplesObserved": 0,
+  "schemaVersion": "1.0.0",
+  "sequence": 3,
+  "status": "timed_out"
+}

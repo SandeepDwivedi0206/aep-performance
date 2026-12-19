@@ -1,0 +1,31 @@
+{
+  "applicationId": "mock-shop-fresh",
+  "category": "applications",
+  "checksum": "f337f107dca242068d9b8cbea55c9cc3915e51693b93648098a7db915b06720f",
+  "confidence": 0.92,
+  "content": {
+    "applicationId": "mock-shop-fresh",
+    "bundleArtifact": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\mock-shop-fresh\\discovery\\discovery-bundle.json",
+    "discoveredFrom": [
+      "openapi:examples/mock-ecommerce/openapi.json"
+    ],
+    "endpointCount": 7,
+    "environment": "local",
+    "primaryAuthStrategy": "none",
+    "redactedCount": 0,
+    "topologyEdges": 0,
+    "topologyNodes": 7
+  },
+  "createdAt": "2026-12-18T18:55:59.714Z",
+  "format": "json",
+  "id": "discovery-inventory-mock-shop-fresh",
+  "schemaVersion": "1.0.0",
+  "sourceAgentId": "p2-application-discovery-agent",
+  "tags": [
+    "discovery",
+    "local",
+    "p2"
+  ],
+  "title": "Discovery Summary: mock-shop-fresh (local)",
+  "updatedAt": "2026-12-18T19:26:19.335Z"
+}

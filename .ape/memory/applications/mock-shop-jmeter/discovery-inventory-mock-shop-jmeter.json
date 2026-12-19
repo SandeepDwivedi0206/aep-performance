@@ -1,0 +1,31 @@
+{
+  "applicationId": "mock-shop-jmeter",
+  "category": "applications",
+  "checksum": "b7f818d75f5ac4804380e249f535d97be91ae6b93a2f2dd9b0b2532f7b6b7ed0",
+  "confidence": 0.92,
+  "content": {
+    "applicationId": "mock-shop-jmeter",
+    "bundleArtifact": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\mock-shop-jmeter\\discovery\\discovery-bundle.json",
+    "discoveredFrom": [
+      "openapi:examples/mock-ecommerce/openapi.json"
+    ],
+    "endpointCount": 7,
+    "environment": "local",
+    "primaryAuthStrategy": "none",
+    "redactedCount": 0,
+    "topologyEdges": 0,
+    "topologyNodes": 7
+  },
+  "createdAt": "2026-12-18T19:33:39.305Z",
+  "format": "json",
+  "id": "discovery-inventory-mock-shop-jmeter",
+  "schemaVersion": "1.0.0",
+  "sourceAgentId": "p2-application-discovery-agent",
+  "tags": [
+    "discovery",
+    "local",
+    "p2"
+  ],
+  "title": "Discovery Summary: mock-shop-jmeter (local)",
+  "updatedAt": "2026-12-18T19:33:39.305Z"
+}

@@ -1,0 +1,391 @@
+{
+  "events": [
+    {
+      "details": {
+        "applicationId": "commerce-web",
+        "objective": "Discover checkout APIs and model user journey",
+        "targetUrl": null
+      },
+      "eventId": "evt-0001-5c3da3",
+      "orchestrationId": "orch-3c4bfa21",
+      "schemaVersion": "1.0.0",
+      "timestamp": "2026-12-18T05:02:36.737Z",
+      "type": "objective_received"
+    },
+    {
+      "details": {
+        "planId": "plan-3547f9f9",
+        "plannerId": "deterministic-dev-planner",
+        "taskCount": 5
+      },
+      "eventId": "evt-0002-faa286",
+      "orchestrationId": "orch-3c4bfa21",
+      "schemaVersion": "1.0.0",
+      "timestamp": "2026-12-18T05:02:36.846Z",
+      "type": "plan_created"
+    },
+    {
+      "details": {
+        "delegationDepth": 0,
+        "dependencies": [],
+        "priority": 8,
+        "requiredCapability": "finding-verification"
+      },
+      "eventId": "evt-0003-b905d0",
+      "orchestrationId": "orch-3c4bfa21",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-3547f9f9-task-1",
+      "timestamp": "2026-12-18T05:02:36.936Z",
+      "type": "task_created"
+    },
+    {
+      "details": {
+        "delegationDepth": 0,
+        "dependencies": [
+          "plan-3547f9f9-task-1"
+        ],
+        "priority": 7,
+        "requiredCapability": "app-surface-discovery"
+      },
+      "eventId": "evt-0004-0abce5",
+      "orchestrationId": "orch-3c4bfa21",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-3547f9f9-task-2",
+      "timestamp": "2026-12-18T05:02:37.014Z",
+      "type": "task_created"
+    },
+    {
+      "details": {
+        "delegationDepth": 0,
+        "dependencies": [
+          "plan-3547f9f9-task-2"
+        ],
+        "priority": 6,
+        "requiredCapability": "workflow-exploration"
+      },
+      "eventId": "evt-0005-fcaa34",
+      "orchestrationId": "orch-3c4bfa21",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-3547f9f9-task-3",
+      "timestamp": "2026-12-18T05:02:37.072Z",
+      "type": "task_created"
+    },
+    {
+      "details": {
+        "delegationDepth": 0,
+        "dependencies": [
+          "plan-3547f9f9-task-3"
+        ],
+        "priority": 5,
+        "requiredCapability": "api-correlation-analysis"
+      },
+      "eventId": "evt-0006-d99f29",
+      "orchestrationId": "orch-3c4bfa21",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-3547f9f9-task-4",
+      "timestamp": "2026-12-18T05:02:37.163Z",
+      "type": "task_created"
+    },
+    {
+      "details": {
+        "delegationDepth": 0,
+        "dependencies": [
+          "plan-3547f9f9-task-4"
+        ],
+        "priority": 4,
+        "requiredCapability": "performance-journey-modeling"
+      },
+      "eventId": "evt-0007-fc7821",
+      "orchestrationId": "orch-3c4bfa21",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-3547f9f9-task-5",
+      "timestamp": "2026-12-18T05:02:37.236Z",
+      "type": "task_created"
+    },
+    {
+      "details": {
+        "agentId": "evidence-verifier-test-agent",
+        "reassignedFrom": [],
+        "score": 159
+      },
+      "eventId": "evt-0008-7b5f29",
+      "orchestrationId": "orch-3c4bfa21",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-3547f9f9-task-1",
+      "timestamp": "2026-12-18T05:02:37.284Z",
+      "type": "agent_selected"
+    },
+    {
+      "details": {
+        "agentId": "evidence-verifier-test-agent",
+        "attempt": 1,
+        "delegationDepth": 0
+      },
+      "eventId": "evt-0009-ffdbd9",
+      "orchestrationId": "orch-3c4bfa21",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-3547f9f9-task-1",
+      "timestamp": "2026-12-18T05:02:37.347Z",
+      "type": "task_delegated"
+    },
+    {
+      "details": {
+        "agentId": "evidence-verifier-test-agent",
+        "blockersCount": 0,
+        "confidence": 0.98,
+        "findingsCount": 1,
+        "status": "completed"
+      },
+      "eventId": "evt-0010-fe4914",
+      "orchestrationId": "orch-3c4bfa21",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-3547f9f9-task-1",
+      "timestamp": "2026-12-18T05:02:37.395Z",
+      "type": "agent_result_received"
+    },
+    {
+      "details": {
+        "contextVersion": 2,
+        "evidenceAdded": 1,
+        "findingsAdded": 1
+      },
+      "eventId": "evt-0011-9b68b7",
+      "orchestrationId": "orch-3c4bfa21",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-3547f9f9-task-1",
+      "timestamp": "2026-12-18T05:02:37.477Z",
+      "type": "context_updated"
+    },
+    {
+      "details": {
+        "agentId": "app-surface-inspector",
+        "reassignedFrom": [],
+        "score": 114
+      },
+      "eventId": "evt-0012-5b36dd",
+      "orchestrationId": "orch-3c4bfa21",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-3547f9f9-task-2",
+      "timestamp": "2026-12-18T05:02:37.526Z",
+      "type": "agent_selected"
+    },
+    {
+      "details": {
+        "agentId": "app-surface-inspector",
+        "attempt": 1,
+        "delegationDepth": 0
+      },
+      "eventId": "evt-0013-0fe202",
+      "orchestrationId": "orch-3c4bfa21",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-3547f9f9-task-2",
+      "timestamp": "2026-12-18T05:02:37.576Z",
+      "type": "task_delegated"
+    },
+    {
+      "details": {
+        "agentId": "app-surface-inspector",
+        "blockersCount": 0,
+        "confidence": 0.85,
+        "findingsCount": 1,
+        "status": "completed"
+      },
+      "eventId": "evt-0014-47e876",
+      "orchestrationId": "orch-3c4bfa21",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-3547f9f9-task-2",
+      "timestamp": "2026-12-18T05:02:37.788Z",
+      "type": "agent_result_received"
+    },
+    {
+      "details": {
+        "contextVersion": 3,
+        "evidenceAdded": 1,
+        "findingsAdded": 1
+      },
+      "eventId": "evt-0015-ec42e5",
+      "orchestrationId": "orch-3c4bfa21",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-3547f9f9-task-2",
+      "timestamp": "2026-12-18T05:02:37.856Z",
+      "type": "context_updated"
+    },
+    {
+      "details": {
+        "agentId": "workflow-explorer-test-agent",
+        "reassignedFrom": [],
+        "score": 134
+      },
+      "eventId": "evt-0016-a9a5c9",
+      "orchestrationId": "orch-3c4bfa21",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-3547f9f9-task-3",
+      "timestamp": "2026-12-18T05:02:37.912Z",
+      "type": "agent_selected"
+    },
+    {
+      "details": {
+        "agentId": "workflow-explorer-test-agent",
+        "attempt": 1,
+        "delegationDepth": 0
+      },
+      "eventId": "evt-0017-c8fe2b",
+      "orchestrationId": "orch-3c4bfa21",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-3547f9f9-task-3",
+      "timestamp": "2026-12-18T05:02:37.948Z",
+      "type": "task_delegated"
+    },
+    {
+      "details": {
+        "agentId": "workflow-explorer-test-agent",
+        "blockersCount": 0,
+        "confidence": 0.92,
+        "findingsCount": 1,
+        "status": "completed"
+      },
+      "eventId": "evt-0018-1c83e2",
+      "orchestrationId": "orch-3c4bfa21",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-3547f9f9-task-3",
+      "timestamp": "2026-12-18T05:02:37.986Z",
+      "type": "agent_result_received"
+    },
+    {
+      "details": {
+        "contextVersion": 4,
+        "evidenceAdded": 1,
+        "findingsAdded": 1
+      },
+      "eventId": "evt-0019-6a9dae",
+      "orchestrationId": "orch-3c4bfa21",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-3547f9f9-task-3",
+      "timestamp": "2026-12-18T05:02:38.047Z",
+      "type": "context_updated"
+    },
+    {
+      "details": {
+        "agentId": "workflow-correlation-mapper",
+        "reassignedFrom": [],
+        "score": 124
+      },
+      "eventId": "evt-0020-0d1448",
+      "orchestrationId": "orch-3c4bfa21",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-3547f9f9-task-4",
+      "timestamp": "2026-12-18T05:02:38.095Z",
+      "type": "agent_selected"
+    },
+    {
+      "details": {
+        "agentId": "workflow-correlation-mapper",
+        "attempt": 1,
+        "delegationDepth": 0
+      },
+      "eventId": "evt-0021-c9a9b9",
+      "orchestrationId": "orch-3c4bfa21",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-3547f9f9-task-4",
+      "timestamp": "2026-12-18T05:02:38.132Z",
+      "type": "task_delegated"
+    },
+    {
+      "details": {
+        "agentId": "workflow-correlation-mapper",
+        "blockersCount": 0,
+        "confidence": 0.8,
+        "findingsCount": 1,
+        "status": "completed"
+      },
+      "eventId": "evt-0022-3a5260",
+      "orchestrationId": "orch-3c4bfa21",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-3547f9f9-task-4",
+      "timestamp": "2026-12-18T05:02:38.249Z",
+      "type": "agent_result_received"
+    },
+    {
+      "details": {
+        "contextVersion": 5,
+        "evidenceAdded": 1,
+        "findingsAdded": 1
+      },
+      "eventId": "evt-0023-cc4536",
+      "orchestrationId": "orch-3c4bfa21",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-3547f9f9-task-4",
+      "timestamp": "2026-12-18T05:02:38.312Z",
+      "type": "context_updated"
+    },
+    {
+      "details": {
+        "agentId": "journey-blueprint-synthesizer",
+        "reassignedFrom": [],
+        "score": 122
+      },
+      "eventId": "evt-0024-653ffc",
+      "orchestrationId": "orch-3c4bfa21",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-3547f9f9-task-5",
+      "timestamp": "2026-12-18T05:02:38.365Z",
+      "type": "agent_selected"
+    },
+    {
+      "details": {
+        "agentId": "journey-blueprint-synthesizer",
+        "attempt": 1,
+        "delegationDepth": 0
+      },
+      "eventId": "evt-0025-d0970d",
+      "orchestrationId": "orch-3c4bfa21",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-3547f9f9-task-5",
+      "timestamp": "2026-12-18T05:02:38.402Z",
+      "type": "task_delegated"
+    },
+    {
+      "details": {
+        "agentId": "journey-blueprint-synthesizer",
+        "blockersCount": 0,
+        "confidence": 0.82,
+        "findingsCount": 1,
+        "status": "completed"
+      },
+      "eventId": "evt-0026-fdf003",
+      "orchestrationId": "orch-3c4bfa21",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-3547f9f9-task-5",
+      "timestamp": "2026-12-18T05:02:38.522Z",
+      "type": "agent_result_received"
+    },
+    {
+      "details": {
+        "contextVersion": 6,
+        "evidenceAdded": 1,
+        "findingsAdded": 1
+      },
+      "eventId": "evt-0027-3e94af",
+      "orchestrationId": "orch-3c4bfa21",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-3547f9f9-task-5",
+      "timestamp": "2026-12-18T05:02:38.589Z",
+      "type": "context_updated"
+    },
+    {
+      "details": {
+        "completedTaskCount": 5,
+        "replanCount": 0,
+        "summary": "Objective satisfied: all 5 planned and dynamically inserted task(s) completed (context v6)."
+      },
+      "eventId": "evt-0028-2aa457",
+      "orchestrationId": "orch-3c4bfa21",
+      "schemaVersion": "1.0.0",
+      "timestamp": "2026-12-18T05:02:38.703Z",
+      "type": "objective_completed"
+    }
+  ],
+  "orchestrationId": "orch-3c4bfa21",
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-18T05:02:38.703Z"
+}

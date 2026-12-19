@@ -1,0 +1,40 @@
+{
+  "avgMs": 119.5,
+  "durationSeconds": 9.75,
+  "errorRatePct": 0,
+  "failedRequests": 0,
+  "maxMs": 238,
+  "minMs": 45,
+  "p50Ms": 114,
+  "p90Ms": 177,
+  "p95Ms": 181,
+  "p99Ms": 238,
+  "perEndpoint": [
+    {
+      "avgMs": 116,
+      "errorRatePct": 0,
+      "failures": 0,
+      "label": "step-1",
+      "maxMs": 181,
+      "p50Ms": 109,
+      "p90Ms": 173,
+      "p95Ms": 177,
+      "p99Ms": 181,
+      "requests": 20
+    },
+    {
+      "avgMs": 123,
+      "errorRatePct": 0,
+      "failures": 0,
+      "label": "step-2",
+      "maxMs": 238,
+      "p50Ms": 122,
+      "p90Ms": 178,
+      "p95Ms": 208,
+      "p99Ms": 238,
+      "requests": 20
+    }
+  ],
+  "throughputRps": 4.103,
+  "totalRequests": 40
+}

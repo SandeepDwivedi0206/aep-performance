@@ -1,0 +1,21 @@
+{
+  "applicationId": "qa01",
+  "completedAt": "2026-12-18T10:58:02.547Z",
+  "completionSummary": "Orchestration failed: 1 task(s) failed (plan-796208ad-task-1).",
+  "conflictIds": [],
+  "contextVersion": 1,
+  "environment": "local",
+  "extraAllowedDomains": [
+    "qa01-web.rethinkbhbeta.com"
+  ],
+  "id": "orch-0572bc5d",
+  "objective": "Explore application \"qa01\" (https://qa01-web.rethinkbhbeta.com/Healthcare#/Login) in read-only mode",
+  "pendingApprovalTaskIds": [],
+  "planId": "plan-796208ad",
+  "replanCount": 0,
+  "schemaVersion": "1.0.0",
+  "startedAt": "2026-12-18T10:58:02.226Z",
+  "status": "failed",
+  "targetUrl": "https://qa01-web.rethinkbhbeta.com/Healthcare#/Login",
+  "updatedAt": "2026-12-18T10:58:02.547Z"
+}

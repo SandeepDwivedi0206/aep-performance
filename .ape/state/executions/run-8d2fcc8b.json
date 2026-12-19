@@ -1,0 +1,111 @@
+{
+  "applicationId": "mock-shop-fresh",
+  "approvedBy": "operator",
+  "artifactManifest": [
+    {
+      "bytes": 1903,
+      "filePath": "artifacts/mock-shop-fresh/scripts/k6/v1/jrn-browse-and-discover-50152d9b.wl-fresh-spike.js",
+      "name": "script",
+      "sha256": "ca53d421dd3288755925ade2bc8cbb1a0400e4e4af6a16d92c2e7fcd1dc2205e"
+    },
+    {
+      "bytes": 2827308,
+      "filePath": "artifacts/mock-shop-fresh/runs/run-8d2fcc8b/k6-results.ndjson",
+      "name": "raw_results",
+      "sha256": "018e78997bec6b54cce414b2fe96bfab206c7f4847b21dfdddf0d364865e790c"
+    },
+    {
+      "bytes": 961,
+      "filePath": "artifacts/mock-shop-fresh/runs/run-8d2fcc8b/result-summary.json",
+      "name": "result_summary",
+      "sha256": "e0ae2a1c7921bd5a52b5626e1cd01a9c5ef64de46dc0ff7518247987b35d3b75"
+    }
+  ],
+  "completedAt": "2026-12-18T19:01:17.468Z",
+  "createdAt": "2026-12-18T19:01:00.204Z",
+  "durationMs": 17241,
+  "effectiveTimeoutMs": 60000,
+  "engine": "k6",
+  "engineVersion": "k6.exe v2.4.0 (commit/dd9395906d, go1.26.11, windows/amd64)",
+  "environment": "local",
+  "evidence": [
+    {
+      "capturedAt": "2026-12-18T19:01:17.468Z",
+      "id": "ev-run-8d2fcc8b",
+      "path": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\mock-shop-fresh\\runs\\run-8d2fcc8b\\result-summary.json",
+      "sha256": "e0ae2a1c7921bd5a52b5626e1cd01a9c5ef64de46dc0ff7518247987b35d3b75",
+      "source": "local_k6",
+      "summary": "Executed k6 (k6.exe v2.4.0 (commit/dd9395906d, go1.26.11, windows/amd64)) run \"run-8d2fcc8b\": 634 reqs, p95=483.59ms, err=0%",
+      "type": "artifact_file"
+    }
+  ],
+  "executionMode": "local_k6",
+  "isDeterministicTestAdapter": false,
+  "plannedTimeoutMs": 60000,
+  "rawResultFile": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\mock-shop-fresh\\runs\\run-8d2fcc8b\\k6-results.ndjson",
+  "resultSummary": {
+    "avgMs": 267.85,
+    "durationSeconds": 14.906,
+    "errorRatePct": 0,
+    "failedRequests": 0,
+    "maxMs": 514.71,
+    "minMs": 80.28,
+    "p50Ms": 263.25,
+    "p90Ms": 432.63,
+    "p95Ms": 483.59,
+    "p99Ms": 506.69,
+    "perEndpoint": [
+      {
+        "avgMs": 303.31,
+        "errorRatePct": 0,
+        "failures": 0,
+        "label": "step-1",
+        "maxMs": 514.71,
+        "p50Ms": 292.77,
+        "p90Ms": 483.59,
+        "p95Ms": 500.25,
+        "p99Ms": 508.26,
+        "requests": 317
+      },
+      {
+        "avgMs": 232.38,
+        "errorRatePct": 0,
+        "failures": 0,
+        "label": "step-2",
+        "maxMs": 371.08,
+        "p50Ms": 228.8,
+        "p90Ms": 347.59,
+        "p95Ms": 354.87,
+        "p99Ms": 368.32,
+        "requests": 317
+      }
+    ],
+    "slaEvaluation": {
+      "passed": true,
+      "thresholds": {
+        "maxErrorRatePct": 1,
+        "minThroughputRps": 1,
+        "p95Ms": 2000,
+        "p99Ms": 4000
+      },
+      "violations": []
+    },
+    "throughputRps": 42.533,
+    "totalRequests": 634
+  },
+  "runId": "run-8d2fcc8b",
+  "schemaVersion": "1.0.0",
+  "scriptPath": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\mock-shop-fresh\\scripts\\k6\\v1\\jrn-browse-and-discover-50152d9b.wl-fresh-spike.js",
+  "scriptSha256": "ca53d421dd3288755925ade2bc8cbb1a0400e4e4af6a16d92c2e7fcd1dc2205e",
+  "startedAt": "2026-12-18T19:01:00.227Z",
+  "status": "completed",
+  "telemetry": {
+    "memoryMb": 87.9,
+    "queueWaitMs": 0,
+    "streamedLines": 70
+  },
+  "timeoutMs": 60000,
+  "timeoutSource": "explicit_task",
+  "updatedAt": "2026-12-18T19:01:17.468Z",
+  "workloadId": "wl-fresh-spike"
+}

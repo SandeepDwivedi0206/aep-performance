@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "sample-storefront",
+  "name": "Sample Commerce Storefront",
+  "description": "Reference application configuration for local APE validation",
+  "baseUrl": "https://staging.example-commerce.internal",
+  "environment": "staging",
+  "allowedDomains": ["staging.example-commerce.internal"],
+  "readOnlyExploration": true,
+  "tags": ["commerce", "api", "reference"]
+}

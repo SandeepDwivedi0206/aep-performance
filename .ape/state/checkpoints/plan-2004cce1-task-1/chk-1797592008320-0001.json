@@ -1,0 +1,13 @@
+{
+  "agentId": "live-api-verification-agent",
+  "attempt": 1,
+  "createdAt": "2026-12-18T11:06:48.325Z",
+  "id": "chk-1797592008320-0001",
+  "progressPercent": 30,
+  "schemaVersion": "1.0.0",
+  "state": {
+    "endpointCount": 0
+  },
+  "stepName": "api-verify-loaded",
+  "taskId": "plan-2004cce1-task-1"
+}

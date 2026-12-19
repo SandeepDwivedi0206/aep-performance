@@ -1,0 +1,13 @@
+{
+  "agentId": "workflow-correlation-mapper",
+  "attempt": 1,
+  "createdAt": "2026-12-18T05:02:38.193Z",
+  "id": "chk-1797570158186-0003",
+  "progressPercent": 100,
+  "schemaVersion": "1.0.0",
+  "state": {
+    "memoryRecordId": "corr-plan-3547f9f9-task-4"
+  },
+  "stepName": "persisted-correlation-map",
+  "taskId": "plan-3547f9f9-task-4"
+}

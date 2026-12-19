@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectName": "ape-workspace",
+  "createdAt": "2026-12-18T00:00:00.000Z",
+  "updatedAt": "2026-12-18T00:00:00.000Z",
+  "defaultPolicyPath": "config/policies/default-policy.json",
+  "applicationsDir": "config/applications",
+  "artifactsDir": "artifacts",
+  "logLevel": "info"
+}

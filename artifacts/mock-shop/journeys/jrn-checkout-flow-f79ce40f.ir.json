@@ -1,0 +1,141 @@
+{
+  "applicationId": "mock-shop",
+  "baseUrl": "http://127.0.0.1:4100",
+  "clusterKey": "checkout-flow",
+  "confidence": 0.78,
+  "createdAt": "2026-12-18T18:25:53.384Z",
+  "dependencies": [],
+  "description": "Engine-independent canonical user journey clustered under \"checkout-flow\"",
+  "dynamicValues": [],
+  "entryPoint": "/api/cart",
+  "environment": "local",
+  "evidence": [
+    {
+      "capturedAt": "2026-12-18T18:21:53.270Z",
+      "id": "ev-openapi-c7da8ff4",
+      "source": "examples/mock-ecommerce/openapi.json",
+      "summary": "OpenAPI/Swagger 3.0.3 specification \"MockShop E-Commerce API\" (7 paths)",
+      "type": "artifact_file"
+    },
+    {
+      "capturedAt": "2026-12-18T18:25:53.384Z",
+      "id": "ev-jrn-checkout-flow-f79ce40f",
+      "source": "journey-intelligence-engine",
+      "summary": "Reconstructed canonical Journey IR \"Checkout Flow\" (3 steps, 1 transactions, 0 dynamic values)",
+      "type": "analysis_note"
+    }
+  ],
+  "id": "jrn-checkout-flow-f79ce40f",
+  "irVersion": "1.0.0",
+  "name": "Checkout Flow",
+  "observationCount": 1,
+  "schemaVersion": "1.0.0",
+  "signatureFingerprint": "f79ce40ffc634f94",
+  "sources": [
+    "openapi"
+  ],
+  "steps": [
+    {
+      "assertions": [
+        {
+          "expected": [
+            200
+          ],
+          "kind": "status_in"
+        }
+      ],
+      "dependsOnStepIds": [],
+      "evidenceIds": [
+        "ev-openapi-c7da8ff4"
+      ],
+      "expectedStatuses": [
+        200
+      ],
+      "headers": {},
+      "id": "step-1",
+      "isStateChanging": false,
+      "method": "GET",
+      "name": "GET /api/cart",
+      "normalizedPath": "/api/cart",
+      "order": 1,
+      "path": "/api/cart",
+      "queryParams": {},
+      "requiresAuth": false,
+      "thinkTimeMs": 1000,
+      "transactionId": "tx-cart_checkout"
+    },
+    {
+      "assertions": [
+        {
+          "expected": [
+            201
+          ],
+          "kind": "status_in"
+        }
+      ],
+      "dependsOnStepIds": [],
+      "evidenceIds": [
+        "ev-openapi-c7da8ff4"
+      ],
+      "expectedStatuses": [
+        201
+      ],
+      "headers": {},
+      "id": "step-2",
+      "isStateChanging": true,
+      "method": "POST",
+      "name": "POST /api/cart/items",
+      "normalizedPath": "/api/cart/items",
+      "order": 2,
+      "path": "/api/cart/items",
+      "queryParams": {},
+      "requiresAuth": false,
+      "thinkTimeMs": 1000,
+      "transactionId": "tx-cart_checkout"
+    },
+    {
+      "assertions": [
+        {
+          "expected": [
+            201
+          ],
+          "kind": "status_in"
+        }
+      ],
+      "dependsOnStepIds": [],
+      "evidenceIds": [
+        "ev-openapi-c7da8ff4"
+      ],
+      "expectedStatuses": [
+        201
+      ],
+      "headers": {},
+      "id": "step-3",
+      "isStateChanging": true,
+      "method": "POST",
+      "name": "POST /api/checkout",
+      "normalizedPath": "/api/checkout",
+      "order": 3,
+      "path": "/api/checkout",
+      "queryParams": {},
+      "requiresAuth": false,
+      "thinkTimeMs": 1000,
+      "transactionId": "tx-cart_checkout"
+    }
+  ],
+  "transactions": [
+    {
+      "category": "cart_checkout",
+      "critical": true,
+      "id": "tx-cart_checkout",
+      "name": "Cart Checkout",
+      "slaP95Ms": 800,
+      "stepIds": [
+        "step-1",
+        "step-2",
+        "step-3"
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-18T18:25:53.384Z"
+}

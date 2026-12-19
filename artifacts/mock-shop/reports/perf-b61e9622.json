@@ -1,0 +1,166 @@
+{
+  "anomalies": [],
+  "applicationId": "mock-shop",
+  "bottlenecks": [],
+  "capacityEstimate": {
+    "confidence": 0.65,
+    "estimatedMaxSustainableRps": 91.65,
+    "headroomPct": 53.4,
+    "kneeOfCurveRps": 68.74,
+    "limitingFactor": "response_latency_budget",
+    "observedThroughputRps": 42.71,
+    "saturationDetected": false
+  },
+  "evidence": [
+    {
+      "capturedAt": "2026-12-18T18:38:03.997Z",
+      "id": "ev-run-run-f3177aee",
+      "source": "performance-intelligence",
+      "summary": "Execution summary for run-f3177aee: 640 requests, p95=465.96ms, p99=508.75ms, err=0%, rps=42.707",
+      "type": "analysis_note"
+    }
+  ],
+  "forecast": {
+    "basis": "Linear regression across 7 run(s) projecting +3 runs ahead.",
+    "confidence": 0.8,
+    "horizonRuns": 3,
+    "projectedErrorRatePct": 0,
+    "projectedP95Ms": 725.05,
+    "projectedThroughputRps": 48.9
+  },
+  "generatedAt": "2026-12-18T18:38:03.997Z",
+  "rca": {
+    "epistemicGuardNote": "Hypotheses are inferred from observed telemetry and are NOT confirmed root causes until verified via controlled profiling or instrumentation.",
+    "hypotheses": [],
+    "measuredFacts": [
+      {
+        "evidenceRef": "ev-run-run-f3177aee",
+        "id": "fact-p95",
+        "metric": "p95Ms",
+        "statement": "Observed p95 response latency was 465.96ms across 640 requests.",
+        "unit": "ms",
+        "value": 465.96
+      },
+      {
+        "evidenceRef": "ev-run-run-f3177aee",
+        "id": "fact-err",
+        "metric": "errorRatePct",
+        "statement": "Observed HTTP error rate was 0% (0 failed requests).",
+        "unit": "%",
+        "value": 0
+      },
+      {
+        "evidenceRef": "ev-run-run-f3177aee",
+        "id": "fact-rps",
+        "metric": "throughputRps",
+        "statement": "Observed aggregate throughput was 42.707 requests/sec.",
+        "unit": "rps",
+        "value": 42.707
+      }
+    ],
+    "recommendations": [
+      {
+        "action": "Save run \"run-f3177aee\" as a versioned baseline and monitor p95/error-rate trends across subsequent releases.",
+        "evidenceRefs": [
+          "ev-run-run-f3177aee"
+        ],
+        "expectedImpact": "Enable automated regression detection on future builds.",
+        "id": "rec-baseline",
+        "linkedHypothesisIds": [],
+        "priority": "low",
+        "requiresHumanApproval": false,
+        "title": "Promote run as performance baseline and track longitudinal trends"
+      }
+    ],
+    "statisticalInferences": [
+      {
+        "confidence": 0.65,
+        "id": "inf-capacity",
+        "method": "utilization-headroom-extrapolation",
+        "statement": "Estimated maximum sustainable throughput is ~91.65 rps with knee-of-curve near 68.74 rps (53.4% headroom).",
+        "supportingFactIds": [
+          "fact-rps",
+          "fact-p95"
+        ]
+      }
+    ]
+  },
+  "reportId": "perf-b61e9622",
+  "resultSummary": {
+    "avgMs": 270.38,
+    "durationSeconds": 14.986,
+    "errorRatePct": 0,
+    "failedRequests": 0,
+    "maxMs": 512.68,
+    "minMs": 82.99,
+    "p50Ms": 264.55,
+    "p90Ms": 429.28,
+    "p95Ms": 465.96,
+    "p99Ms": 508.75,
+    "perEndpoint": [
+      {
+        "avgMs": 305.48,
+        "errorRatePct": 0,
+        "failures": 0,
+        "label": "step-1",
+        "maxMs": 512.68,
+        "p50Ms": 305.94,
+        "p90Ms": 465.96,
+        "p95Ms": 492.48,
+        "p99Ms": 510.06,
+        "requests": 320
+      },
+      {
+        "avgMs": 235.28,
+        "errorRatePct": 0,
+        "failures": 0,
+        "label": "step-2",
+        "maxMs": 370.69,
+        "p50Ms": 244.33,
+        "p90Ms": 350.21,
+        "p95Ms": 361.5,
+        "p99Ms": 369.88,
+        "requests": 320
+      }
+    ],
+    "slaEvaluation": {
+      "passed": true,
+      "thresholds": {
+        "maxErrorRatePct": 1,
+        "minThroughputRps": 1,
+        "p95Ms": 2000,
+        "p99Ms": 4000
+      },
+      "violations": []
+    },
+    "throughputRps": 42.707,
+    "totalRequests": 640
+  },
+  "runId": "run-f3177aee",
+  "schemaVersion": "1.0.0",
+  "slaBreaches": [],
+  "slaPassed": true,
+  "trends": [
+    {
+      "direction": "degrading",
+      "metric": "p95Ms",
+      "rSquared": 0.76,
+      "sampleCount": 7,
+      "slopePerRun": 62.92
+    },
+    {
+      "direction": "stable",
+      "metric": "errorRatePct",
+      "rSquared": 0,
+      "sampleCount": 7,
+      "slopePerRun": 0
+    },
+    {
+      "direction": "improving",
+      "metric": "throughputRps",
+      "rSquared": 0.71,
+      "sampleCount": 7,
+      "slopePerRun": 5.9
+    }
+  ]
+}

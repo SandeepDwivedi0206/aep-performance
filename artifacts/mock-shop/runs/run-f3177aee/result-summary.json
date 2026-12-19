@@ -1,0 +1,50 @@
+{
+  "avgMs": 270.38,
+  "durationSeconds": 14.986,
+  "errorRatePct": 0,
+  "failedRequests": 0,
+  "maxMs": 512.68,
+  "minMs": 82.99,
+  "p50Ms": 264.55,
+  "p90Ms": 429.28,
+  "p95Ms": 465.96,
+  "p99Ms": 508.75,
+  "perEndpoint": [
+    {
+      "avgMs": 305.48,
+      "errorRatePct": 0,
+      "failures": 0,
+      "label": "step-1",
+      "maxMs": 512.68,
+      "p50Ms": 305.94,
+      "p90Ms": 465.96,
+      "p95Ms": 492.48,
+      "p99Ms": 510.06,
+      "requests": 320
+    },
+    {
+      "avgMs": 235.28,
+      "errorRatePct": 0,
+      "failures": 0,
+      "label": "step-2",
+      "maxMs": 370.69,
+      "p50Ms": 244.33,
+      "p90Ms": 350.21,
+      "p95Ms": 361.5,
+      "p99Ms": 369.88,
+      "requests": 320
+    }
+  ],
+  "slaEvaluation": {
+    "passed": true,
+    "thresholds": {
+      "maxErrorRatePct": 1,
+      "minThroughputRps": 1,
+      "p95Ms": 2000,
+      "p99Ms": 4000
+    },
+    "violations": []
+  },
+  "throughputRps": 42.707,
+  "totalRequests": 640
+}

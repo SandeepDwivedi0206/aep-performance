@@ -1,0 +1,29 @@
+{
+  "applicationId": "mock-shop-fresh",
+  "correlationPlanId": "corr-jrn-browse-and-discover-50152d9b-7db50ae3",
+  "correlationVariablesUsed": [
+    "id"
+  ],
+  "deterministicSeed": "28cf7ccbaba3",
+  "engine": "k6",
+  "evidence": [
+    {
+      "capturedAt": "2026-12-18T18:59:25.200Z",
+      "id": "ev-scr-28cf7ccbaba3",
+      "path": "artifacts/mock-shop-fresh/scripts/k6/v1/jrn-browse-and-discover-50152d9b.wl-fresh-stress.js",
+      "sha256": "12ae6e173db667f26b200fe81eb1a28bb693dca84d3ad126e295fa63622ec6a0",
+      "source": "p5-k6-compiler",
+      "summary": "Compiled deterministic k6 script \"jrn-browse-and-discover-50152d9b.wl-fresh-stress.js\" (12ae6e173db6)",
+      "type": "artifact_file"
+    }
+  ],
+  "fileName": "jrn-browse-and-discover-50152d9b.wl-fresh-stress.js",
+  "filePath": "artifacts/mock-shop-fresh/scripts/k6/v1/jrn-browse-and-discover-50152d9b.wl-fresh-stress.js",
+  "generatedAt": "2026-12-18T18:59:25.200Z",
+  "id": "scr-k6-28cf7ccbaba3",
+  "journeyId": "jrn-browse-and-discover-50152d9b",
+  "schemaVersion": "1.0.0",
+  "sha256": "12ae6e173db667f26b200fe81eb1a28bb693dca84d3ad126e295fa63622ec6a0",
+  "version": "v1",
+  "workloadId": "wl-fresh-stress"
+}

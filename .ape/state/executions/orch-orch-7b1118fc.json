@@ -1,0 +1,21 @@
+{
+  "applicationId": "qa01",
+  "completedAt": "2026-12-18T11:11:40.530Z",
+  "completionSummary": "Objective satisfied: all 2 planned and dynamically inserted task(s) completed with validated context (v3, evidence=3).",
+  "conflictIds": [],
+  "contextVersion": 3,
+  "environment": "local",
+  "extraAllowedDomains": [
+    "qa01-web.rethinkbhbeta.com"
+  ],
+  "id": "orch-7b1118fc",
+  "objective": "Explore application \"qa01\" (https://qa01-web.rethinkbhbeta.com/Healthcare#/Login) in read-only mode",
+  "pendingApprovalTaskIds": [],
+  "planId": "plan-d34f04ad",
+  "replanCount": 1,
+  "schemaVersion": "1.0.0",
+  "startedAt": "2026-12-18T11:11:37.522Z",
+  "status": "completed",
+  "targetUrl": "https://qa01-web.rethinkbhbeta.com/Healthcare#/Login",
+  "updatedAt": "2026-12-18T11:11:40.530Z"
+}

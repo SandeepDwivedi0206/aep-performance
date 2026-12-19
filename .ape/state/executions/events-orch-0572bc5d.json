@@ -1,0 +1,87 @@
+{
+  "events": [
+    {
+      "details": {
+        "applicationId": "qa01",
+        "objective": "Explore application \"qa01\" (https://qa01-web.rethinkbhbeta.com/Healthcare#/Login) in read-only mode",
+        "targetUrl": "https://qa01-web.rethinkbhbeta.com/Healthcare#/Login"
+      },
+      "eventId": "evt-0001-ece5d8",
+      "orchestrationId": "orch-0572bc5d",
+      "schemaVersion": "1.0.0",
+      "timestamp": "2026-12-18T10:58:02.234Z",
+      "type": "objective_received"
+    },
+    {
+      "details": {
+        "planId": "plan-796208ad",
+        "plannerId": "deterministic-dev-planner",
+        "taskCount": 1
+      },
+      "eventId": "evt-0002-56bbab",
+      "orchestrationId": "orch-0572bc5d",
+      "schemaVersion": "1.0.0",
+      "timestamp": "2026-12-18T10:58:02.313Z",
+      "type": "plan_created"
+    },
+    {
+      "details": {
+        "delegationDepth": 0,
+        "dependencies": [],
+        "priority": 5,
+        "requiredCapability": "application-discovery"
+      },
+      "eventId": "evt-0003-306c69",
+      "orchestrationId": "orch-0572bc5d",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-796208ad-task-1",
+      "timestamp": "2026-12-18T10:58:02.394Z",
+      "type": "task_created"
+    },
+    {
+      "details": {
+        "agentId": "live-discovery-agent",
+        "reassignedFrom": [],
+        "reservationId": "res-1",
+        "score": 175.5
+      },
+      "eventId": "evt-0004-964bb3",
+      "orchestrationId": "orch-0572bc5d",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-796208ad-task-1",
+      "timestamp": "2026-12-18T10:58:02.433Z",
+      "type": "agent_selected"
+    },
+    {
+      "details": {
+        "agentId": "live-discovery-agent",
+        "attempt": 1,
+        "delegationDepth": 0
+      },
+      "eventId": "evt-0005-2e3d7c",
+      "orchestrationId": "orch-0572bc5d",
+      "schemaVersion": "1.0.0",
+      "taskId": "plan-796208ad-task-1",
+      "timestamp": "2026-12-18T10:58:02.484Z",
+      "type": "task_delegated"
+    },
+    {
+      "details": {
+        "blockedTaskIds": [],
+        "failedTaskIds": [
+          "plan-796208ad-task-1"
+        ],
+        "status": "failed",
+        "summary": "Orchestration failed: 1 task(s) failed (plan-796208ad-task-1)."
+      },
+      "eventId": "evt-0006-5f27a5",
+      "orchestrationId": "orch-0572bc5d",
+      "schemaVersion": "1.0.0",
+      "timestamp": "2026-12-18T10:58:02.593Z",
+      "type": "objective_failed"
+    }
+  ],
+  "orchestrationId": "orch-0572bc5d",
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-18T10:58:02.593Z"
+}

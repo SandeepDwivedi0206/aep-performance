@@ -1,0 +1,14 @@
+{
+  "agentId": "live-discovery-agent",
+  "attempt": 1,
+  "createdAt": "2026-12-18T11:11:39.565Z",
+  "id": "chk-1797592299558-0003",
+  "progressPercent": 100,
+  "schemaVersion": "1.0.0",
+  "state": {
+    "authObsCount": 1,
+    "endpointsCount": 0
+  },
+  "stepName": "discovery-persisted",
+  "taskId": "plan-d34f04ad-task-1"
+}

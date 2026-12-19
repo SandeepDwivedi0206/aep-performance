@@ -1,0 +1,26 @@
+{
+  "name": "@ape/runtime",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@ape/agents": "workspace:*",
+    "@ape/integrations": "workspace:*",
+    "@ape/memory": "workspace:*",
+    "@ape/orchestrator": "workspace:*",
+    "@ape/policy": "workspace:*",
+    "@ape/shared": "workspace:*",
+    "zod": "^3.24.2"
+  }
+}

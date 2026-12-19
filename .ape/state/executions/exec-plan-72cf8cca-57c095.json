@@ -1,0 +1,17 @@
+{
+  "applicationId": "qa01",
+  "blockedTaskIds": [],
+  "completedAt": "2026-12-18T11:11:24.385Z",
+  "completedTaskIds": [
+    "plan-72cf8cca-task-1"
+  ],
+  "failedTaskIds": [],
+  "id": "exec-plan-72cf8cca-57c095",
+  "objective": "Analyze authentication flows and token lifecycles for \"qa01\"",
+  "orchestrationId": "orch-91505a89",
+  "planId": "plan-72cf8cca",
+  "replanCount": 0,
+  "schemaVersion": "1.0.0",
+  "startedAt": "2026-12-18T11:11:23.612Z",
+  "status": "completed"
+}

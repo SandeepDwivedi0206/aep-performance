@@ -1,0 +1,30 @@
+{
+  "applicationId": "mock-shop",
+  "approvedBy": "operator",
+  "artifactManifest": [],
+  "completedAt": "2026-12-18T18:36:51.862Z",
+  "createdAt": "2026-12-18T18:36:21.530Z",
+  "durationMs": 30311,
+  "effectiveTimeoutMs": 30000,
+  "engine": "k6",
+  "environment": "local",
+  "error": "Local execution timed out after 30000ms",
+  "evidence": [],
+  "executionMode": "local_k6",
+  "isDeterministicTestAdapter": false,
+  "plannedTimeoutMs": 30000,
+  "runId": "run-678a55e3",
+  "schemaVersion": "1.0.0",
+  "scriptPath": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\mock-shop\\scripts\\k6\\v2\\jrn-browse-and-discover-50152d9b.wl-mock-shop-stress.js",
+  "scriptSha256": "4229a65e4400c0f0dde08268144a24a58c9f18bf55dfd8bdb5d8d9969dcdf4c7",
+  "startedAt": "2026-12-18T18:36:21.551Z",
+  "status": "timed_out",
+  "telemetry": {
+    "queueWaitMs": 0,
+    "streamedLines": 0
+  },
+  "timeoutMs": 30000,
+  "timeoutSource": "policy_default",
+  "updatedAt": "2026-12-18T18:36:51.862Z",
+  "workloadId": "wl-mock-shop-stress"
+}

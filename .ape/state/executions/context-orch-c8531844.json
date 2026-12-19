@@ -1,0 +1,141 @@
+{
+  "applicationId": "demo-shop",
+  "createdAt": "2026-12-18T10:59:03.186Z",
+  "evidence": [
+    {
+      "capturedAt": "2026-12-18T10:59:03.485Z",
+      "id": "ev-authprof-demo-shop-7a1da5d6",
+      "source": "auth-traffic-observer",
+      "sourceAgentId": "live-auth-intelligence-agent",
+      "sourceTaskId": "plan-7368fea8-task-1",
+      "summary": "Analyzed 0 sanitized auth observation(s): primary=none, tokens=0, protectedEndpoints=0",
+      "type": "analysis_note"
+    },
+    {
+      "capturedAt": "2026-12-18T10:59:03.573Z",
+      "id": "ev-auth-file-plan-7368fea8-task-1",
+      "path": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\demo-shop\\auth\\auth-profile.json",
+      "source": "live-auth-intelligence-agent",
+      "sourceAgentId": "live-auth-intelligence-agent",
+      "sourceTaskId": "plan-7368fea8-task-1",
+      "summary": "Persisted sanitized AuthenticationProfile to C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\demo-shop\\auth\\auth-profile.json",
+      "type": "artifact_file"
+    }
+  ],
+  "facts": {
+    "app:demo-shop::primaryAuthMechanism": {
+      "competingClaims": [],
+      "confidence": 0.65,
+      "evidenceIds": [
+        "ev-authprof-demo-shop-7a1da5d6",
+        "ev-auth-file-plan-7368fea8-task-1"
+      ],
+      "history": [],
+      "key": "app:demo-shop::primaryAuthMechanism",
+      "provenance": {
+        "attempt": 1,
+        "contextVersion": 2,
+        "recordedAt": "2026-12-18T10:59:03.680Z",
+        "sourceAgentId": "live-auth-intelligence-agent",
+        "sourceTaskId": "plan-7368fea8-task-1",
+        "sourceType": "task_result"
+      },
+      "status": "observed",
+      "value": "none"
+    }
+  },
+  "findings": [
+    {
+      "confidence": 0.65,
+      "finding": {
+        "attribute": "primaryAuthMechanism",
+        "category": "authentication-intelligence",
+        "details": {
+          "credentialProfileAvailable": true,
+          "detectedMechanisms": [
+            "none"
+          ],
+          "missingCredentialKeys": [],
+          "profileId": "authprof-demo-shop-7a1da5d6"
+        },
+        "id": "find-auth-plan-7368fea8-task-1",
+        "severity": "info",
+        "subject": "app:demo-shop",
+        "summary": "Primary auth mechanism \"none\" (0 token(s), 0 protected endpoint(s))",
+        "value": "none"
+      },
+      "provenance": {
+        "attempt": 1,
+        "contextVersion": 2,
+        "recordedAt": "2026-12-18T10:59:03.680Z",
+        "sourceAgentId": "live-auth-intelligence-agent",
+        "sourceTaskId": "plan-7368fea8-task-1",
+        "sourceType": "task_result"
+      }
+    }
+  ],
+  "orchestrationId": "orch-c8531844",
+  "parentObjective": "Analyze authentication flows and token lifecycles for \"demo-shop\"",
+  "quarantinedEvidence": [],
+  "relevantMemory": [
+    {
+      "applicationId": "demo-shop",
+      "category": "applications",
+      "confidence": 0.65,
+      "id": "auth-profile-demo-shop",
+      "tags": [
+        "auth-profile",
+        "none"
+      ],
+      "title": "Authentication Profile (demo-shop)",
+      "updatedAt": "2026-12-18T10:58:52.482Z"
+    }
+  ],
+  "revisionHistory": [
+    {
+      "provenance": {
+        "contextVersion": 1,
+        "recordedAt": "2026-12-18T10:59:03.186Z",
+        "sourceAgentId": "orchestrator",
+        "sourceType": "objective"
+      },
+      "summary": "Initialized context for objective with 1 relevant memory summary item(s)",
+      "version": 1
+    },
+    {
+      "provenance": {
+        "attempt": 1,
+        "contextVersion": 2,
+        "recordedAt": "2026-12-18T10:59:03.680Z",
+        "sourceAgentId": "live-auth-intelligence-agent",
+        "sourceTaskId": "plan-7368fea8-task-1",
+        "sourceType": "task_result"
+      },
+      "summary": "Enriched from task \"plan-7368fea8-task-1\" (1 finding(s), 2 evidence ref(s))",
+      "version": 2
+    }
+  ],
+  "schemaVersion": "1.0.0",
+  "taskOutputs": {
+    "plan-7368fea8-task-1": {
+      "applicationId": "demo-shop",
+      "authEndpoints": {},
+      "credentialAvailability": {
+        "available": true,
+        "missingKeys": [],
+        "profileName": "qa01-login"
+      },
+      "detectedMechanisms": [
+        "none"
+      ],
+      "memoryRecordId": "auth-profile-demo-shop",
+      "primaryMechanism": "none",
+      "profileFilePath": "C:\\Users\\SandeepDwivedi(techc\\Downloads\\performance\\artifacts\\demo-shop\\auth\\auth-profile.json",
+      "profileId": "authprof-demo-shop-7a1da5d6",
+      "protectedEndpointCount": 0,
+      "tokenCount": "[REDACTED]"
+    }
+  },
+  "updatedAt": "2026-12-18T10:59:03.680Z",
+  "version": 2
+}

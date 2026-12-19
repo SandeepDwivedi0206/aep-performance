@@ -1,0 +1,14 @@
+{
+  "correlationCompletenessPassed": true,
+  "engine": "jmeter",
+  "errors": [],
+  "filePath": "artifacts/mock-shop-jmeter/scripts/jmeter/v1/jrn-browse-and-discover-50152d9b.wl-jmeter-load.jmx",
+  "schemaVersion": "1.0.0",
+  "scriptId": "scr-jmeter-4bdef0267ba3",
+  "secretScanPassed": true,
+  "sha256Verified": true,
+  "staticAnalysisPassed": true,
+  "valid": true,
+  "validatedAt": "2026-12-18T19:33:43.155Z",
+  "warnings": []
+}
