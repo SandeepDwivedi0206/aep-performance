@@ -99,7 +99,7 @@ In plain English: When you submit a run, `@ape/policy` verifies the domain allow
 ### Technical Reference
 
 - Execution engine adapters: [`packages/integrations/src/execution-engine.ts`](../../packages/integrations/src/execution-engine.ts)
-- Timeout policy calculation: [`packages/integrations/src/timeout-policy.ts`](../../packages/integrations/src/timeout-policy.ts)
+- Timeout policy calculation: [`packages/integrations/src/timeout-policy.ts`](../../packages/policy/src/timeout-policy.ts)
 - HTML report generator (auto-triggered): [`packages/integrations/src/performance-html-report.ts`](../../packages/integrations/src/performance-html-report.ts)
 - CLI commands (`run`, `status`, `cancel`, `results`): [`apps/cli/src/cli-runner.ts`](../../apps/cli/src/cli-runner.ts)
 

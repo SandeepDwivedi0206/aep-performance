@@ -67,7 +67,7 @@ Managed by `RegressionPatternMemoryStore` (`packages/orchestrator/src/recovery/a
 
 - **Local Memory Manager**: [`packages/memory/src/local-memory-manager.ts`](../../packages/memory/src/local-memory-manager.ts)
 - **Memory Index Path**: `.ape/indexes/memory-index.json`
-- **Regression Pattern Store**: [`packages/orchestrator/src/recovery/adaptive-recovery-service.ts`](../../packages/orchestrator/src/recovery/adaptive-recovery-service.ts)
+- **Regression Pattern Store**: [`packages/orchestrator/src/recovery/adaptive-recovery-service.ts`](../../packages/orchestrator/recovery/adaptive-recovery-service.ts)
 - **Local-First Persistence ADR**: [`docs/decisions/ADR-001-LOCAL-FILESYSTEM-PERSISTENCE.md`](../decisions/ADR-001-LOCAL-FILESYSTEM-PERSISTENCE.md)
 
 ---

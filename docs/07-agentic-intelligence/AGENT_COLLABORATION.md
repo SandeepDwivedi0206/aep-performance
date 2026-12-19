@@ -81,9 +81,9 @@ If any gate fails, the supervisor either triggers a bounded replan (up to `maxRe
 
 ## Technical Reference
 
-- **Shared Context Service**: [`packages/orchestrator/src/shared-context-service.ts`](../../packages/orchestrator/src/shared-context-service.ts)
-- **Conflict Resolution Service**: [`packages/orchestrator/src/conflict-resolution-service.ts`](../../packages/orchestrator/src/conflict-resolution-service.ts)
-- **Master Supervisor Completion Gates**: [`packages/orchestrator/src/master-supervisor.ts`](../../packages/orchestrator/src/master-supervisor.ts)
+- **Shared Context Service**: [`packages/orchestrator/src/shared-context-service.ts`](../../packages/orchestrator/context/shared-context-service.ts)
+- **Conflict Resolution Service**: [`packages/orchestrator/src/conflict-resolution-service.ts`](../../packages/orchestrator/conflict/conflict-resolution-service.ts)
+- **Master Supervisor Completion Gates**: [`packages/orchestrator/src/master-supervisor.ts`](../../packages/orchestrator/supervisor/master-supervisor.ts)
 - **Agent Development Rules**: [`.cursor/rules/ape-agent-development.mdc`](../../.cursor/rules/ape-agent-development.mdc)
 
 ---

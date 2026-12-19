@@ -43,7 +43,7 @@ Think of a soak test like driving a car at highway speed for several hours inste
 ### Technical Reference
 
 - Endurance agent (`/endurance-agent`, `/soak`): [`packages/agents/src/`](../../packages/agents/src/)
-- Timeout policy (70-minute hard ceiling): [`packages/integrations/src/timeout-policy.ts`](../../packages/integrations/src/timeout-policy.ts)
+- Timeout policy (70-minute hard ceiling): [`packages/integrations/src/timeout-policy.ts`](../../packages/policy/src/timeout-policy.ts)
 - Policy duration limit (`maxTestDurationSeconds: 3600`): [`config/policies/default-policy.json`](../../config/policies/default-policy.json)
 
 ---

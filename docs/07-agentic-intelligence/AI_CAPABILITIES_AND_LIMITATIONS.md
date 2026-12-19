@@ -46,7 +46,7 @@ Because APE runs **100% locally and deterministically**:
 
 ## Technical Reference
 
-- **Vendor-Neutral Planner Interface & Deterministic Adapter**: [`packages/orchestrator/src/planner-adapter.ts`](../../packages/orchestrator/src/planner-adapter.ts)
+- **Vendor-Neutral Planner Interface & Deterministic Adapter**: [`packages/orchestrator/src/planner-adapter.ts`](../../packages/orchestrator/planner/planner-adapter.ts)
 - **Deterministic Intent Parser**: [`packages/runtime/src/intent-parser.ts`](../../packages/runtime/src/intent-parser.ts)
 - **Performance Intelligence Engine**: [`packages/integrations/src/performance-intelligence.ts`](../../packages/integrations/src/performance-intelligence.ts)
 - **Architecture Rules**: [`.cursor/rules/ape-architecture.mdc`](../../.cursor/rules/ape-architecture.mdc)

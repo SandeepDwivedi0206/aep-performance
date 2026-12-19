@@ -58,7 +58,7 @@ The most effective way for teams to act on APE recommendations is a repeatable 4
 
 - **Epistemic RCA Builder**: [`packages/integrations/src/performance-intelligence.ts`](../../packages/integrations/src/performance-intelligence.ts)
 - **RCA & Recommendation Schemas**: [`packages/shared/src/performance-contracts.ts`](../../packages/shared/src/performance-contracts.ts)
-- **Adaptive Workload Approval Policy**: [`packages/orchestrator/src/recovery/adaptive-recovery-service.ts`](../../packages/orchestrator/src/recovery/adaptive-recovery-service.ts)
+- **Adaptive Workload Approval Policy**: [`packages/orchestrator/src/recovery/adaptive-recovery-service.ts`](../../packages/orchestrator/recovery/adaptive-recovery-service.ts)
 - **Mandatory Reporting Rules**: [`.cursor/rules/ape-reporting.mdc`](../../.cursor/rules/ape-reporting.mdc)
 
 ---

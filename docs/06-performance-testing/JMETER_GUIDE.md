@@ -82,7 +82,7 @@ A real local JMeter execution against `mock-shop-jmeter` (`run-ebd3e454`) measur
 ## Technical Reference
 
 - JMeter local execution & JTL parser: [`packages/integrations/src/execution-engine.ts`](../../packages/integrations/src/execution-engine.ts)
-- JMeter timeout overhead (`20s` startup, `15s` collection): [`packages/integrations/src/timeout-policy.ts`](../../packages/integrations/src/timeout-policy.ts)
+- JMeter timeout overhead (`20s` startup, `15s` collection): [`packages/integrations/src/timeout-policy.ts`](../../packages/policy/src/timeout-policy.ts)
 - Troubleshooting JMeter issues: [11.4 JMeter Troubleshooting](../11-troubleshooting/JMETER_TROUBLESHOOTING.md)
 
 ---

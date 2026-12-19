@@ -69,7 +69,7 @@ pnpm ape asset approve-import <assetId> --version <semver> --approved-by <actor>
 ## Technical Reference
 
 - k6 local execution & NDJSON parser: [`packages/integrations/src/execution-engine.ts`](../../packages/integrations/src/execution-engine.ts)
-- k6 timeout overhead (`5s` startup, `10s` collection): [`packages/integrations/src/timeout-policy.ts`](../../packages/integrations/src/timeout-policy.ts)
+- k6 timeout overhead (`5s` startup, `10s` collection): [`packages/integrations/src/timeout-policy.ts`](../../packages/policy/src/timeout-policy.ts)
 - Troubleshooting k6 issues: [11.5 k6 Troubleshooting](../11-troubleshooting/K6_TROUBLESHOOTING.md)
 
 ---

@@ -41,7 +41,7 @@ Think of spike testing like opening a fire hydrant into a drain pipe and then sh
 ### Technical Reference
 
 - Spike workload agent: [`packages/agents/src/`](../../packages/agents/src/)
-- Execution engine & timeout policy: [`packages/integrations/src/execution-engine.ts`](../../packages/integrations/src/execution-engine.ts), [`packages/integrations/src/timeout-policy.ts`](../../packages/integrations/src/timeout-policy.ts)
+- Execution engine & timeout policy: [`packages/integrations/src/execution-engine.ts`](../../packages/integrations/src/execution-engine.ts), [`packages/integrations/src/timeout-policy.ts`](../../packages/policy/src/timeout-policy.ts)
 - Anomaly & bottleneck analytics: [`packages/integrations/src/performance-intelligence.ts`](../../packages/integrations/src/performance-intelligence.ts)
 
 ---

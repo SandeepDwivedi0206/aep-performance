@@ -82,9 +82,9 @@ For disaster recovery and safe upgrades, [`packages/integrations/src/enterprise-
 
 ## Key Source Files
 
-- [`packages/orchestrator/src/recovery/task-state-manager.ts`](../../packages/orchestrator/src/recovery/task-state-manager.ts) — Validated task state machine transitions
-- [`packages/orchestrator/src/recovery/checkpoint-manager.ts`](../../packages/orchestrator/src/recovery/checkpoint-manager.ts) — Checkpoint persistence and `validateWorkspaceCheckpoints`
-- [`packages/orchestrator/src/recovery/adaptive-recovery-service.ts`](../../packages/orchestrator/src/recovery/adaptive-recovery-service.ts) — Retry backoff and agent reassignment
+- [`packages/orchestrator/src/recovery/task-state-manager.ts`](../../packages/orchestrator/recovery/task-state-manager.ts) — Validated task state machine transitions
+- [`packages/orchestrator/src/recovery/checkpoint-manager.ts`](../../packages/orchestrator/recovery/checkpoint-manager.ts) — Checkpoint persistence and `validateWorkspaceCheckpoints`
+- [`packages/orchestrator/src/recovery/adaptive-recovery-service.ts`](../../packages/orchestrator/recovery/adaptive-recovery-service.ts) — Retry backoff and agent reassignment
 - [`packages/integrations/src/enterprise-hardening.ts`](../../packages/integrations/src/enterprise-hardening.ts) — Backup, restore, and audit chain verification
 
 ---

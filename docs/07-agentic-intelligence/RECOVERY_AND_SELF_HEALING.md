@@ -81,10 +81,10 @@ APE's `proposeAdaptiveWorkloadAdjustment` service (`packages/orchestrator/src/re
 
 ## Technical Reference
 
-- **Adaptive Recovery Service**: [`packages/orchestrator/src/recovery/adaptive-recovery-service.ts`](../../packages/orchestrator/src/recovery/adaptive-recovery-service.ts)
-- **Checkpoint Manager**: [`packages/orchestrator/src/checkpoint-manager.ts`](../../packages/orchestrator/src/checkpoint-manager.ts)
-- **Idempotency Ledger**: [`packages/orchestrator/src/idempotency-ledger.ts`](../../packages/orchestrator/src/idempotency-ledger.ts)
-- **Task State Manager**: [`packages/orchestrator/src/task-state-manager.ts`](../../packages/orchestrator/src/task-state-manager.ts)
+- **Adaptive Recovery Service**: [`packages/orchestrator/src/recovery/adaptive-recovery-service.ts`](../../packages/orchestrator/recovery/adaptive-recovery-service.ts)
+- **Checkpoint Manager**: [`packages/orchestrator/src/checkpoint-manager.ts`](../../packages/orchestrator/recovery/checkpoint-manager.ts)
+- **Idempotency Ledger**: [`packages/orchestrator/src/idempotency-ledger.ts`](../../packages/orchestrator/recovery/adaptive-recovery-service.ts)
+- **Task State Manager**: [`packages/orchestrator/src/task-state-manager.ts`](../../packages/orchestrator/recovery/task-state-manager.ts)
 - **Workspace Checkpoint State**: `.ape/state/checkpoints/<taskId>/` and `.ape/state/idempotency/`
 
 ---

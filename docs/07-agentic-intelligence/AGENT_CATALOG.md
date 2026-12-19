@@ -233,7 +233,7 @@ In addition to the 16 live runtime agents above, APE includes **26 deterministic
 
 - **11 Core + Asset Live Agents**: [`packages/runtime/src/live-agent-bindings.ts`](../../packages/runtime/src/live-agent-bindings.ts)
 - **5 P13 Record-and-Play Live Agents**: [`packages/agents/src/p13-record-play-agents.ts`](../../packages/agents/src/p13-record-play-agents.ts)
-- **Agent O Definition**: [`packages/agents/src/performance-asset-agent.ts`](../../packages/agents/src/performance-asset-agent.ts)
+- **Agent O Definition**: [`packages/agents/src/performance-asset-agent.ts`](../../packages/agents/src/p14-asset-agents.ts)
 - **Deterministic Test Agents**: [`packages/agents/src/`](../../packages/agents/src/)
 - **Agent Contracts & Schemas**: [`packages/shared/src/contracts.ts`](../../packages/shared/src/contracts.ts)
 
