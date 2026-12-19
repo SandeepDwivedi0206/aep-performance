@@ -115,7 +115,7 @@ APE separates production-runtime agents from test-harness agents so developers c
 - **Live Agent Bindings (11 core + asset agents)**: [`packages/runtime/src/live-agent-bindings.ts`](../../packages/runtime/src/live-agent-bindings.ts)
 - **P13 Record-and-Play Agents (5 agents)**: [`packages/agents/src/p13-record-play-agents.ts`](../../packages/agents/src/p13-record-play-agents.ts)
 - **Agent Registry**: [`packages/agents/src/agent-registry.ts`](../../packages/agents/src/agent-registry.ts)
-- **Master Supervisor**: [`packages/orchestrator/src/master-supervisor.ts`](../../packages/orchestrator/supervisor/master-supervisor.ts)
+- **Master Supervisor**: [`packages/orchestrator/supervisor/master-supervisor.ts`](../../packages/orchestrator/supervisor/master-supervisor.ts)
 
 ---
 

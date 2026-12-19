@@ -114,7 +114,7 @@ Once all tasks settle, `MasterSupervisor` evaluates completion gates, writes a d
 
 > **Technical Reference**
 >
-> - Orchestrator implementation: [`packages/orchestrator/src/`](../../packages/orchestrator/supervisor/master-supervisor.ts) (`MasterSupervisor`, `PlannerAdapter`, `TaskGraph`, `TaskStateManager`, `CheckpointManager`).
+> - Orchestrator implementation: [`packages/orchestrator/supervisor/master-supervisor.ts`](../../packages/orchestrator/supervisor/master-supervisor.ts) (`MasterSupervisor`, `PlannerAdapter`, `TaskGraph`, `TaskStateManager`, `CheckpointManager`).
 > - Agent contracts and registry: [`packages/agents/src/`](../../packages/agents/src/) and [`docs/architecture/APE_AGENT_CONTRACTS.md`](../architecture/APE_AGENT_CONTRACTS.md).
 > - Policy delegation and retry limits: [`config/policies/default-policy.json`](../../config/policies/default-policy.json) (`maxTaskAttempts: 3`, `maxDelegationDepth: 3`, `maxTasksPerPlan: 25`, `maxConcurrentTasks: 4`, `maxReplanIterations: 5`, `maxOrchestrationDurationMs: 300000`).
 

@@ -87,7 +87,7 @@ In plain English: When you submit a run, `@ape/policy` verifies the domain allow
   ```
   `k6` must be on `PATH`. Ephemeral env vars injected into the child process include `APE_BASE_URL`, `APE_VUS`, `APE_DURATION`, `APE_STAGES`, and `APE_AUTH_*`.
 
-### Timeout Budget (`packages/integrations/src/timeout-policy.ts`)
+### Timeout Budget (`packages/policy/src/timeout-policy.ts`)
 
 | Component | JMeter | k6 | Deterministic |
 |---|---|---|---|
@@ -99,7 +99,7 @@ In plain English: When you submit a run, `@ape/policy` verifies the domain allow
 ### Technical Reference
 
 - Execution engine adapters: [`packages/integrations/src/execution-engine.ts`](../../packages/integrations/src/execution-engine.ts)
-- Timeout policy calculation: [`packages/integrations/src/timeout-policy.ts`](../../packages/policy/src/timeout-policy.ts)
+- Timeout policy calculation: [`packages/policy/src/timeout-policy.ts`](../../packages/policy/src/timeout-policy.ts)
 - HTML report generator (auto-triggered): [`packages/integrations/src/performance-html-report.ts`](../../packages/integrations/src/performance-html-report.ts)
 - CLI commands (`run`, `status`, `cancel`, `results`): [`apps/cli/src/cli-runner.ts`](../../apps/cli/src/cli-runner.ts)
 

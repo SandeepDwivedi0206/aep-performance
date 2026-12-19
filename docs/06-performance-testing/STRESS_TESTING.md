@@ -40,7 +40,7 @@ Think of stress testing like testing a rope's tensile strength in a lab before u
 ### Technical Reference
 
 - Stress workload & agent orchestration: [`packages/agents/src/`](../../packages/agents/src/)
-- Execution & timeout budgeting: [`packages/integrations/src/execution-engine.ts`](../../packages/integrations/src/execution-engine.ts), [`packages/integrations/src/timeout-policy.ts`](../../packages/policy/src/timeout-policy.ts)
+- Execution & timeout budgeting: [`packages/integrations/src/execution-engine.ts`](../../packages/integrations/src/execution-engine.ts), [`packages/policy/src/timeout-policy.ts`](../../packages/policy/src/timeout-policy.ts)
 - Policy limits: [`config/policies/default-policy.json`](../../config/policies/default-policy.json)
 
 ---
@@ -54,7 +54,7 @@ pnpm ape interactive
 # /stress-agent <appId>
 
 # Option B: Run a saved Reusable Asset with the P14 stress profile
-pnpm ape asset run <assetId> --profile stress --approved-by <actor>
+pnpm ape asset run <assetId> --profile stress --approve --approved-by <actor>
 ```
 
 ---
@@ -65,7 +65,7 @@ You want to stress-test `mock-shop` up to 40 VUs in 4 steps (`10 -> 20 -> 30 -> 
 
 ```bash
 # Via Reusable Asset stress profile
-pnpm ape asset run mock-shop-browse --profile stress --approved-by qa-lead
+pnpm ape asset run mock-shop-browse --profile stress --approve --approved-by qa-lead
 ```
 
 Or inside `pnpm ape interactive`:

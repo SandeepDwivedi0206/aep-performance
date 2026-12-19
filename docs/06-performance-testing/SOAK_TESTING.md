@@ -43,7 +43,7 @@ Think of a soak test like driving a car at highway speed for several hours inste
 ### Technical Reference
 
 - Endurance agent (`/endurance-agent`, `/soak`): [`packages/agents/src/`](../../packages/agents/src/)
-- Timeout policy (70-minute hard ceiling): [`packages/integrations/src/timeout-policy.ts`](../../packages/policy/src/timeout-policy.ts)
+- Timeout policy (70-minute hard ceiling): [`packages/policy/src/timeout-policy.ts`](../../packages/policy/src/timeout-policy.ts)
 - Policy duration limit (`maxTestDurationSeconds: 3600`): [`config/policies/default-policy.json`](../../config/policies/default-policy.json)
 
 ---
@@ -65,7 +65,7 @@ pnpm ape workload create <appId> \
   --journey <journeyId>
 
 # Option C: Saved Reusable Asset endurance profile
-pnpm ape asset run <assetId> --profile endurance --approved-by <actor>
+pnpm ape asset run <assetId> --profile endurance --approve --approved-by <actor>
 ```
 
 ---
@@ -75,7 +75,7 @@ pnpm ape asset run <assetId> --profile endurance --approved-by <actor>
 Running a 10-minute endurance test on `mock-shop` via `/soak` (or the P14 `endurance` asset profile):
 
 ```bash
-pnpm ape asset run mock-shop-browse --profile endurance --approved-by qa-lead
+pnpm ape asset run mock-shop-browse --profile endurance --approve --approved-by qa-lead
 ```
 
 Or inside `pnpm ape interactive`:

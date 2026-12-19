@@ -99,10 +99,10 @@ In APE v0.1.0, the sole implemented planner is **`DeterministicPlannerAdapter`**
 
 ## Technical Reference
 
-- **Master Supervisor**: [`packages/orchestrator/src/master-supervisor.ts`](../../packages/orchestrator/supervisor/master-supervisor.ts)
-- **Task Graph (DAG)**: [`packages/orchestrator/src/task-graph.ts`](../../packages/orchestrator/task-graph/task-graph.ts)
-- **Task State Manager (FSM)**: [`packages/orchestrator/src/task-state-manager.ts`](../../packages/orchestrator/recovery/task-state-manager.ts)
-- **Planner Adapter**: [`packages/orchestrator/src/planner-adapter.ts`](../../packages/orchestrator/planner/planner-adapter.ts)
+- **Master Supervisor**: [`packages/orchestrator/supervisor/master-supervisor.ts`](../../packages/orchestrator/supervisor/master-supervisor.ts)
+- **Task Graph (DAG)**: [`packages/orchestrator/task-graph/task-graph.ts`](../../packages/orchestrator/task-graph/task-graph.ts)
+- **Task State Manager (FSM)**: [`packages/orchestrator/recovery/task-state-manager.ts`](../../packages/orchestrator/recovery/task-state-manager.ts)
+- **Planner Adapter**: [`packages/orchestrator/planner/planner-adapter.ts`](../../packages/orchestrator/planner/planner-adapter.ts)
 - **Agent Registry Scoring**: [`packages/agents/src/agent-registry.ts`](../../packages/agents/src/agent-registry.ts)
 - **Execution Event Store**: `.ape/state/executions/events-<id>.json`
 

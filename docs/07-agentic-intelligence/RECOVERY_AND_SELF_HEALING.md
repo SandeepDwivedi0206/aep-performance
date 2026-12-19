@@ -68,7 +68,7 @@ Two low-level safeguards prevent duplicate side effects during retries and crash
 
 ## Adaptive Workload Recommendations (Strictly Policy-Gated)
 
-APE's `proposeAdaptiveWorkloadAdjustment` service (`packages/orchestrator/src/recovery/adaptive-recovery-service.ts`) analyzes completed run metrics to recommend safe next-step workload adjustments:
+APE's `proposeAdaptiveWorkloadAdjustment` service (`packages/orchestrator/recovery/adaptive-recovery-service.ts`) analyzes completed run metrics to recommend safe next-step workload adjustments:
 
 | Observed Condition | Recommended Adjustment | Approval Requirement |
 |---|---|---|
@@ -81,10 +81,10 @@ APE's `proposeAdaptiveWorkloadAdjustment` service (`packages/orchestrator/src/re
 
 ## Technical Reference
 
-- **Adaptive Recovery Service**: [`packages/orchestrator/src/recovery/adaptive-recovery-service.ts`](../../packages/orchestrator/recovery/adaptive-recovery-service.ts)
-- **Checkpoint Manager**: [`packages/orchestrator/src/checkpoint-manager.ts`](../../packages/orchestrator/recovery/checkpoint-manager.ts)
-- **Idempotency Ledger**: [`packages/orchestrator/src/idempotency-ledger.ts`](../../packages/orchestrator/recovery/adaptive-recovery-service.ts)
-- **Task State Manager**: [`packages/orchestrator/src/task-state-manager.ts`](../../packages/orchestrator/recovery/task-state-manager.ts)
+- **Adaptive Recovery Service**: [`packages/orchestrator/recovery/adaptive-recovery-service.ts`](../../packages/orchestrator/recovery/adaptive-recovery-service.ts)
+- **Checkpoint Manager**: [`packages/orchestrator/recovery/checkpoint-manager.ts`](../../packages/orchestrator/recovery/checkpoint-manager.ts)
+- **Idempotency Ledger**: [`packages/orchestrator/recovery/adaptive-recovery-service.ts`](../../packages/orchestrator/recovery/adaptive-recovery-service.ts)
+- **Task State Manager**: [`packages/orchestrator/recovery/task-state-manager.ts`](../../packages/orchestrator/recovery/task-state-manager.ts)
 - **Workspace Checkpoint State**: `.ape/state/checkpoints/<taskId>/` and `.ape/state/idempotency/`
 
 ---

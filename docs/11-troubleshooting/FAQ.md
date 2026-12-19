@@ -67,7 +67,7 @@ ape asset approve-import <assetId> --version <ver> --approved-by <your-name>
 
 ### 10. How do I recover if a terminal crashes in the middle of an orchestration or load test?
 
-Run `ape doctor` to validate all checkpoints and state files. Valid orphaned `running` tasks are returned to `pending` and orphaned runs are marked `interrupted`. You can then resume cleanly with `ape orchestrate resume <id> --approved-by <actor>` or `ape asset resume <runId> --approved-by <actor>`.
+Run `ape doctor` to validate all checkpoints and state files. Valid orphaned `running` tasks are returned to `pending` and orphaned runs are marked `interrupted`. You can then resume cleanly with `ape orchestrate resume <id> --approved-by <actor>` or `ape asset resume <runId> --approve --approved-by <actor>`.
 
 ---
 

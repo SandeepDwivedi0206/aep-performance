@@ -79,7 +79,7 @@ pnpm ape asset approve-import <assetId> --version <semver> --approved-by <actor>
 
 # 4. Run the asset directly (smoke runs immediately; non-smoke may pause for approval)
 pnpm ape asset run <assetId> --profile smoke
-pnpm ape asset run <assetId> --profile load --approved-by <actor>
+pnpm ape asset run <assetId> --profile load --approve --approved-by <actor>
 
 # 5. Resume a paused run or cancel an active run
 pnpm ape asset resume <runId> --approve --approved-by <actor>
@@ -103,7 +103,7 @@ pnpm ape asset approve-import mock-shop-checkout \
   --approved-by qa-lead
 
 pnpm ape asset run mock-shop-checkout --profile smoke
-pnpm ape asset run mock-shop-checkout --profile load --approved-by qa-lead
+pnpm ape asset run mock-shop-checkout --profile load --approve --approved-by qa-lead
 ```
 
 ---

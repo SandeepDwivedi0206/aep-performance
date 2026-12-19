@@ -56,7 +56,7 @@ pnpm ape generate <appId> --workload wl-load-10vu --engine jmeter
 pnpm ape run <appId> --script <scriptPath> --engine jmeter --mode local --workload wl-load-10vu --approved-by <actor>
 
 # Option B: Run a saved Reusable Asset with the built-in load profile
-pnpm ape asset run <assetId> --profile load --approved-by <actor>
+pnpm ape asset run <assetId> --profile load --approve --approved-by <actor>
 
 # Option C: Interactive shell
 # /load-agent <appId>

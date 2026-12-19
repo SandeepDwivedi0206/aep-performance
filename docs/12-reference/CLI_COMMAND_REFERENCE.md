@@ -426,11 +426,11 @@ Implemented in [`apps/cli/src/commands/p14-asset-commands.ts`](../../apps/cli/sr
 | `activate` | `ape asset activate <assetId> --version <ver>` | Promotes a validated semver version to `ACTIVE`. |
 | `rollback` | `ape asset rollback <assetId> --version <ver> [--reason <text>]` | Rolls back the active version pointer to a prior validated semver version. |
 | `deprecate` | `ape asset deprecate <assetId> --version <ver> [--reason <text>]` | Marks a semver version `DEPRECATED` without deleting historical records. |
-| `run` | `ape asset run <assetId> [--version <ver>] [--engine <jmeter\|k6>] [--profile <name>] [--environment <env>] [--url <baseUrl>] [--vus <n>] [--duration <dur>] [--iterations <n>] [--ramp-up <sec>] [--approved-by <actor>]` | Executes saved asset deterministically (zero browser/AI dependency). |
+| `run` | `ape asset run <assetId> [--version <ver>] [--engine <jmeter\|k6>] [--profile <name>] [--environment <env>] [--url <baseUrl>] [--vus <n>] [--duration <dur>] [--iterations <n>] [--ramp-up <sec>] [--approve --approved-by <actor>]` | Executes saved asset deterministically (zero browser/AI dependency). |
 | `runs` | `ape asset runs [assetId] [--json]` | Lists immutable run records under `artifacts/runs/`. |
 | `report` | `ape asset report <runId> [--json]` | Displays consolidated JSON/Markdown report and provenance for an asset run. |
-| `cancel` | `ape asset cancel <runId> [--reason <text>]` | Cancels an active asset run and terminates its process tree. |
-| `resume` | `ape asset resume <runId> --approved-by <actor> [--deny --reason <text>]` | Resumes an `awaiting_approval` asset run with explicit attribution. |
+| `cancel` | `ape asset cancel <runId> [--cancelled-by <actor>] [--reason <text>]` | Cancels an active asset run and terminates its process tree. |
+| `resume` | `ape asset resume <runId> --approve --approved-by <actor> [--reason <text>]` | Resumes an `awaiting_approval` asset run with explicit approval and attribution. |
 
 ---
 

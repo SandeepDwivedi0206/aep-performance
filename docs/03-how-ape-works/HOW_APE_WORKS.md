@@ -40,8 +40,8 @@ Chapter 03 walks through APE from the outside in:
 
 > **Technical Reference**
 >
-> - Runtime bootstrap and facade: [`packages/runtime/src/runtime-bootstrap.ts`](../../packages/runtime/src/runtime-bootstrap.ts), [`packages/runtime/src/master-orchestrator-facade.ts`](../../packages/runtime/src/orchestrator-facade.ts).
-> - Orchestrator core: [`packages/orchestrator/src/`](../../packages/orchestrator/supervisor/master-supervisor.ts).
+> - Runtime bootstrap and facade: [`packages/runtime/src/runtime-bootstrap.ts`](../../packages/runtime/src/runtime-bootstrap.ts), [`packages/runtime/src/orchestrator-facade.ts`](../../packages/runtime/src/orchestrator-facade.ts).
+> - Orchestrator core: [`packages/orchestrator/supervisor/master-supervisor.ts`](../../packages/orchestrator/supervisor/master-supervisor.ts).
 > - Unified architecture specification: [`docs/architecture/APE_UNIFIED_RUNTIME_ARCHITECTURE.md`](../architecture/APE_UNIFIED_RUNTIME_ARCHITECTURE.md).
 
 ---

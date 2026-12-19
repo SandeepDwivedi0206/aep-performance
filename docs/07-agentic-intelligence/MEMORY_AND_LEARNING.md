@@ -54,7 +54,7 @@ In addition to the five memory categories, APE maintains a structured regression
 .ape/state/learning/<appId>-regression-patterns.json
 ```
 
-Managed by `RegressionPatternMemoryStore` (`packages/orchestrator/src/recovery/adaptive-recovery-service.ts`), this store records versioned **regression fingerprints** observed across runs — such as recurring endpoint latency tails, error-rate spikes, or saturation patterns tied to specific workload conditions.
+Managed by `RegressionPatternMemoryStore` (`packages/orchestrator/recovery/adaptive-recovery-service.ts`), this store records versioned **regression fingerprints** observed across runs — such as recurring endpoint latency tails, error-rate spikes, or saturation patterns tied to specific workload conditions.
 
 ### What It Does (and Does Not Do)
 
@@ -67,7 +67,7 @@ Managed by `RegressionPatternMemoryStore` (`packages/orchestrator/src/recovery/a
 
 - **Local Memory Manager**: [`packages/memory/src/local-memory-manager.ts`](../../packages/memory/src/local-memory-manager.ts)
 - **Memory Index Path**: `.ape/indexes/memory-index.json`
-- **Regression Pattern Store**: [`packages/orchestrator/src/recovery/adaptive-recovery-service.ts`](../../packages/orchestrator/recovery/adaptive-recovery-service.ts)
+- **Regression Pattern Store**: [`packages/orchestrator/recovery/adaptive-recovery-service.ts`](../../packages/orchestrator/recovery/adaptive-recovery-service.ts)
 - **Local-First Persistence ADR**: [`docs/decisions/ADR-001-LOCAL-FILESYSTEM-PERSISTENCE.md`](../decisions/ADR-001-LOCAL-FILESYSTEM-PERSISTENCE.md)
 
 ---

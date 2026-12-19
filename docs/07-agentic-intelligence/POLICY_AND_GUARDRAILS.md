@@ -60,7 +60,7 @@ Two additional guardrails protect your environment and repository continuously:
 ## Technical Reference
 
 - **Policy Engine**: [`packages/policy/src/policy-engine.ts`](../../packages/policy/src/policy-engine.ts)
-- **Secret Redaction**: [`packages/policy/src/redaction.ts`](../../packages/policy/src/security-controls.ts)
+- **Secret Redaction**: [`packages/policy/src/security-controls.ts`](../../packages/policy/src/security-controls.ts)
 - **Approval Interaction Handler**: [`packages/runtime/src/approval-handler.ts`](../../packages/runtime/src/approval-handler.ts)
 - **Security Policy Rules**: [`.cursor/rules/ape-security.mdc`](../../.cursor/rules/ape-security.mdc)
 - **Asset & MCP Safety Rules**: [`.cursor/rules/ape-assets-mcp.mdc`](../../.cursor/rules/ape-assets-mcp.mdc)

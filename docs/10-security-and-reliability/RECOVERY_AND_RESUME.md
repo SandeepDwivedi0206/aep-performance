@@ -62,7 +62,7 @@ flowchart TD
    - When a task or asset run requires human sign-off (`needs_approval` / `awaiting_approval`), APE writes the task state and checkpoint to disk (`.ape/state/checkpoints/` for orchestrations, `artifacts/runs/<asset-id>/<run-id>/checkpoint.json` for asset runs) and exits cleanly.
    - Once reviewed, the operator resumes with explicit attribution:
      - **Orchestrations:** `ape orchestrate resume <orchestrationId> --approved-by <actor>` (or `--approve-by <actor>`, or `--approve-all --approved-by <actor>`), or `/resume` in interactive mode.
-     - **Reusable Asset Runs:** `ape asset resume <runId> --approved-by <actor>` (or MCP `ape_resume_asset_run`).
+     - **Reusable Asset Runs:** `ape asset resume <runId> --approve --approved-by <actor>` (or MCP `ape_resume_asset_run`).
 4. **Unexpected Crash (Checkpoint Validation & Orphan Recovery):**
    - After an unexpected process exit or power loss, run `ape doctor` (which invokes `validateWorkspaceCheckpoints`).
    - If all persisted state files pass Zod schema and checksum validation, orphaned `running` tasks are safely transitioned back to `pending` and orphaned load runs are marked `interrupted` so you can resume cleanly.
@@ -82,9 +82,9 @@ For disaster recovery and safe upgrades, [`packages/integrations/src/enterprise-
 
 ## Key Source Files
 
-- [`packages/orchestrator/src/recovery/task-state-manager.ts`](../../packages/orchestrator/recovery/task-state-manager.ts) — Validated task state machine transitions
-- [`packages/orchestrator/src/recovery/checkpoint-manager.ts`](../../packages/orchestrator/recovery/checkpoint-manager.ts) — Checkpoint persistence and `validateWorkspaceCheckpoints`
-- [`packages/orchestrator/src/recovery/adaptive-recovery-service.ts`](../../packages/orchestrator/recovery/adaptive-recovery-service.ts) — Retry backoff and agent reassignment
+- [`packages/orchestrator/recovery/task-state-manager.ts`](../../packages/orchestrator/recovery/task-state-manager.ts) — Validated task state machine transitions
+- [`packages/orchestrator/recovery/checkpoint-manager.ts`](../../packages/orchestrator/recovery/checkpoint-manager.ts) — Checkpoint persistence and `validateWorkspaceCheckpoints`
+- [`packages/orchestrator/recovery/adaptive-recovery-service.ts`](../../packages/orchestrator/recovery/adaptive-recovery-service.ts) — Retry backoff and agent reassignment
 - [`packages/integrations/src/enterprise-hardening.ts`](../../packages/integrations/src/enterprise-hardening.ts) — Backup, restore, and audit chain verification
 
 ---

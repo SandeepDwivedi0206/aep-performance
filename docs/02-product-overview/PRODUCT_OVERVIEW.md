@@ -75,7 +75,7 @@ Reports strictly separate **observed metrics**, **statistical inferences**, and 
 > **Technical Reference**
 >
 > - Monorepo packages (9 total): `apps/cli` (`@ape/cli`), `packages/runtime` (`@ape/runtime`), `packages/mcp` (`@ape/mcp`), `packages/orchestrator` (`@ape/orchestrator`), `packages/agents` (`@ape/agents`), `packages/integrations` (`@ape/integrations`), `packages/memory` (`@ape/memory`), `packages/policy` (`@ape/policy`), `packages/shared` (`@ape/shared`).
-> - Unified runtime bootstrap: [`packages/runtime/src/runtime-bootstrap.ts`](../../packages/runtime/src/runtime-bootstrap.ts) and [`packages/runtime/src/master-orchestrator-facade.ts`](../../packages/runtime/src/orchestrator-facade.ts).
+> - Unified runtime bootstrap: [`packages/runtime/src/runtime-bootstrap.ts`](../../packages/runtime/src/runtime-bootstrap.ts) and [`packages/runtime/src/orchestrator-facade.ts`](../../packages/runtime/src/orchestrator-facade.ts).
 > - Package manifest and scripts: [`package.json`](../../package.json).
 
 ---

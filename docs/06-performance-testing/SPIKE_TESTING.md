@@ -41,7 +41,7 @@ Think of spike testing like opening a fire hydrant into a drain pipe and then sh
 ### Technical Reference
 
 - Spike workload agent: [`packages/agents/src/`](../../packages/agents/src/)
-- Execution engine & timeout policy: [`packages/integrations/src/execution-engine.ts`](../../packages/integrations/src/execution-engine.ts), [`packages/integrations/src/timeout-policy.ts`](../../packages/policy/src/timeout-policy.ts)
+- Execution engine & timeout policy: [`packages/integrations/src/execution-engine.ts`](../../packages/integrations/src/execution-engine.ts), [`packages/policy/src/timeout-policy.ts`](../../packages/policy/src/timeout-policy.ts)
 - Anomaly & bottleneck analytics: [`packages/integrations/src/performance-intelligence.ts`](../../packages/integrations/src/performance-intelligence.ts)
 
 ---
@@ -55,7 +55,7 @@ pnpm ape interactive
 # /spike-agent <appId>
 
 # Option B: Run a saved Reusable Asset with the P14 spike profile
-pnpm ape asset run <assetId> --profile spike --approved-by <actor>
+pnpm ape asset run <assetId> --profile spike --approve --approved-by <actor>
 ```
 
 ---
@@ -65,7 +65,7 @@ pnpm ape asset run <assetId> --profile spike --approved-by <actor>
 You want to test how `mock-shop` handles a sudden flash-sale surge using your saved `mock-shop-browse` asset:
 
 ```bash
-pnpm ape asset run mock-shop-browse --profile spike --approved-by qa-lead
+pnpm ape asset run mock-shop-browse --profile spike --approve --approved-by qa-lead
 ```
 
 Or interactively with `/spike-agent mock-shop`.
