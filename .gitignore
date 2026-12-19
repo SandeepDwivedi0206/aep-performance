@@ -15,3 +15,6 @@ coverage/
 .ape/.secrets.local.json
 .ape/.secrets*.json
 .ape/.secrets*
+
+# Large raw load-test result streams
+artifacts/**/k6-results.ndjson
