@@ -1,0 +1,25 @@
+flowchart TD
+    Raw["Parsed Execution Result Summary\n(Latency Percentiles, RPS, Error Rate, Per-Endpoint Metrics)"]
+    History["Optional Historical Runs (up to 10)\nand Optional Saved Baseline"]
+
+    subgraph Analytics["Performance Intelligence Engine"]
+        SLA["SLA Threshold Evaluation\n(p95, p99, Error Rate, Min RPS)"]
+        Bottle["Bottleneck Detection\n(CPU, Memory, DB, Error Spike, Latency Tail)"]
+        Cap["Capacity Estimation\n(Max Sustainable RPS, Knee of Curve, Headroom)"]
+        Trend["Trend Regression and +3 Run Forecast\n(OLS Linear Regression and SLA Breach Offset)"]
+        Anom["Anomaly Detection\n(Z-Score on p95 and Error Rate)"]
+        Compare["Baseline Regression Comparison\n(p95/p99 +15%, Errors +1pp, RPS -15%)"]
+    end
+
+    RCA["Epistemic Root-Cause Separation\n1. Measured Facts\n2. Statistical Inferences\n3. Unverified Hypotheses\n4. Actionable Recommendations"]
+
+    subgraph Outputs["Generated Reports (artifacts/<appId>/reports/)"]
+        HTML["Detailed Self-Contained HTML Report\n(14 Sections, Inline SVG Charts, Workflow Diagram, Glossary)"]
+        MD["Structured Markdown Report\n(Measured Facts, Inferences, Hypotheses, Recommendations)"]
+        JSON["Machine-Readable JSON Report\n(Schema-Validated Analysis Payload)"]
+    end
+
+    Raw --> SLA & Bottle & Cap & Trend & Anom & Compare
+    History --> Trend & Anom & Compare
+    SLA & Bottle & Cap & Trend & Anom & Compare --> RCA
+    RCA --> HTML & MD & JSON

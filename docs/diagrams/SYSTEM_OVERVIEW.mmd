@@ -1,0 +1,57 @@
+flowchart TB
+    subgraph Users["Operators and Interfaces"]
+        CLI["APE CLI (ape / interactive shell)"]
+        Cursor["Cursor IDE Slash Commands (.cursor/commands)"]
+        MCPClient["MCP Clients via stdio JSON-RPC (@ape/mcp)"]
+    end
+
+    subgraph Runtime["Unified APE Runtime (@ape/runtime)"]
+        Facade["Master Orchestrator Facade"]
+        Router["Command Router and Natural-Language Parser"]
+        Approval["Human Approval Handler (Fail-Closed)"]
+        Session["Session and App Context Manager"]
+    end
+
+    subgraph Core["Orchestration, Policy, and Local Persistence"]
+        Orchestrator["Dynamic Master Supervisor (@ape/orchestrator)"]
+        Agents["16 Live Specialist Agents (@ape/agents)"]
+        Policy["Security and Execution Policy Engine (@ape/policy)"]
+        Memory["Local Memory and State Store (.ape/)"]
+        Vault["Encrypted Local Credential Vault (.ape/.secrets.local.json)"]
+    end
+
+    subgraph Engines["Target Observation and Load Engines (@ape/integrations)"]
+        Discovery["Discovery: OpenAPI, HAR, Source Scan, Live HTTP"]
+        Browser["Browser Adapters: ego-lite, Playwright, Local Fixture"]
+        JMeter["Apache JMeter CLI (Local)"]
+        K6["Grafana k6 CLI (Local)"]
+        Assets["Reusable Asset Registry (performance-tests/)"]
+        Reports["Analytics and Reports (artifacts/)"]
+    end
+
+    subgraph Target["Authorized Target Environment"]
+        App["Target Web Application and APIs (Allowlisted Domains Only)"]
+    end
+
+    CLI --> Facade
+    Cursor --> Facade
+    MCPClient --> Facade
+    Facade --> Router
+    Facade --> Approval
+    Facade --> Session
+    Facade --> Orchestrator
+    Orchestrator --> Agents
+    Orchestrator --> Policy
+    Agents --> Policy
+    Agents --> Memory
+    Agents --> Vault
+    Agents --> Discovery
+    Agents --> Browser
+    Agents --> JMeter
+    Agents --> K6
+    Agents --> Assets
+    Agents --> Reports
+    Discovery --> App
+    Browser --> App
+    JMeter --> App
+    K6 --> App

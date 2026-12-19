@@ -1,0 +1,22 @@
+flowchart TD
+    Start["Start Exploration\n(ape discover or ape explore)"]
+    Resolve["Load Application Profile\n(config/applications/<appId>.json)"]
+    PolicyCheck["Check Target Policy\n(Allowlisted Domain, SSRF, Read-Only Mode)"]
+    Blocked["Block Request and Write Audit Entry"]
+
+    subgraph Sources["Supported Exploration Inputs"]
+        OpenAPI["OpenAPI / Swagger JSON Parser"]
+        HAR["HAR 1.2 Traffic Importer"]
+        SourceScan["Static Source-Code Route Scanner"]
+        LiveHTTP["Live HTTP Crawler (Built-in Node fetch)"]
+        BrowserEng["Browser Engine\n(ego-lite, Playwright, or Local Fixture)"]
+    end
+
+    Redact["Redact Sensitive Headers, Cookies, and Secrets"]
+    Merge["Merge and Deduplicate Endpoints\nBuild Auth Model and Topology Graph"]
+    Persist["Save Discovery Bundle\n(artifacts/<appId>/discovery/ and .ape/memory/)"]
+
+    Start --> Resolve --> PolicyCheck
+    PolicyCheck -- "Denied" --> Blocked
+    PolicyCheck -- "Allowed" --> OpenAPI & HAR & SourceScan & LiveHTTP & BrowserEng
+    OpenAPI & HAR & SourceScan & LiveHTTP & BrowserEng --> Redact --> Merge --> Persist

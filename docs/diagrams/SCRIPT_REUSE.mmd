@@ -1,0 +1,27 @@
+flowchart TD
+    subgraph Ingest["Asset Creation Paths"]
+        Recorded["APE-Generated Script\n(ape asset register)"]
+        Imported["Existing User .jmx or .k6.js\n(ape asset import)"]
+    end
+
+    Inspect["Static Security Inspection\n(Syntax, SHA-256, Secret Scan,\nDangerous Constructs, Path Containment, URL Policy)"]
+    Quarantine["Status: IMPORTED (Untrusted)\nNo Auto-Execution Permitted"]
+    ApproveImport["Operator Review and Approval\n(ape asset approve-import --approved-by <actor>)"]
+    Registry["Versioned Immutable Asset Store\nperformance-tests/<appId>/<assetId>/versions/<semver>/\nIndex: .ape/registry/assets-index.json"]
+
+    subgraph DirectRun["Repeatable Execution (Zero Browser, Zero AI, Zero Re-Discovery)"]
+        Select["Select Asset, Semver, Engine, Profile, Environment\n(ape asset run <assetId>)"]
+        Integrity["Verify SHA-256 Checksums and Trust Status"]
+        ExecGate{"Approval Required?\n(Non-Smoke Profile or Imported Asset)"}
+        Await["Pause: awaiting_approval\nSave checkpoint.json"]
+        Resume["Resume with Approval\n(ape asset resume <runId> --approve --approved-by)"]
+        Execute["Execute Directly via Local JMeter or Local k6"]
+        RunArtifacts["Write Immutable Run Bundle\nartifacts/runs/<assetId>/<runId>/"]
+    end
+
+    Recorded --> Registry
+    Imported --> Inspect --> Quarantine --> ApproveImport --> Registry
+    Registry --> Select --> Integrity --> ExecGate
+    ExecGate -- "Not Yet Approved" --> Await --> Resume --> Execute
+    ExecGate -- "Approved or Smoke" --> Execute
+    Execute --> RunArtifacts

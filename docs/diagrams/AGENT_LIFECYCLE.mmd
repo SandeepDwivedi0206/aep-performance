@@ -1,0 +1,38 @@
+sequenceDiagram
+    actor User as Operator
+    participant Facade as Runtime Facade
+    participant Sup as Master Supervisor
+    participant Planner as Planner Adapter
+    participant Reg as Agent Registry
+    participant Pol as Policy Engine
+    participant Agent as Specialist Agent
+    participant Mem as Local Memory and State
+
+    User->>Facade: Submit CLI command, slash command, or objective
+    Facade->>Sup: Start orchestration objective
+    Sup->>Planner: Create dynamic task DAG from available capabilities
+    Planner-->>Sup: Return validated task graph
+    loop Until all tasks settle or orchestration pauses
+        Sup->>Reg: Select and reserve best available agent for ready task
+        Reg-->>Sup: Atomic agent reservation
+        Sup->>Pol: Evaluate policy, domain safety, timeout, and approval rules
+        alt Approval Required and Not Provided
+            Pol-->>Sup: Status needs_approval
+            Sup->>Mem: Persist task state and checkpoint
+            Sup-->>Facade: Pause for operator approval
+            Facade-->>User: Display approval prompt or resume command
+        else Allowed by Policy
+            Pol-->>Sup: Policy approved with effective timeout
+            Sup->>Agent: Execute task with dependency-scoped shared context
+            Agent->>Mem: Save progress checkpoints and redacted memory records
+            Agent-->>Sup: Return validated AgentResult (findings, evidence, next actions)
+            Sup->>Mem: Ingest evidence, resolve conflicts, save result
+            opt Adaptive Replan Triggered
+                Sup->>Planner: Replan based on blockers, conflicts, or recommendations
+                Planner-->>Sup: Return updated DAG revision
+            end
+        end
+    end
+    Sup->>Mem: Evaluate completion gates and save execution summary
+    Sup-->>Facade: Return final orchestration outcome
+    Facade-->>User: Render structured summary and artifact paths

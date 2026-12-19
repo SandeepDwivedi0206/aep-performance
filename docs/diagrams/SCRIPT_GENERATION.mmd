@@ -1,0 +1,16 @@
+flowchart TD
+    Inputs["Inputs:\nJourney IR + Workload Profile +\nValidated Correlation Plan + Sanitized Auth Profile"]
+    CorrGate{"Correlation Complete and\nAuth Rules Validated?"}
+    BlockGen["Block Script Generation\n(Fail Closed)"]
+    EngineChoice{"Target Engine"}
+    K6Comp["Compile k6 Script (.js)\nRamping VUs/Arrival Rate, Auth Helpers,\nChecks, Extractors, __ENV Secret Refs"]
+    JMXComp["Compile Apache JMeter Script (.jmx)\nThread Groups, CookieManager, Timers,\nJSON/Regex Extractors, Assertions, System.getenv"]
+    Validate["Static Script Validation\n(SHA-256 Checksum, Zero Raw Secrets,\nSyntax Structure, Correlation Variables)"]
+    Store["Persist Versioned Artifacts\nartifacts/<appId>/scripts/<engine>/<version>/\n(.js/.jmx + .manifest.json + .validation.json)"]
+
+    Inputs --> CorrGate
+    CorrGate -- "No" --> BlockGen
+    CorrGate -- "Yes" --> EngineChoice
+    EngineChoice -- "k6" --> K6Comp --> Validate
+    EngineChoice -- "JMeter" --> JMXComp --> Validate
+    Validate --> Store

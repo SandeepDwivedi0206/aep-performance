@@ -1,0 +1,15 @@
+flowchart LR
+    S1["1. Initialize Workspace\n(ape init, ape doctor)"]
+    S2["2. Register Application\n(ape app add)"]
+    S3["3. Configure Credentials\n(ape credentials, Encrypted Vault)"]
+    S4["4. Discover and Explore\n(OpenAPI, HAR, Source, HTTP, Browser)"]
+    S5["5. Auth and API Checks\n(ape auth, ape verify-api)"]
+    S6["6. Model User Journeys\n(Journey IR and Correlations)"]
+    S7["7. Design Workload\n(Load, Stress, Spike, Endurance)"]
+    S8["8. Compile and Validate\n(k6 JS and JMeter JMX)"]
+    S9["9. Save Reusable Asset\n(performance-tests/)"]
+    S10["10. Approve and Execute\n(Human Approval Gate)"]
+    S11["11. Analyze and Report\n(HTML, Markdown, JSON, Baseline)"]
+
+    S1 --> S2 --> S3 --> S4 --> S5 --> S6 --> S7 --> S8 --> S9 --> S10 --> S11
+    S9 -. "Direct Repeat Runs\n(No Browser or Re-Discovery)" .-> S10

@@ -1,0 +1,28 @@
+flowchart TD
+    Inventory["Discovered Endpoint Inventory\n(artifacts/<appId>/discovery/endpoint-inventory.json)"]
+    Classify["Classify Endpoint Risk\n(Safe Read-Only vs Mutating vs Destructive vs Sensitive Auth)"]
+    SafeBranch{"Is Endpoint\nSafe Read-Only?"}
+    ApprovalCheck{"Operator Approval and\nControlled Test Data Provided?"}
+    BlockStep["Mark Endpoint Blocked or Requires Review"]
+    AuthFetch["Acquire In-Memory Session Token\n(Token Lifecycle Manager)"]
+    Harvest["Run Safe GET Endpoints First\nHarvest Entity IDs for Chained Routes"]
+
+    subgraph Checks["8-Category API Verification Checks"]
+        C1["1. Authentication"]
+        C2["2. Reachability"]
+        C3["3. HTTP Status"]
+        C4["4. Response Schema"]
+        C5["5. Required Parameters"]
+        C6["6. Entity Dependency"]
+        C7["7. Error Handling"]
+        C8["8. Read-Only Repeatability"]
+    end
+
+    Report["Secret Scan and Save Report\n(artifacts/<appId>/verification/api-verification-report.json)"]
+
+    Inventory --> Classify --> SafeBranch
+    SafeBranch -- "Yes" --> AuthFetch --> Harvest --> Checks
+    SafeBranch -- "No" --> ApprovalCheck
+    ApprovalCheck -- "No" --> BlockStep --> Report
+    ApprovalCheck -- "Yes" --> AuthFetch
+    Checks --> Report

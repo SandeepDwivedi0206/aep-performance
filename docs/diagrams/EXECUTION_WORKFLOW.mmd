@@ -1,0 +1,34 @@
+flowchart TD
+    Submit["Submit Load Run\n(ape run or ape asset run)"]
+    Policy["Policy and Safety Bounds Check\n(Allowlist, Production Block, Max VUs/RPS/Duration, Approval)"]
+    Denied["Reject or Pause awaiting_approval"]
+    Budget["Calculate Execution Timeout Budget\n(Workload Duration + Engine Startup/Collection + Safety Buffer)"]
+    Secrets["Resolve Ephemeral Credentials in Memory\n(Encrypted Local Vault or Environment Variables)"]
+    Engine{"Execution Engine and Mode"}
+
+    subgraph K6Path["Local k6 Path"]
+        K6Env["Inject Ephemeral Env Vars\ninto Child Process"]
+        K6Cmd["Run: k6 run --out json=k6-results.ndjson <script>"]
+        K6Parse["Parse NDJSON http_req_duration Points"]
+    end
+
+    subgraph JMeterPath["Local Apache JMeter Path"]
+        JMProp["Write Sensitive Properties to Temporary\n0600 File (-q), Delete in finally"]
+        JMCmd["Run: jmeter -n -t <script> -l jmeter-results.jtl -j .raw-jmeter.log"]
+        JMParse["Scrub Log and Parse CSV/XML JTL Samples"]
+    end
+
+    subgraph DetPath["Deterministic Local Path (Offline Dev/Test)"]
+        DetSim["Generate 40 Deterministic Synthetic Samples\nParsed via Real k6/JMeter Parsers"]
+    end
+
+    Manifest["Compute SHA-256 Artifact Manifest\nSave result-summary.json and State Checkpoints"]
+    AutoReport["Trigger Mandatory Post-Execution Analysis\nand HTML / Markdown / JSON Reports"]
+
+    Submit --> Policy
+    Policy -- "Blocked or Unapproved" --> Denied
+    Policy -- "Allowed" --> Budget --> Secrets --> Engine
+    Engine -- "local_k6" --> K6Env --> K6Cmd --> K6Parse --> Manifest
+    Engine -- "local_jmeter" --> JMProp --> JMCmd --> JMParse --> Manifest
+    Engine -- "deterministic_local" --> DetSim --> Manifest
+    Manifest --> AutoReport

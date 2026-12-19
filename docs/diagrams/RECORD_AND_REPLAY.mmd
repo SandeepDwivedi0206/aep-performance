@@ -1,0 +1,19 @@
+flowchart TD
+    Rec["1. Record Workflow\n(ego-lite, Playwright, or Controlled HTTP Recorder)\nartifacts/recordings/<appId>/<recordingId>/"]
+    IR["2. Build Canonical Journey IR v2.0.0\n(Steps, Transactions, Assertions, Provenance)"]
+    Corr["3. Analyze Dynamic Correlations\n(Cookies, CSRF, JSON IDs, Headers)"]
+    CorrGate{"All Correlation Rules\nHigh-Confidence or Approved?"}
+    CorrPause["Pause for Operator Correlation Review\n(pending_approval)"]
+    Data["4. Build Test Data Plan and CSV\n(Secret Scan, Row Count, Collision Check)"]
+    Validate["5. Validate Journey IR\n(Causal Order, Auth Prereqs, Engine Independence)"]
+    Compile["6. Compile Deterministic Script\n(JMeter JMX and/or k6 JS)"]
+    Replay["7. One-User Replay Validation\n(Real JMeter 1-VU, 1-Loop Check)"]
+    ReplayGate{"Replay Passed and\nMatches Script SHA-256?"}
+    FixLoop["Report Replay Failure\n(Auth, Unresolved Variable, or Assertion Error)"]
+    SaveAsset["8. Ready for Reusable Asset Registration\nor Approved Load Execution"]
+
+    Rec --> IR --> Corr --> CorrGate
+    CorrGate -- "No" --> CorrPause
+    CorrGate -- "Yes" --> Data --> Validate --> Compile --> Replay --> ReplayGate
+    ReplayGate -- "No" --> FixLoop
+    ReplayGate -- "Yes" --> SaveAsset

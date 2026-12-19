@@ -1,0 +1,31 @@
+flowchart TD
+    Exec["Task or Load Run Executing"]
+    FailType{"Failure or Interruption Type"}
+
+    RetryCheck{"Retryable Error and\nAttempts < Max Attempts?"}
+    Reassign["Record Failed Agent ID,\nClear Assignment, Exponential Backoff,\nTransition failed -> pending"]
+    Exhausted["Mark Task Failed\nPropagate Block to Dependent Tasks"]
+
+    Timeout["Timeout Triggered\n(Policy Ceiling or Workload Budget)"]
+    KillTree["Abort Signal + Terminate Process Tree\n(SIGTERM / Windows taskkill /T /F)"]
+    RecordTimeout["Mark Run timed_out or Retry Task if Budget Allows"]
+
+    ApprovalPause["Policy Approval Required\n(needs_approval / awaiting_approval)"]
+    SaveChk["Persist Task State and Checkpoint\n(.ape/state/checkpoints/ or checkpoint.json)"]
+    OperatorAct["Operator Runs Resume with Attribution\n(ape orchestrate resume / ape asset resume)"]
+
+    Crash["Process Crash or Interrupted Session"]
+    ValidateChk["Validate Checkpoints and State Files\n(ape doctor / validateWorkspaceCheckpoints)"]
+    Recover{"State Files Valid and\nUnrecoverable Corruption Absent?"}
+    ResumeSafe["Recover Orphaned running Tasks to pending\nMark Orphaned Runs interrupted"]
+    CorruptAlert["Report StorageCorruptionError\nwith File Path and Recovery Hint"]
+
+    Exec --> FailType
+    FailType -- "Transient Task Failure" --> RetryCheck
+    RetryCheck -- "Yes" --> Reassign --> Exec
+    RetryCheck -- "No" --> Exhausted
+    FailType -- "Timeout or Cancel" --> Timeout --> KillTree --> RecordTimeout
+    FailType -- "Human Approval Gate" --> ApprovalPause --> SaveChk --> OperatorAct --> Exec
+    FailType -- "Unexpected Crash" --> Crash --> ValidateChk --> Recover
+    Recover -- "Yes" --> ResumeSafe --> Exec
+    Recover -- "No" --> CorruptAlert
